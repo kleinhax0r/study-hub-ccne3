@@ -1,0 +1,29 @@
+﻿===== SHEET: Sheet1 =====
+R1: Index | Letters |  | KEYWORD | KEYWORD' | PLAIN TEXT | KEY | PLAIN INDEX | KEY INDEX | CIPHER INDEX | CIPHER | KEYWORD' | KEYINDEX' | CIPHER 2 INDEX | CIPHER2 | CIPHER INDEX | KEYWORD' | KEYWORD INDEX' | DECRYPT1 INDEX | DECRYPT1 | KEYWORD | INDEX KEYWORD | PLAIN INDEX | PLAIN TEXT |  | KEY | CIPHER INDEX | KEY INDEX | PLAIN INDEX | PLAIN TEXT
+R2: =MATCH(B2,$B$2:$B$27,FALSE)-1 -> 0 | A |  | C | D | H | C | =MATCH(F2,$B$2:$B$27,FALSE) -> 8 | =MATCH(G2,$B$2:$B$27,FALSE)-1 -> 2 | =MOD(H2+I2,26) -> 10 | =INDEX($B$2:$B$27,J2,FALSE) -> J | D | =MATCH(L2,$B$2:$B$27,FALSE)-1 -> 3 | =MOD(M2+J2,26) -> 13 | =INDEX($B$2:$B$27,N2,FALSE) -> M | =MATCH(O2,$B$2:$B$27,FALSE) -> 13 | D | =MATCH(Q2,$B$2:$B$27,FALSE)-1 -> 3 | =MOD(P2-R2,26) -> 10 | =INDEX($B$2:$B$27,S2,FALSE) -> J | C | =MATCH(U2,$B$2:$B$27,FALSE)-1 -> 2 | =MOD(S2-V2,26) -> 8 | =INDEX($B$2:$B$27,W2) -> H |  | C | =MATCH(K2,$B$2:$B$27,FALSE) -> 10 | =MATCH(Z2,$B$2:$B$27,FALSE)-1 -> 2 | =MOD(AA2-AB2,26) -> 8 | =INDEX($B$2:$B$27,AC2,FALSE) -> H
+R3: =MATCH(B3,$B$2:$B$27,FALSE)-1 -> 1 | B |  | A | O | E | A | =MATCH(F3,$B$2:$B$27,FALSE) -> 5 | =MATCH(G3,$B$2:$B$27,FALSE)-1 -> 0 | =MOD(H3+I3,26) -> 5 | =INDEX($B$2:$B$27,J3,FALSE) -> E | O | =MATCH(L3,$B$2:$B$27,FALSE)-1 -> 14 | =MOD(M3+J3,26) -> 19 | =INDEX($B$2:$B$27,N3,FALSE) -> S | =MATCH(O3,$B$2:$B$27,FALSE) -> 19 | O | =MATCH(Q3,$B$2:$B$27,FALSE)-1 -> 14 | =MOD(P3-R3,26) -> 5 | =INDEX($B$2:$B$27,S3,FALSE) -> E | A | =MATCH(U3,$B$2:$B$27,FALSE)-1 -> 0 | =MOD(S3-V3,26) -> 5 | =INDEX($B$2:$B$27,W3) -> E |  | A | =MATCH(K3,$B$2:$B$27,FALSE) -> 5 | =MATCH(Z3,$B$2:$B$27,FALSE)-1 -> 0 | =MOD(AA3-AB3,26) -> 5 | =INDEX($B$2:$B$27,AC3,FALSE) -> E
+R4: =MATCH(B4,$B$2:$B$27,FALSE)-1 -> 2 | C |  | T | G | L | T | =None -> 12 | =None -> 19 | =None -> 5 | =INDEX($B$2:$B$27,J4,FALSE) -> E | G | =None -> 6 | =None -> 11 | =INDEX($B$2:$B$27,N4,FALSE) -> K | =None -> 11 | G | =None -> 6 | =None -> 5 | =INDEX($B$2:$B$27,S4,FALSE) -> E | T | =None -> 19 | =None -> 12 | =INDEX($B$2:$B$27,W4) -> L |  | T | =MATCH(K4,$B$2:$B$27,FALSE) -> 5 | =None -> 19 | =None -> 12 | =INDEX($B$2:$B$27,AC4,FALSE) -> L
+R5: =None -> 3 | D |  |  |  | L | C | =None -> 12 | =None -> 2 | =None -> 14 | =INDEX($B$2:$B$27,J5,FALSE) -> N | D | =None -> 3 | =None -> 17 | =INDEX($B$2:$B$27,N5,FALSE) -> Q | =None -> 17 | D | =None -> 3 | =None -> 14 | =INDEX($B$2:$B$27,S5,FALSE) -> N | C | =None -> 2 | =None -> 12 | =INDEX($B$2:$B$27,W5) -> L |  | C | =MATCH(K5,$B$2:$B$27,FALSE) -> 14 | =None -> 2 | =None -> 12 | =INDEX($B$2:$B$27,AC5,FALSE) -> L
+R6: =None -> 4 | E |  |  |  | O | A | =None -> 15 | =None -> 0 | =None -> 15 | =INDEX($B$2:$B$27,J6,FALSE) -> O | O | =None -> 14 | =None -> 3 | =INDEX($B$2:$B$27,N6,FALSE) -> C | =None -> 3 | O | =None -> 14 | =None -> 15 | =INDEX($B$2:$B$27,S6,FALSE) -> O | A | =None -> 0 | =None -> 15 | =INDEX($B$2:$B$27,W6) -> O |  | A | =MATCH(K6,$B$2:$B$27,FALSE) -> 15 | =None -> 0 | =None -> 15 | =INDEX($B$2:$B$27,AC6,FALSE) -> O
+R7: =None -> 5 | F |  |  |  | H | T | =None -> 8 | =None -> 19 | =None -> 1 | =INDEX($B$2:$B$27,J7,FALSE) -> A | G | =None -> 6 | =None -> 7 | =INDEX($B$2:$B$27,N7,FALSE) -> G | =None -> 7 | G | =None -> 6 | =None -> 1 | =INDEX($B$2:$B$27,S7,FALSE) -> A | T | =None -> 19 | =None -> 8 | =INDEX($B$2:$B$27,W7) -> H |  | T | =MATCH(K7,$B$2:$B$27,FALSE) -> 1 | =None -> 19 | =None -> 8 | =INDEX($B$2:$B$27,AC7,FALSE) -> H
+R8: =None -> 6 | G |  |  |  | A | C | =None -> 1 | =None -> 2 | =None -> 3 | =INDEX($B$2:$B$27,J8,FALSE) -> C | D | =None -> 3 | =None -> 6 | =INDEX($B$2:$B$27,N8,FALSE) -> F | =None -> 6 | D | =None -> 3 | =None -> 3 | =INDEX($B$2:$B$27,S8,FALSE) -> C | C | =None -> 2 | =None -> 1 | =INDEX($B$2:$B$27,W8) -> A |  | C | =MATCH(K8,$B$2:$B$27,FALSE) -> 3 | =None -> 2 | =None -> 1 | =INDEX($B$2:$B$27,AC8,FALSE) -> A
+R9: =None -> 7 | H |  |  |  | R | A | =None -> 18 | =None -> 0 | =None -> 18 | =INDEX($B$2:$B$27,J9,FALSE) -> R | O | =None -> 14 | =None -> 6 | =INDEX($B$2:$B$27,N9,FALSE) -> F | =None -> 6 | O | =None -> 14 | =None -> 18 | =INDEX($B$2:$B$27,S9,FALSE) -> R | A | =None -> 0 | =None -> 18 | =INDEX($B$2:$B$27,W9) -> R |  | A | =MATCH(K9,$B$2:$B$27,FALSE) -> 18 | =None -> 0 | =None -> 18 | =INDEX($B$2:$B$27,AC9,FALSE) -> R
+R10: =None -> 8 | I |  |  |  | Y | T | =None -> 25 | =None -> 19 | =None -> 18 | =INDEX($B$2:$B$27,J10,FALSE) -> R | G | =None -> 6 | =None -> 24 | =INDEX($B$2:$B$27,N10,FALSE) -> X | =None -> 24 | G | =None -> 6 | =None -> 18 | =INDEX($B$2:$B$27,S10,FALSE) -> R | T | =None -> 19 | =None -> 25 | =INDEX($B$2:$B$27,W10) -> Y |  | T | =MATCH(K10,$B$2:$B$27,FALSE) -> 18 | =None -> 19 | =None -> 25 | =INDEX($B$2:$B$27,AC10,FALSE) -> Y
+R11: =None -> 9 | J |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | DECRYPTION OF 1ST KEY |  |  |  | 
+R12: =None -> 10 | K
+R13: =None -> 11 | L
+R14: =None -> 12 | M
+R15: =None -> 13 | N
+R16: =None -> 14 | O
+R17: =None -> 15 | P
+R18: =None -> 16 | Q
+R19: =None -> 17 | R
+R20: =None -> 18 | S
+R21: =None -> 19 | T
+R22: =None -> 20 | U
+R23: =None -> 21 | V
+R24: =None -> 22 | W
+R25: =None -> 23 | X
+R26: =None -> 24 | Y
+R27: =None -> 25 | Z
+

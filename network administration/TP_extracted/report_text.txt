@@ -1,0 +1,187 @@
+LEBANESE UNIVERSITY
+FACULTY OF TECHNOLOGY
+DEPARTMENT OF COMPUTER AND COMMUNICATION NETWORKING ENGINEERING
+Course Title: Wireless LAN (Security and Cryptography)
+Laboratory Report
+Implementation and Analysis of Classical Cryptographic Algorithms
+Prepared by:
+Mohamad Haidar Darwish
+Supervised by:
+Dr. Walid Fahes
+Academic Year: 2025 – 2026
+Date: 1 – 25 – 2026 
+Abstract
+This report presents the implementation and analysis of several classical cryptographic algorithms performed as part of the Security laboratory sessions. The objective of these laboratories is to understand the fundamental principles of encryption and decryption using substitution and polyalphabetic ciphers. The experiments include the Caesar Cipher, Affine Cipher, Vigenère Cipher, and Hill Cipher, as well as their double and combined variations. Microsoft Excel was used to perform calculations, apply encryption formulas, and verify the correctness of the decryption process. The obtained results demonstrate the effect of different keys and encryption structures on security strength and resistance to basic cryptanalysis techniques.
+Introduction
+Cryptography is a fundamental component of information security, playing a vital role in protecting data from unauthorized access and ensuring confidentiality, integrity, and authenticity of information. With the rapid growth of digital communication and data exchange, secure transmission of information has become a critical requirement in modern systems. Cryptographic techniques provide mathematical methods to transform readable data into an unintelligible form, making it accessible only to authorized parties.
+Classical cryptography represents the earliest stage in the development of secure communication systems. These techniques rely mainly on substitution and transposition mechanisms to conceal the original message. Although classical ciphers are no longer considered secure against modern computational attacks, they remain essential for educational purposes, as they introduce the core principles of encryption, decryption, and key management. Studying these methods allows a better understanding of how modern cryptographic algorithms have evolved.
+The objective of these laboratory sessions is to implement and analyze several classical cryptographic algorithms, including Caesar, Affine, Vigenère, and Hill ciphers. Through practical experimentation, the behavior of each algorithm is examined, and the impact of different keys and encryption structures on security strength is evaluated. These laboratories aim to build a strong foundation in cryptographic concepts that are necessary for understanding advanced security systems.
+Tools and Environment
+The following tools and resources were used to perform the cryptography laboratory experiments:
+Microsoft Excel was used to implement encryption and decryption formulas, perform modular arithmetic operations, and organize results in tabular form.
+Manual calculations were carried out to verify the correctness of the obtained results and ensure a clear understanding of the encryption process.
+Alphabetical character mapping was applied using numerical values, where A = 0, B = 1, ..., Z = 25, which is a standard approach in classical cryptography.
+Caesar Cipher
+The Caesar cipher is a basic encryption method used to hide information by replacing each letter with another letter from the alphabet. Instead of keeping the original letter, the cipher moves it forward by a fixed number of steps. This number is called the key.
+For example, if the key is 1, the letter A becomes B, B becomes C, and so on. When the last letter Z is reached, the shifting continues again from A. To retrieve the original message, the same key is applied in reverse order.
+Mathematical Principle
+Each alphabet letter is first converted into a number between 0 and 25. The encryption process is then performed using modular arithmetic to avoid exceeding the alphabet range.
+Encryption equation:
+E(x)=(x+k) mod  
+Where:
+x is the numeric value of the original letter.
+k is the encryption key.
+Modulo 26 ensures circular movement within the alphabet.
+Decryption equation:
+D(y)=(y−k) mod 
+Where:
+y represents the encrypted letter value.
+k is the same key used for encryption.
+Modulo operation allows correct decoding even when subtraction gives a negative result.
+Applying the Caesar Cipher in Excel
+In this experiment, the word POTTER is encrypted using a key value of k = 2. The Excel spreadsheet is used to simulate the Caesar cipher process.
+First, the alphabet from A to Z is entered vertically in a column. Excel’s OFFSET function is then used to move from the original letter’s position to another cell located a specific number of rows away, corresponding to the key value.
+By shifting each letter of the word one position forward, the encrypted text is obtained. The same method can be reversed to recover the original word by shifting in the opposite direction.
+Figure 1: OFFSET FUNCTION
+The $ symbol is used in Excel to lock cell references so they do not change when formulas are copied to other cells. This helps maintain correct references during calculations. In Column D, the MOD function is applied to perform modulo 26 arithmetic. This operation guarantees that the calculated values remain within the valid alphabet range from 0 to 25.
+Figure 2: MOD FUNCTION
+Figure 3: THE ENCRYPTION OF LETTERS WITH K=2
+To encrypt the plaintext POTTER, the encrypted form of each character is obtained from Column B. This is achieved by using the VLOOKUP function in Excel. The VLOOKUP function searches for a given value in the first column of a table and then retrieves the corresponding value from a specified column in the same row.
+Figure 4: VLOOKUP FUNCTION
+Decryption
+To retrieve the original message, the encrypted word RQVVGT, which corresponds to POTTER, is decrypted. This process is performed using the MATCH function in Excel. The MATCH function searches for a specified value within a selected range and returns its relative position in that range rather than the value itself. This position is then used to determine the original letter during the decryption process.
+Figure 5: MATCH FUNCTION
+After determining the position of each encrypted letter in Column B, the corresponding letter from Column A must be identified. This is done using the INDEX function. The INDEX function retrieves the content of a cell based on a specified row and column within a selected range, allowing the original letter to be recovered.
+Figure 6: INDEX FUNCTION
+Finally we get the word POTTER.
+Double Caesar Cipher
+The Double Caesar cipher is an extension of the classical Caesar cipher where the encryption process is applied twice using two shift keys instead of one. This technique increases the security of the message by performing a second substitution on the already encrypted text.
+In this implementation, the same Excel-based approach used for the single Caesar cipher is followed. First, the plaintext letters are encrypted using the first shift key, producing an intermediate ciphertext. Then, this intermediate result is encrypted again using a second shift key to generate the final ciphertext.
+The alphabet table remains unchanged, containing letters from A to Z along with their corresponding shifted values. Excel functions such as OFFSET, MOD, VLOOKUP, MATCH, and INDEX are reused to perform both encryption stages.
+During encryption, each letter is shifted twice according to the two keys, while the MOD 26 function ensures that the results stay within the alphabet range. For decryption, the process is reversed by applying the shifts in the opposite order, allowing the original plaintext to be recovered correctly.
+This method demonstrates how Excel can be effectively used to simulate a more advanced cryptographic technique while maintaining a clear and structured procedure.
+Figure 7: Double Caeser
+Affine Cipher
+The Affine Cipher is a classical encryption technique that belongs to the family of substitution ciphers. Unlike the Caesar cipher, which uses only a shift, the Affine Cipher applies a mathematical formula that combines multiplication and addition to transform each plaintext letter into a ciphertext letter.
+Each character in the message is first converted into a numerical value based on its position in the alphabet. The encryption process then modifies this value using two keys, resulting in a more complex and secure substitution compared to simple shifting.
+Mathematical Model of the Affine Cipher
+The encryption of a letter is performed using the following equation:
+C=(aP+b) mod 
+Where:
+P represents the numerical value of the plaintext letter.
+C represents the numerical value of the encrypted letter.
+a and b are the encryption keys.
+The value of a must be coprime with 26 to allow decryption.
+Modulo 26 ensures the result stays within the alphabet range.
+Decryption Formula
+To recover the original message, the inverse operation is applied using the following formula:
+Where:
+ is the modular inverse of a modulo 26.
+The modular inverse exists only if gcd(a,26) = 1.
+Affine Cipher Implementation in Excel
+In this experiment, the word HELLO is encrypted and decrypted using the Affine Cipher with key values a = 3 and b = 6.
+First, all letters from A to Z are listed in the Excel sheet along with their numerical representations. The encryption formula C = (aP + b) mod (26) is then applied to each letter to generate the encrypted alphabet.
+Excel functions such as MOD, OFFSET, VLOOKUP, MATCH, and INDEX are used to perform the calculations and retrieve the corresponding encrypted and decrypted letters. The same table is later used in reverse to successfully decode the ciphertext and recover the original plaintext.
+Figure 8: Mod Function
+Using this calculation, the numerical ciphertext value for each letter is obtained. To convert this value back into its corresponding alphabet letter, the INDEX function is applied. This function allows the cipher letter to be retrieved by referencing its position within the alphabet table.
+Figure 9: Index Function
+After generating the cipher alphabet, the VLOOKUP function is applied to encrypt the word HELLO by retrieving each letter’s encrypted equivalent.
+Figure 10: VLOOKUP FUNCTION
+For decryption, MATCH is used to find the position of each cipher letter, and INDEX is then used to recover the original plaintext.
+                             Figure 11: MATCH FUNCTION                               Figure 12: INDEX FUNCTION FOR THE PLAIN TEXT
+Double Affine Cipher
+The Double Affine Cipher is an extension of the Affine Cipher where the encryption process is applied twice, using two different affine transformations. This method increases security by performing a second mathematical substitution on the already encrypted text.
+In the Excel sheet, the alphabet letters from A to Z are first assigned numerical values ranging from 0 to 25. Using the first affine key, the encryption formula is applied to each letter to generate the first cipher alphabet, shown in the columns labeled INDEX CIPHER and CIPHER.
+After obtaining the first encrypted alphabet, a second affine transformation is applied using a new set of key values. This produces the second cipher alphabet, displayed in the columns INDEX CIPHER 2 and CIPHER 2. The MOD 26 function is used in both steps to ensure that all results remain within the valid alphabet range.
+To encrypt a word such as HELLO, the VLOOKUP function is used to map each plaintext letter to its encrypted equivalent through the first cipher table, then again through the second cipher table. This results in the final encrypted text shown in the ENCRYPT2 column.
+For decryption, the process is reversed. The MATCH function is first used to determine the row position of each encrypted letter in the second cipher table. Then, the INDEX function retrieves the corresponding letter from the previous table. This procedure is repeated until the original plaintext is fully recovered, as shown in the final PLAIN column.
+The formula of the double Affine for encryption and decryption:
+Encryption: C = (a2 ⋅ (a1 ⋅ P +b1) +b2)mod  26
+Decryption: P = a1−1 ⋅ (a2 −1 ⋅ (C − b2) − b1)mod  26
+Figure 13: DOUBLE AFFINE
+Vigenère Cipher
+The Vigenère Cipher is a classical encryption technique that uses more than one substitution alphabet. Instead of applying a single fixed shift, it combines several Caesar shifts that depend on a chosen keyword. Because the shift changes from one letter to another, this cipher is more secure than basic substitution methods such as the Caesar or Affine cipher.
+Each letter of the message is encrypted using a different shift value determined by the corresponding letter of the keyword. When the keyword is shorter than the plaintext, it is repeated until it matches the full length of the message.
+Mathematical Representation
+Encryption rule:
+Where:
+ represents the numerical value of the plaintext letter.
+​ represents the numerical value of the keyword letter.
+​ is the resulting encrypted letter.
+Modulo 26 ensures the result stays within the alphabet range.
+Decryption rule:
+Where:
+​ is the encrypted letter.
+​ is the keyword letter.
+​ is the recovered plaintext letter.
+Vigenère Cipher Implementation in Excel
+In this experiment, the word HELLOHARY is encrypted and decrypted using the keyword CAT. Since the keyword is shorter than the plaintext, it is repeated to match the text length:
+H E L L O H A R Y
+C A T C A T C A T
+In Excel, each letter of the plaintext and the repeated keyword is converted into its numerical value. The encryption formula is then applied using the MOD function to generate the ciphertext. To encrypt and decrypt the message, Excel functions such as VLOOKUP, MATCH, and INDEX are used to map between numerical values and alphabet letters.
+The decryption process follows the reverse operation, successfully recovering the original word from the encrypted text.
+Figure 14: THE PLAINTEXT AND THE KEY ALIGNED
+The cipher value is calculated using the formula , and the MOD function is used in Excel to keep the values within the alphabet limits.
+Figure 15: INDEX FUNCTIONFigure 15: INDEX FUNCTIONFigure 16: THE MOD FUNCTION FOR CIPHER INDEX
+The obtained cipher text of HELLOHARY is JEENOACRR 
+During decryption, the keyword is repeated to match the text length. The values of the ciphertext and the keyword are retrieved using VLOOKUP, and the plaintext is recovered using the MOD function.
+J E E N O A C R R
+C A T C A T C A T
+Figure 17: INDEX FUNCTIONFigure 17: INDEX FUNCTION                          Figure 18: THE MOD FUNCTION
+Double Vigenère Cipher
+The Double Vigenère Cipher strengthens the classical Vigenère method by applying the encryption process twice using two different keywords. In the Excel implementation, the plaintext is entered in the PLAIN TEXT column, while the first keyword is repeated to match its length.
+The first encryption stage is performed using the Vigenère equation                       where the required values are retrieved using VLOOKUP and processed using the MOD function. The resulting intermediate ciphertext appears in the CIPHER columns.
+For the second encryption stage, a second keyword (DOG) is applied to the intermediate ciphertext using the same procedure, producing the final encrypted message in the CIPHER2 columns.
+For decryption, the operations are reversed using .The MATCH and INDEX functions are used to correctly recover the original plaintext, as shown in the final output column.
+Figure 19: DOUBLE VIGENEERFigure 19: DOUBLE VIGENEER
+Vigenère–Caesar Cipher Combination
+In this implementation, the plaintext is first encrypted using the Vigenère Cipher, followed by an additional Caesar shift to further strengthen the encryption.
+The plaintext is entered in the PLAIN TEXT column, while the Vigenère keyword (KEY 1-CAT) is repeated to match the text length. Using the Vigenère encryption rule, the intermediate ciphertext is generated. The required letter values are retrieved using VLOOKUP, and the calculations are performed using the MOD function. The result appears in the CIPHER TEXT column.
+Next, a Caesar shift (KEY 2) is applied to the intermediate ciphertext. This shift is performed by adding a fixed numerical value to each cipher index and applying MOD 26 to keep the result within the alphabet range. The output of this second stage is shown in the CIPHER 2 and INDEX CIPHER 2 columns.
+For decryption, the process is reversed step by step. The Caesar shift is removed first, followed by the Vigenère decryption using.The MATCH and INDEX functions are used to recover the original plaintext, which is displayed in the final PLAIN TEXT column.
+Figure 20: VIGENERE - CAESAR
+Hill Cipher
+The Hill Cipher is a cryptographic technique that encrypts groups of letters together rather than processing each letter individually. It relies on matrix multiplication and modular arithmetic, making it one of the earliest encryption methods that uses concepts from linear algebra. The cipher was introduced by Lester S. Hill in 1929.
+Instead of substituting letters one by one, the Hill Cipher converts the plaintext into numerical vectors and applies a mathematical transformation using a key matrix.
+Mathematical Model
+Encryption
+Encryption in the Hill Cipher is carried out using the following equation:
+Where:
+ represents the plaintext vector.
+ is the key matrix.
+ is the resulting ciphertext vector.
+Modulo 26 ensures the values remain within the alphabet range.
+The plaintext letters are first converted into numerical values and grouped into blocks that match the size of the key matrix.
+Decryption
+To recover the original message, the inverse of the key matrix is applied:
+Where:
+is the modular inverse of the key matrix.
+The inverse exists only if the determinant of  is coprime with 26.
+Hill Cipher Implementation in Excel
+In this experiment, the word HELLOPOTTER is encrypted and decrypted using the Hill Cipher with the key matrix:
+In Excel, each letter of the plaintext is converted into its numerical value using the VLOOKUP function. The letters are then grouped into pairs, and matrix multiplication is applied to generate the ciphertext values. The MOD function is used to ensure all results remain within the alphabet range. The same process is reversed using the inverse key matrix to recover the original plaintext.
+Figure 21: PLAIN TEXT AND KEY MATRIX PREPARATION
+We encrypt by using the formula C=K.P mod26
+Figure 22: INDEX FUNCTIONFigure 22: INDEX FUNCTIONFigure 23: MOD FUNCTIONFigure 23: MOD FUNCTION
+]
+For decryption, the plaintext is obtained using the equationP = K⁻¹ × C mod 26.The inverse key matrix used is:
+The MOD function is applied to keep the values within the alphabet range.
+Figure 24: MOD FUNCTION
+Finally the index function in order to have the plain text back HELLOPOTTER
+Figure 25: INDEX FUNCTION
+Double Hill Cipher
+The Double Hill Cipher extends the classical Hill Cipher by applying two consecutive matrix-based encryptions using two different key matrices. This approach increases security by performing a second linear transformation on the intermediate ciphertext.
+In the Excel implementation, the plaintext is entered in the PLAIN TEXT column and converted into numerical indices. The first encryption stage is performed using the initial key matrix:
+K1 =​
+The plaintext indices are grouped in pairs and multiplied by K1K_1K1​. After matrix multiplication, the MOD 26 operation is applied to obtain the first ciphertext, shown in the CIPHER INDEX and CIPHER columns. The resulting ciphertext is then encrypted again using a second key matrix:
+K2  = 
+This second encryption produces the final ciphertext, displayed in the CIPHER2 INDEX and CIPHER 2 columns.
+For decryption, the process is reversed step by step. First, the inverse of the second key matrix is applied, followed by the inverse of the first key matrix:
+K1⁻¹ =   and K2⁻¹ = 
+Matrix multiplication is performed in reverse order, and the MOD function is applied after each step to keep values within the alphabet range. The original plaintext is successfully recovered in the final PLAIN TEXT column.
+Figure 26: DOUBLE HILL ENCRYPTION
+Hill–Caesar Cipher
+In this implementation, the plaintext is encrypted using a Hill Cipher followed by a Caesar shift. First, the plaintext letters are converted into numerical values and grouped in pairs. These pairs are multiplied by the key matrix to generate the initial ciphertext. The MOD 26 operation is applied to keep the results within the alphabet range, producing the output shown in the CIPHER columns.
+Next, a Caesar shift with key k = 1 is applied to the Hill ciphertext. This shift is performed by adding the key value to each cipher index and applying the MOD function. The final encrypted text appears in the CIPHER2 columns.
+For decryption, the Caesar shift is removed first, then the inverse key matrix is applied using matrix multiplication. The MOD function is used at each step to correctly recover the original plaintext, which is displayed in the final PLAIN TEXT column.
+Figure 27: HILL CAESER ENCRYPTION
