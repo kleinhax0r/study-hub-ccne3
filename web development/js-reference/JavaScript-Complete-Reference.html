@@ -1,0 +1,2049 @@
+<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>
+<title>JavaScript — The Complete Reference</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 18mm 15mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: Georgia, "Times New Roman", serif;
+       font-size: 10.2pt; line-height: 1.52; color: #1b1b1b; }
+h1, h2, h3 { font-family: "Segoe UI", Arial, sans-serif; color: #12263f; }
+h1.part { font-size: 20pt; line-height: 1.2; margin: 0 0 16pt 0;
+          padding-bottom: 7pt; border-bottom: 2.2pt solid #12263f;
+          break-before: page; break-after: avoid; }
+h2 { font-size: 14.2pt; line-height: 1.25; margin: 20pt 0 6pt 0;
+     color: #1d5f9e; break-after: avoid; }
+h3 { font-size: 11pt; line-height: 1.3; margin: 13pt 0 4pt 0;
+     color: #12395c; break-after: avoid; }
+p { margin: 0 0 7pt 0; text-align: justify; }
+ul, ol { margin: 0 0 9pt 0; padding-left: 17pt; }
+li { margin: 0 0 3.2pt 0; }
+strong { color: #0f2b47; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 8.7pt;
+       background: #eef2f6; color: #0b3d62; padding: 0.5pt 2.5pt;
+       border-radius: 2pt; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 8.15pt;
+      line-height: 1.45; background: #f6f8fa; border-left: 3pt solid #0f8b8d;
+      padding: 7pt 9pt; margin: 7pt 0 10pt 0; white-space: pre-wrap;
+      overflow-wrap: break-word; break-inside: avoid; }
+pre code { background: none; padding: 0; font-size: inherit; color: #1a1a1a; }
+table { width: 100%; border-collapse: collapse; margin: 5pt 0 12pt 0;
+        font-family: "Segoe UI", Arial, sans-serif; font-size: 8.4pt;
+        line-height: 1.35; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { background: #12263f; color: #ffffff; text-align: left;
+     padding: 4pt 5pt; font-weight: 600; }
+td { border-bottom: 0.5pt solid #d7dee6; padding: 3.4pt 5pt;
+     vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f4f7fa; }
+td code, th code { font-size: 7.8pt; background: rgba(255,255,255,0.12); }
+td code { background: #e9eff5; }
+blockquote { margin: 9pt 0; padding: 7pt 11pt; background: #eef4f7;
+             border-left: 3pt solid #1d5f9e; font-size: 9.7pt;
+             break-inside: avoid; }
+blockquote p { margin: 0; }
+hr { display: none; }
+
+/* Cover */
+.cover { height: 259mm; display: flex; flex-direction: column;
+         justify-content: space-between; break-after: page; padding-top: 6mm; }
+.kicker { font-family: "Segoe UI", Arial, sans-serif; font-size: 9pt;
+          letter-spacing: 3.2pt; color: #0f8b8d; font-weight: 600; }
+.cover-title { font-family: Georgia, serif; font-size: 56pt; line-height: 1;
+               margin: 0; color: #12263f; letter-spacing: -1.2pt; }
+.cover-rule { width: 54mm; height: 2.4pt; background: #0f8b8d;
+              margin: 10pt 0 12pt 0; }
+.cover-sub { font-family: "Segoe UI", Arial, sans-serif; font-size: 21pt;
+             color: #1d5f9e; margin: 0 0 8pt 0; font-weight: 300; }
+.cover-line { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.6pt;
+              color: #5c6f82; margin: 0; letter-spacing: 0.2pt; }
+.cover-meta { font-family: "Segoe UI", Arial, sans-serif; font-size: 9pt;
+              color: #12263f; font-weight: 600; margin: 0 0 5pt 0;
+              letter-spacing: 0.6pt; }
+.cover-blurb { font-family: Georgia, serif; font-size: 10pt; color: #4a5a6a;
+               margin: 0; max-width: 128mm; line-height: 1.55; text-align: left; }
+.cover-bottom { border-top: 0.8pt solid #cfd9e2; padding-top: 9pt; }
+
+/* Contents */
+.toc { break-after: page; }
+.toc h2 { margin-top: 0; font-size: 20pt; color: #12263f; }
+.toc ol { columns: 2; column-gap: 14mm; list-style: none;
+          padding-left: 0; margin-top: 14pt;
+          font-family: "Segoe UI", Arial, sans-serif; font-size: 9.2pt; }
+.toc li { margin: 0 0 6.5pt 0; color: #24425f; break-inside: avoid; }
+.toc li span.n { color: #0f8b8d; font-weight: 600; display: inline-block;
+                 width: 8mm; }
+</style></head><body>
+<section class='cover'>
+<div class='cover-top'><span class='kicker'>REFERENCE MANUAL</span></div>
+<div class='cover-mid'>
+<h1 class='cover-title'>JavaScript</h1>
+<div class='cover-rule'></div>
+<p class='cover-sub'>The Complete Reference</p>
+<p class='cover-line'>Language core &middot; data structures &middot; asynchronous patterns &middot; browser platform</p>
+</div>
+<div class='cover-bottom'>
+<p class='cover-meta'>EDITION 1.0 &nbsp;&middot;&nbsp; DECEMBER 2026</p>
+<p class='cover-blurb'>A working handbook of the language, its runtime, and the platform &mdash; every construct explained with its behavior, its idiomatic use, and the traps that catch experienced developers.</p>
+</div></section>
+<section class='toc'><h2>Contents</h2><ol>
+<li><span class='n'>1</span>What JavaScript Is</li>
+<li><span class='n'>2</span>Lexical Structure</li>
+<li><span class='n'>3</span>Variables, Scope, and Hoisting</li>
+<li><span class='n'>4</span>Types, Values, and Coercion</li>
+<li><span class='n'>5</span>Operators</li>
+<li><span class='n'>6</span>Control Flow</li>
+<li><span class='n'>7</span>Functions</li>
+<li><span class='n'>8</span>Objects, Prototypes, and Classes</li>
+<li><span class='n'>9</span>Arrays</li>
+<li><span class='n'>10</span>Strings</li>
+<li><span class='n'>11</span>Numbers, Math, and BigInt</li>
+<li><span class='n'>12</span>Dates and Time</li>
+<li><span class='n'>13</span>Collections: Map, Set, and Weak Collections</li>
+<li><span class='n'>14</span>Destructuring, Spread, and Rest</li>
+<li><span class='n'>15</span>Iteration Protocols and Generators</li>
+<li><span class='n'>16</span>Errors and Error Handling</li>
+<li><span class='n'>17</span>Asynchronous JavaScript</li>
+<li><span class='n'>18</span>Modules</li>
+<li><span class='n'>19</span>Regular Expressions</li>
+<li><span class='n'>20</span>The Browser: DOM, Events, and Web APIs</li>
+<li><span class='n'>21</span>Advanced Language Features</li>
+<li><span class='n'>22</span>Patterns and Architecture</li>
+<li><span class='n'>23</span>Pitfalls and Performance</li>
+<li><span class='n'>24</span>Cheat Sheets</li>
+<li><span class='n'>25</span>Glossary and Further Reading</li>
+</ol></section>
+<h1 class='part'>Part I — The Language Kernel</h1>
+<h2>1. What JavaScript Is</h2>
+<p>JavaScript is an implementation of the <strong>ECMAScript</strong> specification. The spec defines the language (syntax, types, semantics); each engine adds a host environment: the browser provides the DOM, <code>fetch</code>, and storage; Node.js provides files, sockets, and processes. The same language runs in wildly different containers.</p>
+<table><thead><tr>
+<th>Layer</th>
+<th>What it is</th>
+<th>Examples</th>
+</tr></thead><tbody>
+<tr><td>ECMAScript (ES)</td><td>The standardized language. Yearly editions since ES2015.</td><td><code>let</code>, classes, <code>Promise</code>, <code>?.</code></td></tr>
+<tr><td>Engine</td><td>Parses and executes JS; JIT-compiles hot code.</td><td>V8 (Chrome, Node), SpiderMonkey (Firefox), JavaScriptCore (Safari)</td></tr>
+<tr><td>Runtime</td><td>Engine + host APIs + module loader + event loop.</td><td>Browsers, Node.js, Deno, Bun, Electron</td></tr>
+<tr><td>Host API</td><td>Platform objects, not part of ECMAScript.</td><td><code>document</code>, <code>fetch</code>, <code>localStorage</code>, <code>fs</code></td></tr>
+</tbody></table>
+<p>Two properties shape everything else:</p>
+<ul><li><strong>Single-threaded per realm.</strong> One call stack executes one thing at a time. Concurrency comes from the event loop offloading I/O and scheduling callbacks — not from parallel JS.</li><li><strong>Dynamic and garbage-collected.</strong> Types live on values, not variables; objects are reclaimed automatically; closures keep data alive as long as something references it.</li></ul>
+<pre><code class='language-js'>// Same language, three hosts
+document.title;                  // browser: string
+process.version;                 // Node.js: string
+Bun.version;                     // Bun: string</code></pre>
+<blockquote><p><strong>Mental model.</strong> Think of a JS program as a stack of synchronous work plus two queues — microtasks (promises) and tasks (timers, I/O) — drained by the event loop, with rendering interleaved. Section 17 makes this concrete.</p></blockquote>
+<h2>2. Lexical Structure</h2>
+<p>The rules for how source text becomes tokens. Small section, large consequences.</p>
+<h3>2.1 Identifiers and naming</h3>
+<p>Identifiers start with a letter, <code>_</code>, <code>$</code>, or a Unicode letter; they may contain digits. Conventions: <code>camelCase</code> for variables and functions, <code>PascalCase</code> for classes and constructors, <code>UPPER_SNAKE_CASE</code> for true constants, <code>#private</code> for class-private state.</p>
+<pre><code class='language-js'>const $el = document.querySelector(&quot;#app&quot;); // $ is legal
+const _cache = new Map();                   // leading _ signals &quot;internal&quot;
+const MAX_RETRIES = 3;                       // constant by convention</code></pre>
+<h3>2.2 Comments</h3>
+<pre><code class='language-js'>// Single line
+/* Block comment
+   spanning lines */
+/** JSDoc — tooling reads @param, @returns, @throws */</code></pre>
+<h3>2.3 Statements, semicolons, and ASI</h3>
+<p>JavaScript inserts semicolons automatically at line breaks in some situations (<strong>Automatic Semicolon Insertion</strong>). It only inserts when the next token cannot continue the current statement, which produces famous surprises.</p>
+<pre><code class='language-js'>// The two classic ASI hazards
+function getValue() {
+  return
+    { ok: true };   // ASI inserts after `return`; returns undefined
+}
+
+const a = 1
+const b = 2
+[1, 2, 3].forEach(console.log) // parsed as 2[1,2,3] -&gt; runtime error
+
+// Fix: write semicolons, and never start a line with ( [ ` + - /
+const c = 1;
+const d = 2;
+[1, 2, 3].forEach(console.log);</code></pre>
+<blockquote><p><strong>Rule of thumb.</strong> Always terminate statements with <code>;</code>. Do not rely on ASI, even though it is well-defined.</p></blockquote>
+<h3>2.4 Literals at a glance</h3>
+<table><thead><tr>
+<th>Literal</th>
+<th>Example</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>Number</td><td><code>42</code>, <code>3.14</code>, <code>1e6</code>, <code>0xff</code>, <code>0b1010</code>, <code>1_000_000</code></td><td>One numeric type: IEEE-754 double</td></tr>
+<tr><td>BigInt</td><td><code>42n</code></td><td>Arbitrary precision; cannot mix with Number</td></tr>
+<tr><td>String</td><td><code>&#x27;a&#x27;</code>, <code>&quot;a&quot;</code>, <code></code> <code>a</code> <code></code></td><td>Single, double, and template quotes</td></tr>
+<tr><td>Template</td><td><code></code> <code>Hi ${name}</code> <code></code></td><td>Interpolation and multi-line</td></tr>
+<tr><td>Boolean</td><td><code>true</code>, <code>false</code></td><td></td></tr>
+<tr><td>Nullish</td><td><code>null</code>, <code>undefined</code></td><td>Different meanings; see §4</td></tr>
+<tr><td>Object</td><td><code>{ a: 1 }</code></td><td>Property map with a prototype</td></tr>
+<tr><td>Array</td><td><code>[1, 2, 3]</code></td><td>Indexed, ordered, mutable</td></tr>
+<tr><td>RegExp</td><td><code>/ab+c/gi</code></td><td>Or <code>new RegExp(&quot;ab+c&quot;, &quot;gi&quot;)</code></td></tr>
+<tr><td>Function</td><td><code>x =&gt; x * 2</code></td><td>Functions are values</td></tr>
+</tbody></table>
+<h3>2.5 Strict mode</h3>
+<p>Modules and class bodies are strict by default. Classic scripts opt in with <code>&quot;use strict&quot;;</code> at the top. Strict mode turns silent mistakes into errors: assignment to undeclared variables throws, <code>this</code> is <code>undefined</code> in plain calls, duplicate parameters and octal literals are rejected, and <code>delete</code> on variables fails.</p>
+<pre><code class='language-js'>&quot;use strict&quot;;
+undeclared = 1;   // ReferenceError instead of creating a global</code></pre>
+<h2>3. Variables, Scope, and Hoisting</h2>
+<p>Three declarations with different lifetimes, scopes, and initialization rules.</p>
+<table><thead><tr>
+<th>Feature</th>
+<th><code>var</code></th>
+<th><code>let</code></th>
+<th><code>const</code></th>
+</tr></thead><tbody>
+<tr><td>Scope</td><td>Function (or global)</td><td>Block</td><td>Block</td></tr>
+<tr><td>Hoisted</td><td>Yes, initialized to <code>undefined</code></td><td>Yes, but in <strong>TDZ</strong></td><td>Yes, but in <strong>TDZ</strong></td></tr>
+<tr><td>Re-declare in same scope</td><td>Allowed</td><td>SyntaxError</td><td>SyntaxError</td></tr>
+<tr><td>Re-assign</td><td>Allowed</td><td>Allowed</td><td>SyntaxError</td></tr>
+<tr><td>Must initialize</td><td>No</td><td>No</td><td>Yes</td></tr>
+</tbody></table>
+<pre><code class='language-js'>console.log(a); // undefined — var hoisted and initialized
+var a = 1;
+
+console.log(b); // ReferenceError — TDZ: `b` exists but is uninitialized
+let b = 2;
+
+const c = 3;
+// c = 4;       // TypeError: Assignment to constant variable</code></pre>
+<p><strong><code>const</code></strong><strong> freezes the binding, not the value.</strong> The reference cannot change; the object can.</p>
+<pre><code class='language-js'>const user = { name: &quot;Ada&quot; };
+user.name = &quot;Grace&quot;;     // fine
+// user = {};            // TypeError
+Object.freeze(user);     // now properties are read-only (shallow)</code></pre>
+<h3>3.1 Block scope and shadowing</h3>
+<p><code>let</code>/<code>const</code> are confined to <code>{ }</code>, including <code>if</code>, <code>for</code>, and <code>try</code> blocks. A nested declaration shadows the outer one; the outer is untouched after the block ends.</p>
+<pre><code class='language-js'>let status = &quot;outer&quot;;
+{
+  let status = &quot;inner&quot;;   // separate binding
+  console.log(status);    // &quot;inner&quot;
+}
+console.log(status);      // &quot;outer&quot;</code></pre>
+<h3>3.2 The global object</h3>
+<p>In browsers, top-level <code>var</code> and function declarations become properties of <code>window</code>; top-level <code>let</code>/<code>const</code> do not. In modules, nothing leaks to the global object. Use <code>globalThis</code> to reach the global object portably.</p>
+<pre><code class='language-js'>globalThis === window;   // true in a browser
+globalThis === global;   // true in Node.js</code></pre>
+<blockquote><p><strong>Default choice.</strong> <code>const</code> unless reassignment is genuinely needed, then <code>let</code>. Avoid <code>var</code> in new code; it exists for legacy compatibility, and its function-scoping causes bugs in loops and closures.</p></blockquote>
+<h2>4. Types, Values, and Coercion</h2>
+<p>JavaScript has <strong>eight</strong> types: seven primitives and one object type.</p>
+<table><thead><tr>
+<th>Type</th>
+<th><code>typeof</code> result</th>
+<th>Example</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td>Undefined</td><td><code>&quot;undefined&quot;</code></td><td><code>undefined</code></td><td>Absence of a value</td></tr>
+<tr><td>Null</td><td><code>&quot;object&quot;</code></td><td><code>null</code></td><td>Deliberate emptiness; historical bug</td></tr>
+<tr><td>Boolean</td><td><code>&quot;boolean&quot;</code></td><td><code>true</code></td><td></td></tr>
+<tr><td>Number</td><td><code>&quot;number&quot;</code></td><td><code>3.14</code>, <code>NaN</code>, <code>Infinity</code></td><td>Always a double</td></tr>
+<tr><td>BigInt</td><td><code>&quot;bigint&quot;</code></td><td><code>10n</code></td><td>Arbitrary precision</td></tr>
+<tr><td>String</td><td><code>&quot;string&quot;</code></td><td><code>&quot;hi&quot;</code></td><td>Immutable UTF-16 sequence</td></tr>
+<tr><td>Symbol</td><td><code>&quot;symbol&quot;</code></td><td><code>Symbol(&quot;id&quot;)</code></td><td>Unique property key</td></tr>
+<tr><td>Object</td><td><code>&quot;object&quot;</code> / <code>&quot;function&quot;</code></td><td><code>{}</code>, <code>[]</code>, <code>() =&gt; {}</code></td><td>Everything else</td></tr>
+</tbody></table>
+<pre><code class='language-js'>typeof null;              // &quot;object&quot;   (legacy bug; use value === null)
+typeof [];                // &quot;object&quot;   (use Array.isArray)
+typeof function () {};    // &quot;function&quot; (callable objects)
+typeof undeclaredName;    // &quot;undefined&quot; — typeof is safe on undeclared names</code></pre>
+<h3>4.1 Primitives vs objects</h3>
+<p>Primitives are immutable and compared by value. Objects are mutable and compared by reference. Primitives have no methods, but JavaScript temporarily wraps them in objects (<code>String</code>, <code>Number</code>, <code>Boolean</code>) so <code>&quot;abc&quot;.toUpperCase()</code> works.</p>
+<pre><code class='language-js'>&quot;abc&quot; === &quot;abc&quot;;              // true  — value equality
+{} === {};                    // false — distinct references
+const x = {};
+const y = x;
+x === y;                      // true  — same reference</code></pre>
+<h3>4.2 Truthiness</h3>
+<p>Exactly <strong>eight</strong> values are falsy. Everything else — including <code>[]</code>, <code>{}</code>, <code>&quot;0&quot;</code>, and <code>&quot; &quot;</code> — is truthy.</p>
+<table><thead><tr>
+<th>Falsy value</th>
+<th>Why it matters</th>
+</tr></thead><tbody>
+<tr><td><code>false</code></td><td></td></tr>
+<tr><td><code>0</code>, <code>-0</code>, <code>0n</code></td><td>Zero of every numeric kind</td></tr>
+<tr><td><code>&quot;&quot;</code></td><td>Empty string only; <code>&quot; &quot;</code> is truthy</td></tr>
+<tr><td><code>null</code></td><td></td></tr>
+<tr><td><code>undefined</code></td><td></td></tr>
+<tr><td><code>NaN</code></td><td>Not a number, and falsy</td></tr>
+</tbody></table>
+<pre><code class='language-js'>if ([]) console.log(&quot;runs&quot;);        // arrays are truthy
+if (&quot;0&quot;) console.log(&quot;runs&quot;);       // non-empty strings are truthy
+if (NaN) console.log(&quot;never&quot;);      // NaN is falsy</code></pre>
+<h3>4.3 Coercion rules</h3>
+<p>Coercion is automatic conversion performed by operators. The three abstract operations are <strong>ToBoolean</strong>, <strong>ToNumber</strong>, and <strong>ToString</strong>, applied differently by each operator.</p>
+<pre><code class='language-js'>1 + &quot;2&quot;;        // &quot;12&quot;    — + prefers string concatenation if either side is a string
+&quot;3&quot; * &quot;4&quot;;      // 12      — other arithmetic operators prefer numbers
+true + 1;       // 2       — true -&gt; 1
+[] + [];        // &quot;&quot;      — arrays stringify to &quot;&quot;
+[] + {};        // &quot;[object Object]&quot;
+null + 1;       // 1       — null -&gt; 0
+undefined + 1;  // NaN     — undefined -&gt; NaN
++&quot;42&quot;;          // 42      — unary plus is an explicit numeric cast
+!!&quot;&quot;;           // false   — double negation is an explicit boolean cast</code></pre>
+<h3>4.4 Equality: <code>==</code>, <code>===</code>, <code>Object.is</code></h3>
+<ul><li><code>===</code> (strict): no coercion. Different types are never equal.</li><li><code>==</code> (loose): coerces to a common type first. Rules are intricate; avoid it.</li><li><code>Object.is</code>: like <code>===</code> but treats <code>NaN</code> as equal to itself and distinguishes <code>-0</code> from <code>0</code>.</li></ul>
+<pre><code class='language-js'>&quot;1&quot; == 1;             // true
+&quot;1&quot; === 1;            // false
+null == undefined;    // true   — the one useful loose comparison
+null === undefined;   // false
+NaN === NaN;          // false
+Object.is(NaN, NaN);  // true
+Object.is(0, -0);     // false</code></pre>
+<blockquote><p><strong>Rule.</strong> Use <code>===</code> everywhere, with a single exception: <code>value == null</code> is a concise test for “null or undefined”. Use <code>Object.is</code> when <code>NaN</code> or signed zero matters.</p></blockquote>
+<h3>4.5 <code>NaN</code> and numeric edge cases</h3>
+<p><code>NaN</code> means “not a representable number”. It propagates through arithmetic and is the only value not equal to itself. Test with <code>Number.isNaN</code>, not global <code>isNaN</code> (which coerces first).</p>
+<pre><code class='language-js'>Number.isNaN(&quot;abc&quot;);  // false — it is a string, not NaN
+isNaN(&quot;abc&quot;);         // true  — coerced to NaN first
+Number.isFinite(&quot;5&quot;); // false — no coercion</code></pre>
+<h2>5. Operators</h2>
+<h3>5.1 Arithmetic</h3>
+<table><thead><tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+<th>Result</th>
+</tr></thead><tbody>
+<tr><td><code>+</code></td><td>Add or concatenate</td><td><code>1 + 2</code></td><td><code>3</code></td></tr>
+<tr><td><code>-</code></td><td>Subtract</td><td><code>5 - 2</code></td><td><code>3</code></td></tr>
+<tr><td><code>*</code></td><td>Multiply</td><td><code>3 * 4</code></td><td><code>12</code></td></tr>
+<tr><td><code>/</code></td><td>Divide</td><td><code>7 / 2</code></td><td><code>3.5</code></td></tr>
+<tr><td><code>%</code></td><td>Remainder</td><td><code>7 % 3</code></td><td><code>1</code></td></tr>
+<tr><td><code>**</code></td><td>Exponent</td><td><code>2 ** 10</code></td><td><code>1024</code></td></tr>
+<tr><td><code>++</code> / <code>--</code></td><td>Increment / decrement</td><td><code>x++</code></td><td>Returns old value; prefix returns new</td></tr>
+</tbody></table>
+<pre><code class='language-js'>let i = 0;
+console.log(i++);   // 0, then i is 1
+console.log(++i);   // 2, then i is 2</code></pre>
+<h3>5.2 Assignment</h3>
+<table><thead><tr>
+<th>Operator</th>
+<th>Equivalent</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td><code>x = y</code></td><td></td><td></td></tr>
+<tr><td><code>x += y</code></td><td><code>x = x + y</code></td><td>Works for strings too</td></tr>
+<tr><td><code>x **= y</code></td><td><code>x = x ** y</code></td><td></td></tr>
+<tr><td><code>x ??= y</code></td><td><code>x ?? (x = y)</code></td><td>Assign only if nullish</td></tr>
+<tr><td><code>x ||= y</code></td><td><code>x || (x = y)</code></td><td>Assign only if falsy</td></tr>
+<tr><td><code>x &amp;&amp;= y</code></td><td><code>x &amp;&amp; (x = y)</code></td><td>Assign only if truthy</td></tr>
+</tbody></table>
+<pre><code class='language-js'>let opts = {};
+opts.retries ??= 3;      // 3  — null/undefined only
+opts.retries ??= 9;      // 3  — unchanged
+opts.debug ||= true;     // true</code></pre>
+<h3>5.3 Comparison and logic</h3>
+<table><thead><tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Note</th>
+</tr></thead><tbody>
+<tr><td><code>==</code> / <code>!=</code></td><td>Loose equality</td><td>Coerces; avoid</td></tr>
+<tr><td><code>===</code> / <code>!==</code></td><td>Strict equality</td><td>Default choice</td></tr>
+<tr><td><code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code></td><td>Relational</td><td>Coerce to numbers or strings</td></tr>
+<tr><td><code>&amp;&amp;</code></td><td>Logical AND</td><td>Returns an operand, not a boolean</td></tr>
+<tr><td><code>||</code></td><td>Logical OR</td><td>Returns an operand</td></tr>
+<tr><td><code>??</code></td><td>Nullish coalescing</td><td>Only <code>null</code>/<code>undefined</code> trigger the fallback</td></tr>
+<tr><td><code>!</code></td><td>Logical NOT</td><td>Always boolean</td></tr>
+</tbody></table>
+<pre><code class='language-js'>const name = input &amp;&amp; input.name;   // &quot;&quot; if input is falsy
+const port = config.port ?? 3000;   // 0 stays 0 — good
+const port2 = config.port || 3000;  // 0 becomes 3000 — usually wrong</code></pre>
+<p><strong>Short-circuiting</strong> means the right side is not evaluated at all when the result is already determined. This powers conditional calls: <code>isReady &amp;&amp; start()</code>.</p>
+<h3>5.4 Optional chaining and nullish access</h3>
+<p><code>?.</code> stops evaluation and yields <code>undefined</code> when the base is <code>null</code> or <code>undefined</code>. It short-circuits the entire chain.</p>
+<pre><code class='language-js'>user?.profile?.address?.city;      // undefined instead of TypeError
+user?.getName?.();                  // call only if the method exists
+arr?.[0];                           // computed access</code></pre>
+<h3>5.5 Bitwise, ternary, and miscellaneous</h3>
+<table><thead><tr>
+<th>Operator</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr></thead><tbody>
+<tr><td><code>&amp;</code> <code>|</code> <code>^</code> <code>~</code></td><td>AND / OR / XOR / NOT (32-bit ints)</td><td><code>5 &amp; 3</code> → <code>1</code></td></tr>
+<tr><td><code>&lt;&lt;</code> <code>&gt;&gt;</code> <code>&gt;&gt;&gt;</code></td><td>Shifts (signed / unsigned)</td><td><code>1 &lt;&lt; 4</code> → <code>16</code></td></tr>
+<tr><td><code>cond ? a : b</code></td><td>Ternary</td><td><code>x &gt; 0 ? &quot;pos&quot; : &quot;neg&quot;</code></td></tr>
+<tr><td><code>typeof</code></td><td>Type string</td><td><code>typeof 1</code></td></tr>
+<tr><td><code>instanceof</code></td><td>Prototype check</td><td><code>[] instanceof Array</code></td></tr>
+<tr><td><code>in</code></td><td>Property existence</td><td><code>&quot;a&quot; in { a: 1 }</code></td></tr>
+<tr><td><code>delete</code></td><td>Remove property</td><td><code>delete obj.a</code></td></tr>
+<tr><td><code>void</code></td><td>Evaluate, return <code>undefined</code></td><td><code>void 0</code></td></tr>
+<tr><td><code>,</code></td><td>Evaluate both, return last</td><td><code>(a(), b())</code></td></tr>
+<tr><td><code>...</code></td><td>Spread / rest</td><td><code>[...arr]</code></td></tr>
+</tbody></table>
+<h3>5.6 Precedence (highest to lowest, condensed)</h3>
+<p><code>()</code> and member access → <code>new</code> → postfix <code>++/--</code> → <code>!</code> <code>~</code> <code>+</code> <code>-</code> <code>typeof</code> <code>void</code> <code>delete</code> <code>await</code> → <code>**</code> → <code>*</code> <code>/</code> <code>%</code> → <code>+</code> <code>-</code> → shifts → relational / <code>in</code> / <code>instanceof</code> → <code>===</code> <code>!==</code> → <code>&amp;</code> → <code>^</code> → <code>|</code> → <code>&amp;&amp;</code> → <code>||</code> and <code>??</code> (same level; mixing requires parentheses) → ternary → assignment → comma.</p>
+<blockquote><p><strong>Practical advice.</strong> Parenthesize mixed <code>??</code> with <code>||</code>/<code>&amp;&amp;</code> (it is a syntax error without parens) and any expression whose intent is not obvious at a glance.</p></blockquote>
+<h2>6. Control Flow</h2>
+<h3>6.1 Conditionals</h3>
+<pre><code class='language-js'>if (score &gt;= 90) {
+  grade = &quot;A&quot;;
+} else if (score &gt;= 80) {
+  grade = &quot;B&quot;;
+} else {
+  grade = &quot;C&quot;;
+}
+
+// Ternary: choose a value, not a statement
+const label = count === 1 ? &quot;item&quot; : &quot;items&quot;;</code></pre>
+<p>Use <strong>guard clauses</strong> to keep the happy path flat:</p>
+<pre><code class='language-js'>function charge(order) {
+  if (!order) return;
+  if (order.paid) return;
+  if (order.total &lt;= 0) return;
+  // main path at indentation level one
+}</code></pre>
+<h3>6.2 <code>switch</code></h3>
+<p><code>switch</code> compares with <strong>strict equality</strong> and falls through unless you <code>break</code> or <code>return</code>. Cases may be expressions. Grouping cases shares one block.</p>
+<pre><code class='language-js'>switch (status) {
+  case &quot;loading&quot;:
+  case &quot;idle&quot;:
+    renderSkeleton();
+    break;
+  case &quot;error&quot;:
+    renderError();
+    break;
+  default:
+    renderData();
+}</code></pre>
+<blockquote><p><code>switch (true)</code> enables range matching, but <code>if/else</code> is usually clearer. For mapping values to results, an object lookup or <code>Map</code> avoids fallthrough entirely.</p></blockquote>
+<h3>6.3 Loops</h3>
+<table><thead><tr>
+<th>Loop</th>
+<th>Use when</th>
+<th>Notes</th>
+</tr></thead><tbody>
+<tr><td><code>for (init; test; step)</code></td><td>You need an index or precise control</td><td>Most explicit</td></tr>
+<tr><td><code>for...of</code></td><td>Iterating iterables (arrays, strings, Map, Set)</td><td>Cleanest; supports <code>break</code></td></tr>
+<tr><td><code>for...in</code></td><td>Enumerating object keys</td><td>Includes inherited enumerable keys; avoid for arrays</td></tr>
+<tr><td><code>while</code></td><td>Unknown iteration count</td><td>Test before body</td></tr>
+<tr><td><code>do...while</code></td><td>Body must run at least once</td><td>Test after body</td></tr>
+</tbody></table>
+<pre><code class='language-js'>for (let i = 0; i &lt; 3; i++) console.log(i);        // 0 1 2
+for (const ch of &quot;héllo&quot;) console.log(ch);          // Unicode code points
+for (const [key, value] of Object.entries(obj)) {}  // own enumerable pairs
+for (const key in obj) if (Object.hasOwn(obj, key)) {} // own keys only</code></pre>
+<p><code>for...of</code> reads <strong>values</strong>; <code>for...in</code> reads <strong>keys</strong> (including inherited ones). For arrays, prefer <code>for...of</code>, <code>map</code>, or <code>forEach</code>.</p>
+<h3>6.4 <code>break</code>, <code>continue</code>, and labels</h3>
+<p><code>break</code> exits the nearest loop or <code>switch</code>; <code>continue</code> skips to the next iteration. Labels let you target an outer loop.</p>
+<pre><code class='language-js'>outer: for (let i = 0; i &lt; 3; i++) {
+  for (let j = 0; j &lt; 3; j++) {
+    if (j === 1) continue outer;  // skip rest of inner, continue outer
+    if (i === 2) break outer;     // exit both loops
+  }
+}</code></pre>
+<p>Labels are rarely needed; when you reach for one, consider extracting a function that returns early instead.</p>
+<h2>7. Functions</h2>
+<p>Functions are first-class values: they can be stored, passed, returned, and created at runtime. They carry a <code>[[Call]]</code> behavior, a prototype, and (except arrows) their own <code>this</code>.</p>
+<h3>7.1 Forms</h3>
+<table><thead><tr>
+<th>Form</th>
+<th>Syntax</th>
+<th>Hoisted</th>
+<th>Own <code>this</code></th>
+<th>Usable with <code>new</code></th>
+</tr></thead><tbody>
+<tr><td>Declaration</td><td><code>function f() {}</code></td><td>Yes, fully</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Expression</td><td><code>const f = function () {};</code></td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Named expression</td><td><code>const f = function g() {};</code></td><td>No</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Arrow</td><td><code>const f = () =&gt; {};</code></td><td>No</td><td><strong>No</strong> (lexical)</td><td>No</td></tr>
+<tr><td>Method</td><td><code>{ f() {} }</code></td><td>n/a</td><td>Yes</td><td>No</td></tr>
+<tr><td>Generator</td><td><code>function* g() {}</code></td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td>Async</td><td><code>async function f() {}</code></td><td>Yes</td><td>Yes</td><td>No</td></tr>
+</tbody></table>
+<pre><code class='language-js'>sayHi();                  // works — declaration is hoisted
+function sayHi() { console.log(&quot;hi&quot;); }
+
+// greet();               // ReferenceError — expression is not hoisted
+const greet = function () { console.log(&quot;hello&quot;); };</code></pre>
+<h3>7.2 Parameters</h3>
+<p>Defaults are evaluated <strong>per call</strong>, left to right, and may reference earlier parameters. Rest collects the remainder into a real array. Destructuring makes object options readable.</p>
+<pre><code class='language-js'>function createUser(name, role = &quot;viewer&quot;, ...tags) {
+  return { name, role, tags };
+}
+createUser(&quot;Ada&quot;);                      // { name: &quot;Ada&quot;, role: &quot;viewer&quot;, tags: [] }
+createUser(&quot;Ada&quot;, &quot;admin&quot;, &quot;a&quot;, &quot;b&quot;);   // tags: [&quot;a&quot;, &quot;b&quot;]
+
+function connect({ host = &quot;localhost&quot;, port = 5432 } = {}) {}
+connect({ port: 6000 });
+
+// Defaults only apply to undefined, never to null
+function f(x = 10) { return x; }
+f(null);   // null</code></pre>
+<p><code>arguments</code> is an array-like object available in non-arrow functions; prefer rest parameters, which are real arrays and work with arrows.</p>
+<pre><code class='language-js'>function sum() { return [...arguments].reduce((a, b) =&gt; a + b, 0); }
+const sum2 = (...nums) =&gt; nums.reduce((a, b) =&gt; a + b, 0);</code></pre>
+<h3>7.3 <code>this</code> — the five binding rules</h3>
+<p><code>this</code> is determined by <strong>how a function is called</strong>, not where it is defined. Arrow functions are the exception: they capture <code>this</code> lexically from the enclosing scope.</p>
+<table><thead><tr>
+<th>Call form</th>
+<th>What <code>this</code> is</th>
+</tr></thead><tbody>
+<tr><td><code>obj.method()</code></td><td><code>obj</code></td></tr>
+<tr><td><code>fn()</code> (strict / module)</td><td><code>undefined</code></td></tr>
+<tr><td><code>fn()</code> (sloppy script)</td><td>the global object</td></tr>
+<tr><td><code>fn.call(ctx)</code> / <code>fn.apply(ctx, args)</code></td><td><code>ctx</code></td></tr>
+<tr><td><code>new Fn()</code></td><td>the newly created instance</td></tr>
+<tr><td>Arrow function</td><td><code>this</code> of the enclosing scope (fixed)</td></tr>
+</tbody></table>
+<pre><code class='language-js'>const timer = {
+  seconds: 0,
+  start() {
+    setInterval(function () {
+      this.seconds++;          // `this` is undefined/global — bug
+    }, 1000);
+    setInterval(() =&gt; {
+      this.seconds++;          // arrow inherits timer — correct
+    }, 1000);
+  },
+};</code></pre>
+<p><strong>Losing </strong><strong><code>this</code></strong> is the most common error: passing a method as a callback detaches it from its object.</p>
+<pre><code class='language-js'>const user = {
+  name: &quot;Ada&quot;,
+  greet() { return this.name; },
+};
+const g = user.greet;
+g();                          // TypeError in strict mode (this undefined)
+const bound = user.greet.bind(user);
+bound();                      // &quot;Ada&quot;</code></pre>
+<h3>7.4 Closures</h3>
+<p>A closure is a function plus the lexical environment it was created in. Inner functions keep outer variables alive and private.</p>
+<pre><code class='language-js'>function counter() {
+  let count = 0;                 // private state
+  return {
+    inc: () =&gt; ++count,
+    get value() { return count; },
+  };
+}
+const c = counter();
+c.inc(); c.inc();
+c.value;                         // 2</code></pre>
+<p>Closures power modules, memoization, partial application, and event handlers. They also hold memory: a closure referencing a large object keeps it alive as long as the closure is reachable.</p>
+<p><strong>The loop pitfall.</strong> <code>var</code> shares one binding across iterations; <code>let</code> creates a fresh binding per iteration.</p>
+<pre><code class='language-js'>for (var i = 0; i &lt; 3; i++) setTimeout(() =&gt; console.log(i)); // 3 3 3
+for (let i = 0; i &lt; 3; i++) setTimeout(() =&gt; console.log(i)); // 0 1 2</code></pre>
+<h3>7.5 <code>call</code>, <code>apply</code>, and <code>bind</code></h3>
+<pre><code class='language-js'>function introduce(greeting, punctuation) {
+  return `${greeting}, ${this.name}${punctuation}`;
+}
+const ada = { name: &quot;Ada&quot; };
+
+introduce.call(ada, &quot;Hello&quot;, &quot;!&quot;);      // &quot;Hello, Ada!&quot;
+introduce.apply(ada, [&quot;Hi&quot;, &quot;.&quot;]);      // &quot;Hi, Ada.&quot;
+const bound = introduce.bind(ada, &quot;Hey&quot;); // partial application
+bound(&quot;?&quot;);                             // &quot;Hey, Ada?&quot;</code></pre>
+<p><code>bind</code> also fixes arguments permanently and is the standard fix for callback <code>this</code>.</p>
+<h3>7.6 Higher-order functions and composition</h3>
+<p>A higher-order function takes or returns a function. Composition builds pipelines from small units.</p>
+<pre><code class='language-js'>const pipe = (...fns) =&gt; (x) =&gt; fns.reduce((v, f) =&gt; f(v), x);
+const double = (n) =&gt; n * 2;
+const inc = (n) =&gt; n + 1;
+
+const compute = pipe(double, inc, Math.sqrt);
+compute(4);                 // sqrt(4*2+1) = 3
+
+const once = (fn) =&gt; {
+  let called = false, result;
+  return (...args) =&gt; (called ? result : ((called = true), (result = fn(...args))));
+};</code></pre>
+<p><strong>Currying</strong> turns <code>f(a, b)</code> into <code>f(a)(b)</code>. <strong>Partial application</strong> fixes some arguments now. <strong>Memoization</strong> caches results by key.</p>
+<pre><code class='language-js'>const memoize = (fn) =&gt; {
+  const cache = new Map();
+  return (key, ...rest) =&gt; {
+    if (!cache.has(key)) cache.set(key, fn(key, ...rest));
+    return cache.get(key);
+  };
+};
+
+const slowSquare = (n) =&gt; { for (let i = 0; i &lt; 1e7; i++); return n * n; };
+const fastSquare = memoize(slowSquare);</code></pre>
+<h3>7.7 Debounce and throttle</h3>
+<p>Both limit how often a function runs; they differ in shape. <strong>Debounce</strong> waits for quiet. <strong>Throttle</strong> guarantees a maximum rate.</p>
+<pre><code class='language-js'>function debounce(fn, wait = 300) {
+  let t;
+  return (...args) =&gt; {
+    clearTimeout(t);
+    t = setTimeout(() =&gt; fn(...args), wait);
+  };
+}
+
+function throttle(fn, interval = 200) {
+  let last = 0, timer;
+  return (...args) =&gt; {
+    const now = Date.now();
+    const remaining = interval - (now - last);
+    if (remaining &lt;= 0) {
+      clearTimeout(timer);
+      last = now;
+      fn(...args);
+    } else if (!timer) {
+      timer = setTimeout(() =&gt; {
+        last = Date.now();
+        timer = null;
+        fn(...args);
+      }, remaining);
+    }
+  };
+}</code></pre>
+<h3>7.8 Recursion and tail calls</h3>
+<p>A recursive function calls itself on a smaller input; every call needs a base case. JavaScript engines do <strong>not</strong> reliably optimize tail calls, so deep recursion can overflow the stack — convert to a loop or an explicit stack when depth is unbounded.</p>
+<pre><code class='language-js'>const factorial = (n) =&gt; (n &lt;= 1 ? 1 : n * factorial(n - 1));
+const flatten = (arr) =&gt;
+  arr.reduce((acc, v) =&gt; acc.concat(Array.isArray(v) ? flatten(v) : v), []);</code></pre>
+<h2>8. Objects, Prototypes, and Classes</h2>
+<p>An object is a mutable collection of key–value pairs with a prototype link. Keys are strings or symbols; values are anything.</p>
+<h3>8.1 Creating and using objects</h3>
+<pre><code class='language-js'>const name = &quot;Ada&quot;;
+const user = {
+  name,                              // shorthand property
+  [&quot;role&quot; + &quot;Name&quot;]: &quot;admin&quot;,        // computed key
+  greet() { return `Hi ${this.name}`; },  // method shorthand
+  get label() { return this.name.toUpperCase(); },  // getter
+  set label(v) { this.name = v; },                  // setter
+};
+
+user.name;              // &quot;Ada&quot;    — dot access
+user[&quot;name&quot;];           // &quot;Ada&quot;    — bracket access, any expression
+user?.email;            // undefined</code></pre>
+<p>Reading a missing property yields <code>undefined</code>; reading a property of <code>undefined</code> throws. <code>in</code> checks the prototype chain; <code>Object.hasOwn</code> checks only own properties.</p>
+<pre><code class='language-js'>&quot;toString&quot; in {};               // true  — inherited
+Object.hasOwn({}, &quot;toString&quot;);  // false</code></pre>
+<h3>8.2 Property descriptors</h3>
+<p>Every property has flags: <code>writable</code>, <code>enumerable</code>, <code>configurable</code>. Object literal properties are all <code>true</code>.</p>
+<pre><code class='language-js'>const obj = {};
+Object.defineProperty(obj, &quot;id&quot;, {
+  value: 42,
+  writable: false,
+  enumerable: false,
+  configurable: false,
+});
+obj.id = 99;            // silently ignored (throws in strict mode)
+Object.keys(obj);       // [] — non-enumerable</code></pre>
+<table><thead><tr>
+<th>Operation</th>
+<th>Prevents adding</th>
+<th>Prevents deleting</th>
+<th>Prevents changing values</th>
+</tr></thead><tbody>
+<tr><td><code>Object.preventExtensions</code></td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td><code>Object.seal</code></td><td>Yes</td><td>Yes</td><td>No</td></tr>
+<tr><td><code>Object.freeze</code></td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+</tbody></table>
+<p>All three are <strong>shallow</strong>. Deep-freeze requires a recursive walk.</p>
+<h3>8.3 <code>Object</code> static methods</h3>
+<table><thead><tr>
+<th>Method</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr></thead><tbody>
+<tr><td><code>Object.keys/values/entries</code></td><td>Own enumerable data</td><td><code>Object.entries({a:1})</code> → <code>[[&quot;a&quot;,1]]</code></td></tr>
+<tr><td><code>Object.fromEntries</code></td><td>Pairs → object</td><td><code>Object.fromEntries([[&quot;a&quot;,1]])</code></td></tr>
+<tr><td><code>Object.assign</code></td><td>Shallow merge into target</td><td><code>Object.assign({}, a, b)</code></td></tr>
+<tr><td><code>Object.create(proto)</code></td><td>New object with given prototype</td><td><code>Object.create(null)</code></td></tr>
+<tr><td><code>Object.getPrototypeOf</code></td><td>Read prototype</td><td></td></tr>
+<tr><td><code>Object.hasOwn</code></td><td>Own-property test</td><td></td></tr>
+<tr><td><code>Object.freeze/seal</code></td><td>Immutability levels</td><td></td></tr>
+<tr><td><code>Object.groupBy</code></td><td>Group into object</td><td><code>Object.groupBy(items, x =&gt; x.type)</code></td></tr>
+<tr><td><code>Object.getOwnPropertyNames</code></td><td>Includes non-enumerable</td><td></td></tr>
+</tbody></table>
+<pre><code class='language-js'>const merged = { ...defaults, ...overrides };   // spread: shallow, own enumerable
+const clone = structuredClone(original);        // deep clone (see §13.4)</code></pre>
+<blockquote><p>Spread and <code>Object.assign</code> copy <strong>references</strong> for nested objects. Mutating <code>merged.nested</code> also mutates the source.</p></blockquote>
+<h3>8.4 Prototypes and inheritance</h3>
+<p>Each object has an internal <code>[[Prototype]]</code> link. Property lookup walks that chain until it finds the key or reaches <code>null</code>. <code>Object.create</code> builds a chain explicitly.</p>
+<pre><code class='language-js'>const animal = { speak() { return `${this.name} speaks`; } };
+const dog = Object.create(animal);
+dog.name = &quot;Rex&quot;;
+dog.speak();                       // &quot;Rex speaks&quot; — inherited method
+Object.getPrototypeOf(dog) === animal;  // true</code></pre>
+<p><code>obj.__proto__</code> is a legacy accessor; prefer <code>Object.getPrototypeOf</code> / <code>Object.setPrototypeOf</code> (the latter is slow and should be avoided after creation).</p>
+<h3>8.5 Class syntax</h3>
+<p>Classes are prototypes with cleaner syntax: strict by default, non-enumerable methods, and a constructor that must be called with <code>new</code>.</p>
+<pre><code class='language-js'>class Animal {
+  #energy = 100;                    // private field
+  static count = 0;                 // static field
+  static { Animal.count = 0; }      // static initialization block
+
+  constructor(name) {
+    this.name = name;
+    Animal.count++;
+  }
+
+  speak() { return `${this.name} makes a sound`; }
+  get energy() { return this.#energy; }
+  set energy(v) { this.#energy = Math.max(0, Math.min(100, v)); }
+  static isAnimal(x) { return x instanceof Animal; }
+
+  hasEnergy() { return #energy in this; }   // private brand check
+}
+
+class Dog extends Animal {
+  constructor(name, breed) {
+    super(name);                    // must run before using `this`
+    this.breed = breed;
+  }
+  speak() { return `${super.speak()} — woof`; }
+}
+
+const rex = new Dog(&quot;Rex&quot;, &quot;Lab&quot;);
+rex.speak();            // &quot;Rex makes a sound — woof&quot;
+rex.energy;             // 100
+Animal.isAnimal(rex);   // true</code></pre>
+<p>Key facts:</p>
+<ul><li><strong>Private fields</strong> (<code>#x</code>) are truly inaccessible outside the class body; <code>#x in obj</code> tests presence.</li><li><strong>Static</strong> members belong to the class, not instances.</li><li><strong><code>super</code></strong> calls the parent constructor or method; it is only valid in derived classes and object methods.</li><li><strong>Class fields</strong> are initialized per instance, in declaration order, before the constructor body (after <code>super</code> in derived classes).</li><li><strong><code>instanceof</code></strong> checks the prototype chain; it fails across realms (iframes) and for objects created with <code>Object.create(null)</code>.</li></ul>
+<h3>8.6 Composition over inheritance</h3>
+<p>Inheritance couples classes; composition assembles behavior. Prefer small objects and functions combined explicitly.</p>
+<pre><code class='language-js'>const canFly = (state) =&gt; ({ fly: () =&gt; `${state.name} flies` });
+const canSwim = (state) =&gt; ({ swim: () =&gt; `${state.name} swims` });
+
+const duck = { name: &quot;Duck&quot;, ...canFly({ name: &quot;Duck&quot; }), ...canSwim({ name: &quot;Duck&quot; }) };
+duck.fly();    // &quot;Duck flies&quot;</code></pre>
+<h3>8.7 Property order</h3>
+<p><code>Object.keys</code> returns integer-like keys in ascending numeric order first, then string keys in insertion order, then symbols in insertion order. Do not rely on object order for logic; use a <code>Map</code> when order is a requirement.</p>
+<h2>9. Arrays</h2>
+<p>Arrays are objects with numeric indices, a <code>length</code> property, and <code>Array.prototype</code>. They are dynamic, can be sparse, and are optimized for packed, same-type elements.</p>
+<h3>9.1 Creation</h3>
+<pre><code class='language-js'>const a = [1, 2, 3];
+const b = new Array(3);          // [ &lt;3 empty items&gt; ] — length, not values
+const c = Array.of(3);           // [3]
+const d = Array.from(&quot;abc&quot;);     // [&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]
+const e = Array.from({ length: 3 }, (_, i) =&gt; i * 2); // [0,2,4]
+const f = [...new Set([1, 1, 2])]; // [1,2]
+Array.isArray(a);                 // true — use this, not typeof</code></pre>
+<p><code>new Array(n)</code> creates holes; methods like <code>map</code> and <code>forEach</code> skip them. <code>Array.from({length: n})</code> creates real <code>undefined</code> slots and is safer for initialization.</p>
+<h3>9.2 Mutating vs non-mutating</h3>
+<table><thead><tr>
+<th>Mutates the array</th>
+<th>Returns a new array</th>
+</tr></thead><tbody>
+<tr><td><code>push</code>, <code>pop</code>, <code>shift</code>, <code>unshift</code></td><td><code>slice</code>, <code>concat</code>, <code>flat</code>, <code>flatMap</code></td></tr>
+<tr><td><code>splice</code>, <code>sort</code>, <code>reverse</code>, <code>fill</code>, <code>copyWithin</code></td><td><code>map</code>, <code>filter</code>, <code>toSorted</code>, <code>toReversed</code>, <code>toSpliced</code>, <code>with</code></td></tr>
+</tbody></table>
+<p>The <code>to*</code> methods (ES2023) are the immutable counterparts of the classic mutators — useful in React-style state updates and anywhere shared arrays must not be changed.</p>
+<h3>9.3 Core methods</h3>
+<table><thead><tr>
+<th>Method</th>
+<th>What it does</th>
+<th>Example → result</th>
+</tr></thead><tbody>
+<tr><td><code>push(...items)</code></td><td>Append; returns new length</td><td><code>[1].push(2)</code> → <code>2</code></td></tr>
+<tr><td><code>pop()</code></td><td>Remove and return last</td><td><code>[1,2].pop()</code> → <code>2</code></td></tr>
+<tr><td><code>shift()</code></td><td>Remove and return first</td><td><code>[1,2].shift()</code> → <code>1</code></td></tr>
+<tr><td><code>unshift(...items)</code></td><td>Prepend; returns new length</td><td><code>[2].unshift(1)</code> → <code>2</code></td></tr>
+<tr><td><code>splice(start, n, ...items)</code></td><td>Remove/insert in place; returns removed</td><td><code>[1,2,3].splice(1,1,9)</code> → <code>[2]</code>, array <code>[1,9,3]</code></td></tr>
+<tr><td><code>slice(start, end)</code></td><td>Copy a range; negatives count from end</td><td><code>[1,2,3].slice(-2)</code> → <code>[2,3]</code></td></tr>
+<tr><td><code>concat(...arrs)</code></td><td>Concatenate, one level deep</td><td><code>[1].concat([2],[3])</code> → <code>[1,2,3]</code></td></tr>
+<tr><td><code>join(sep)</code></td><td>Join into a string</td><td><code>[1,2].join(&quot;-&quot;)</code> → <code>&quot;1-2&quot;</code></td></tr>
+<tr><td><code>indexOf(x)</code> / <code>lastIndexOf(x)</code></td><td>Position or <code>-1</code></td><td></td></tr>
+<tr><td><code>includes(x)</code></td><td>Boolean membership (handles <code>NaN</code>)</td><td><code>[NaN].includes(NaN)</code> → <code>true</code></td></tr>
+<tr><td><code>at(i)</code></td><td>Index, negatives from end</td><td><code>[1,2,3].at(-1)</code> → <code>3</code></td></tr>
+<tr><td><code>find(fn)</code> / <code>findIndex(fn)</code></td><td>First match / its index</td><td></td></tr>
+<tr><td><code>findLast(fn)</code> / <code>findLastIndex(fn)</code></td><td>Last match / its index</td><td></td></tr>
+<tr><td><code>filter(fn)</code></td><td>Keep items where <code>fn</code> is truthy</td><td><code>[1,2,3].filter(n =&gt; n&gt;1)</code> → <code>[2,3]</code></td></tr>
+<tr><td><code>map(fn)</code></td><td>Transform each item</td><td><code>[1,2].map(n =&gt; n*2)</code> → <code>[2,4]</code></td></tr>
+<tr><td><code>flatMap(fn)</code></td><td>Map, then flatten one level</td><td><code>[[1],[2]].flatMap(x =&gt; x)</code> → <code>[1,2]</code></td></tr>
+<tr><td><code>forEach(fn)</code></td><td>Run side effects; returns <code>undefined</code></td><td>Cannot <code>break</code></td></tr>
+<tr><td><code>reduce(fn, init)</code></td><td>Fold to a single value</td><td>See below</td></tr>
+<tr><td><code>some(fn)</code> / <code>every(fn)</code></td><td>Any / all satisfy predicate</td><td>Short-circuits</td></tr>
+<tr><td><code>sort(cmp)</code></td><td>Sort in place (default: string order)</td><td></td></tr>
+<tr><td><code>toSorted(cmp)</code></td><td>Sorted copy</td><td>ES2023</td></tr>
+<tr><td><code>reverse()</code> / <code>toReversed()</code></td><td>Reverse in place / copy</td><td></td></tr>
+<tr><td><code>flat(depth)</code></td><td>Flatten nested arrays</td><td><code>[1,[2,[3]]].flat(Infinity)</code></td></tr>
+<tr><td><code>fill(value, s, e)</code></td><td>Fill in place</td><td><code>Array(3).fill(0)</code></td></tr>
+<tr><td><code>copyWithin(target, s, e)</code></td><td>Copy a slice within itself</td><td></td></tr>
+<tr><td><code>with(index, value)</code></td><td>Copy with one slot replaced</td><td><code>[1,2].with(0,9)</code> → <code>[9,2]</code></td></tr>
+<tr><td><code>keys()</code> / <code>values()</code> / <code>entries()</code></td><td>Iterators</td><td></td></tr>
+</tbody></table>
+<h3>9.4 <code>reduce</code> — the general tool</h3>
+<p><code>reduce</code> walks the array carrying an accumulator. Supplying an initial value is almost always correct; without it, an empty array throws and the first element becomes the seed.</p>
+<pre><code class='language-js'>[1, 2, 3].reduce((sum, n) =&gt; sum + n, 0);          // 6
+[&quot;a&quot;,&quot;b&quot;,&quot;a&quot;].reduce((acc, s) =&gt; {
+  acc[s] = (acc[s] || 0) + 1;
+  return acc;
+}, {});                                            // { a: 2, b: 1 }
+[[1,2],[3,4]].reduce((acc, a) =&gt; acc.concat(a), []); // [1,2,3,4]</code></pre>
+<p><code>reduce</code> can express almost anything — but <code>map</code>, <code>filter</code>, <code>some</code>, and <code>Object.groupBy</code> communicate intent better and should be preferred when they fit.</p>
+<h3>9.5 Sorting</h3>
+<p>The default comparator converts elements to <strong>strings</strong> and sorts lexicographically, so numbers misbehave. Always pass a comparator for non-strings. <code>sort</code> mutates; <code>toSorted</code> does not. Sorting is stable in modern engines.</p>
+<pre><code class='language-js'>[10, 1, 2].sort();                    // [1, 10, 2] — wrong for numbers
+[10, 1, 2].sort((a, b) =&gt; a - b);     // [1, 2, 10] ascending
+[10, 1, 2].sort((a, b) =&gt; b - a);     // [10, 2, 1] descending
+
+const byName = (a, b) =&gt; a.name.localeCompare(b.name);
+users.toSorted(byName);</code></pre>
+<p>For locale-aware text, <code>localeCompare</code> handles accents and case; a raw <code>&lt;</code> comparison compares UTF-16 code units.</p>
+<h3>9.6 Iteration patterns</h3>
+<pre><code class='language-js'>for (const item of arr) { /* values, supports break/continue/await */ }
+arr.forEach((item, index) =&gt; { /* no break; skips holes */ });
+for (const [i, item] of arr.entries()) { }</code></pre>
+<p>Use <code>for...of</code> when you need early exit or <code>await</code>; use <code>forEach</code> only for simple side effects. <code>await</code> inside <code>forEach</code> does <strong>not</strong> wait — see §17.7.</p>
+<h3>9.7 Typed arrays</h3>
+<p><code>Int8Array</code>, <code>Uint8Array</code>, <code>Float64Array</code>, and friends store raw binary data with fixed element types and length. They power canvas pixels, audio, WebGL, and network buffers. They are array-like but not arrays: <code>Array.isArray(new Uint8Array())</code> is <code>false</code>. Use <code>ArrayBuffer</code> and <code>DataView</code> for binary protocols.</p>
+<h2>10. Strings</h2>
+<p>Strings are immutable sequences of UTF-16 code units. Every “modifying” method returns a new string. Indexing reads code units, not user-perceived characters.</p>
+<pre><code class='language-js'>const s = &quot;héllo&quot;;
+s.length;          // 5
+s[0];              // &quot;h&quot;
+&quot;😀&quot;.length;       // 2 — surrogate pair
+[... &quot;😀&quot;].length;  // 1 — code point iteration</code></pre>
+<h3>10.1 Template literals</h3>
+<p>Backticks support interpolation and multi-line text. Tagged templates receive the literal chunks plus interpolated values, enabling DSLs (SQL, HTML, i18n).</p>
+<pre><code class='language-js'>const user = { name: &quot;Ada&quot; };
+const msg = `Hello ${user.name},
+welcome back.`;
+
+function tag(strings, ...values) {
+  return strings.raw.reduce((out, s, i) =&gt; out + s + (values[i] ?? &quot;&quot;), &quot;&quot;);
+}
+tag`Sum: ${1 + 2}`;   // &quot;Sum: 3&quot;</code></pre>
+<h3>10.2 Methods</h3>
+<table><thead><tr>
+<th>Method</th>
+<th>What it does</th>
+<th>Example → result</th>
+</tr></thead><tbody>
+<tr><td><code>at(i)</code></td><td>Character at index; negatives from end</td><td><code>&quot;abc&quot;.at(-1)</code> → <code>&quot;c&quot;</code></td></tr>
+<tr><td><code>charAt(i)</code> / <code>charCodeAt(i)</code></td><td>UTF-16 unit / its code</td><td></td></tr>
+<tr><td><code>codePointAt(i)</code></td><td>Full Unicode code point</td><td></td></tr>
+<tr><td><code>includes(sub)</code></td><td>Contains substring</td><td></td></tr>
+<tr><td><code>startsWith</code> / <code>endsWith</code></td><td>Prefix / suffix test</td><td></td></tr>
+<tr><td><code>indexOf</code> / <code>lastIndexOf</code></td><td>Position or <code>-1</code></td><td></td></tr>
+<tr><td><code>slice(start, end)</code></td><td>Substring; negatives allowed</td><td><code>&quot;hello&quot;.slice(-3)</code> → <code>&quot;llo&quot;</code></td></tr>
+<tr><td><code>substring(start, end)</code></td><td>Like slice but swaps and clamps</td><td>Avoid; prefer <code>slice</code></td></tr>
+<tr><td><code>split(sep, limit)</code></td><td>String → array</td><td><code>&quot;a,b&quot;.split(&quot;,&quot;)</code> → <code>[&quot;a&quot;,&quot;b&quot;]</code></td></tr>
+<tr><td><code>replace(pat, rep)</code></td><td>First match</td><td></td></tr>
+<tr><td><code>replaceAll(pat, rep)</code></td><td>All matches; requires global regex</td><td></td></tr>
+<tr><td><code>match(regex)</code></td><td>Match array or <code>null</code></td><td></td></tr>
+<tr><td><code>matchAll(regex)</code></td><td>Iterator of all matches (needs <code>g</code>)</td><td></td></tr>
+<tr><td><code>search(regex)</code></td><td>Index of first match</td><td></td></tr>
+<tr><td><code>toUpperCase</code> / <code>toLowerCase</code></td><td>Case conversion (locale-insensitive)</td><td></td></tr>
+<tr><td><code>toLocaleUpperCase/LowerCase</code></td><td>Locale-aware casing</td><td></td></tr>
+<tr><td><code>trim</code> / <code>trimStart</code> / <code>trimEnd</code></td><td>Strip whitespace</td><td></td></tr>
+<tr><td><code>padStart(n, s)</code> / <code>padEnd</code></td><td>Pad to length</td><td><code>&quot;7&quot;.padStart(3,&quot;0&quot;)</code> → <code>&quot;007&quot;</code></td></tr>
+<tr><td><code>repeat(n)</code></td><td>Repeat</td><td><code>&quot;ab&quot;.repeat(3)</code> → <code>&quot;ababab&quot;</code></td></tr>
+<tr><td><code>concat(...)</code></td><td>Join strings</td><td>Prefer <code>+</code> or templates</td></tr>
+<tr><td><code>localeCompare(other)</code></td><td>Locale-aware ordering</td><td></td></tr>
+<tr><td><code>normalize(form)</code></td><td>Unicode normalization</td><td><code>&quot;e\u0301&quot;.normalize(&quot;NFC&quot;)</code></td></tr>
+<tr><td><code>isWellFormed()</code> / <code>toWellFormed()</code></td><td>Lone surrogate checks</td><td>ES2024</td></tr>
+</tbody></table>
+<h3>10.3 Practical recipes</h3>
+<pre><code class='language-js'>const slugify = (text) =&gt;
+  text.toLowerCase().normalize(&quot;NFKD&quot;)
+    .replace(/[\u0300-\u036f]/g, &quot;&quot;)   // strip accents
+    .replace(/[^a-z0-9]+/g, &quot;-&quot;)
+    .replace(/(^-|-$)/g, &quot;&quot;);
+
+const titleCase = (s) =&gt;
+  s.replace(/\b\w/g, (c) =&gt; c.toUpperCase());
+
+const truncate = (s, n) =&gt;
+  s.length &lt;= n ? s : s.slice(0, n - 1).trimEnd() + &quot;…&quot;;
+
+const escapeHtml = (s) =&gt;
+  s.replace(/[&amp;&lt;&gt;&quot;&#x27;]/g, (c) =&gt; ({
+    &quot;&amp;&quot;: &quot;&amp;amp;&quot;, &quot;&lt;&quot;: &quot;&amp;lt;&quot;, &quot;&gt;&quot;: &quot;&amp;gt;&quot;, &#x27;&quot;&#x27;: &quot;&amp;quot;&quot;, &quot;&#x27;&quot;: &quot;&amp;#39;&quot;,
+  })[c]);</code></pre>
+<p>Converting to string: <code>String(x)</code> is explicit and safe; <code></code> <code>${x}</code> <code></code> invokes <code>Symbol.toPrimitive</code>/<code>toString</code>; <code>x + &quot;&quot;</code> also coerces but behaves oddly for objects and symbols.</p>
+<h2>11. Numbers, Math, and BigInt</h2>
+<p>JavaScript&#x27;s <code>Number</code> type is a single IEEE-754 double-precision floating point value. It represents integers exactly up to <code>2^53 - 1</code> and cannot represent most decimal fractions exactly.</p>
+<pre><code class='language-js'>0.1 + 0.2;                    // 0.30000000000000004
+0.1 + 0.2 === 0.3;            // false
+Number.MAX_SAFE_INTEGER;      // 9007199254740991
+Number.MIN_SAFE_INTEGER;      // -9007199254740991
+2 ** 53 === 2 ** 53 + 1;      // true — precision exhausted</code></pre>
+<h3>11.1 Number statics</h3>
+<table><thead><tr>
+<th>Member</th>
+<th>Use</th>
+</tr></thead><tbody>
+<tr><td><code>Number.isInteger(x)</code></td><td>True for whole numbers (no coercion)</td></tr>
+<tr><td><code>Number.isSafeInteger(x)</code></td><td>Within the exact-integer range</td></tr>
+<tr><td><code>Number.isFinite(x)</code> / <code>isFinite(x)</code></td><td>Finite test; global version coerces</td></tr>
+<tr><td><code>Number.isNaN(x)</code> / <code>isNaN(x)</code></td><td>NaN test; global version coerces</td></tr>
+<tr><td><code>Number.parseFloat</code> / <code>parseInt</code></td><td>Parse leading numeric text; <code>parseInt</code> takes a radix</td></tr>
+<tr><td><code>Number.EPSILON</code></td><td>Smallest difference near 1</td></tr>
+<tr><td><code>Number.MAX_VALUE</code> / <code>MIN_VALUE</code></td><td>Range limits</td></tr>
+<tr><td><code>Number.POSITIVE_INFINITY</code> / <code>NEGATIVE_INFINITY</code></td><td>Infinity values</td></tr>
+</tbody></table>
+<pre><code class='language-js'>parseInt(&quot;10px&quot;, 10);      // 10  — stops at the first invalid char
+parseFloat(&quot;3.14abc&quot;);     // 3.14
+Number(&quot;10px&quot;);            // NaN — whole-string conversion
+(1234.5678).toFixed(2);    // &quot;1234.57&quot; — returns a string
+(255).toString(16);        // &quot;ff&quot;
+Number(&quot;0b1010&quot;);          // 10</code></pre>
+<h3>11.2 Floating-point practice</h3>
+<p>Compare with a tolerance, and do money in integer cents.</p>
+<pre><code class='language-js'>const nearlyEqual = (a, b, eps = Number.EPSILON * 100) =&gt; Math.abs(a - b) &lt; eps;
+
+const cents = (dollars) =&gt; Math.round(dollars * 100);
+const addMoney = (a, b) =&gt; (cents(a) + cents(b)) / 100;
+addMoney(0.1, 0.2);        // 0.3
+
+const roundTo = (n, places = 2) =&gt;
+  Math.round((n + Number.EPSILON) * 10 ** places) / 10 ** places;</code></pre>
+<h3>11.3 <code>Math</code></h3>
+<table><thead><tr>
+<th>Function</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr></thead><tbody>
+<tr><td><code>Math.round</code></td><td>Nearest integer (half up)</td><td><code>2.5</code> → <code>3</code>, <code>-2.5</code> → <code>-2</code></td></tr>
+<tr><td><code>Math.floor</code> / <code>ceil</code></td><td>Down / up</td><td></td></tr>
+<tr><td><code>Math.trunc</code></td><td>Drop the fraction toward zero</td><td><code>-2.7</code> → <code>-2</code></td></tr>
+<tr><td><code>Math.abs</code></td><td>Magnitude</td><td></td></tr>
+<tr><td><code>Math.sign</code></td><td><code>-1</code>, <code>0</code>, or <code>1</code></td><td></td></tr>
+<tr><td><code>Math.min</code> / <code>max</code></td><td>Extremes</td><td><code>Math.max(...arr)</code></td></tr>
+<tr><td><code>Math.pow</code> / <code>**</code></td><td>Power</td><td></td></tr>
+<tr><td><code>Math.sqrt</code> / <code>cbrt</code></td><td>Roots</td><td></td></tr>
+<tr><td><code>Math.hypot</code></td><td>Euclidean norm</td><td></td></tr>
+<tr><td><code>Math.random</code></td><td><code>[0, 1)</code></td><td>Not cryptographic</td></tr>
+<tr><td><code>Math.log</code>, <code>exp</code>, trig functions</td><td>Math library</td><td></td></tr>
+</tbody></table>
+<pre><code class='language-js'>const randInt = (min, max) =&gt; Math.floor(Math.random() * (max - min + 1)) + min;
+const clamp = (n, lo, hi) =&gt; Math.min(hi, Math.max(lo, n));
+
+// Cryptographic randomness — passwords, tokens, IDs
+crypto.getRandomValues(new Uint32Array(1))[0];
+crypto.randomUUID();          // RFC 4122 v4 UUID</code></pre>
+<blockquote><p><code>Math.random()</code> is fine for games and jitter, never for security. Use the Web Crypto API. For very large arrays, <code>Math.max(...arr)</code> can overflow the call stack; use <code>reduce</code>.</p></blockquote>
+<h3>11.4 BigInt</h3>
+<p><code>BigInt</code> represents arbitrary-precision integers. Literals end in <code>n</code>. It cannot be mixed with <code>Number</code> in arithmetic, and <code>Math</code> functions do not accept it.</p>
+<pre><code class='language-js'>const big = 9007199254740993n;
+big + 1n;                 // 9007199254740994n
+big / 2n;                 // truncates toward zero
+// big + 1;               // TypeError: cannot mix BigInt and Number
+BigInt(&quot;123&quot;);            // 123n
+// JSON.stringify(1n);    // TypeError — serialize as a string yourself</code></pre>
+<p>Use BigInt for database IDs, cryptography, and exact large-integer math — not for money in most apps (integer cents in <code>Number</code> is simpler) and not for performance-sensitive numeric loops.</p>
+<h3>11.5 Formatting with <code>Intl</code></h3>
+<p><code>toFixed</code> is fine for simple display; <code>Intl.NumberFormat</code> handles currency, grouping, and locale rules.</p>
+<pre><code class='language-js'>new Intl.NumberFormat(&quot;en-US&quot;, { style: &quot;currency&quot;, currency: &quot;USD&quot; })
+  .format(1234.5);                                  // &quot;$1,234.50&quot;
+
+new Intl.NumberFormat(&quot;de-DE&quot;).format(1234.5);      // &quot;1.234,5&quot;
+
+new Intl.NumberFormat(&quot;en&quot;, { notation: &quot;compact&quot; })
+  .format(1500000);                                 // &quot;1.5M&quot;
+
+(0.256).toLocaleString(&quot;en&quot;, { style: &quot;percent&quot; }); // &quot;26%&quot;</code></pre>
+<h2>12. Dates and Time</h2>
+<p><code>Date</code> is a single instant in time (milliseconds since the Unix epoch, UTC) plus local-time accessors. It is mutable and has several API traps.</p>
+<pre><code class='language-js'>const now = new Date();                 // current instant
+const fromMs = new Date(0);             // 1970-01-01T00:00:00.000Z
+const fromIso = new Date(&quot;2026-12-03T10:30:00Z&quot;);  // explicit UTC
+const local = new Date(2026, 11, 3, 10, 30);       // local time; month is 0-based!</code></pre>
+<h3>12.1 The traps</h3>
+<ul><li><strong>Months are 0-indexed</strong> (<code>0</code> = January, <code>11</code> = December) but days of the month are 1-indexed.</li><li><strong><code>getDay()</code></strong><strong> is 0 = Sunday</strong>, while <code>getDate()</code> is the day of the month.</li><li><strong>Date-only ISO strings</strong> (<code>&quot;2026-12-03&quot;</code>) parse as <strong>UTC</strong>; date-time strings without a zone parse as <strong>local</strong>.</li><li><strong><code>new Date(&quot;…&quot;)</code></strong><strong> parsing of non-ISO formats is implementation-defined.</strong> Prefer ISO 8601 or explicit numeric arguments.</li><li><strong><code>Date</code></strong><strong> is mutable</strong>: <code>setMonth</code> changes the instance in place, which breaks React state and shared references.</li><li><strong>Adding 24 hours is not adding a day</strong> across daylight-saving transitions.</li></ul>
+<pre><code class='language-js'>new Date(&quot;2026-12-03&quot;).getDate();        // 3
+new Date(&quot;2026-12-03&quot;).getHours();       // 0 in UTC; may differ locally
+new Date(2026, 11, 3).getMonth();        // 11
+new Date(&quot;not a date&quot;).getTime();        // NaN
+Number.isNaN(new Date(&quot;x&quot;).getTime());   // true — reliable validity test</code></pre>
+<h3>12.2 Construction, reading, and arithmetic</h3>
+<table><thead><tr>
+<th>Operation</th>
+<th>Code</th>
+</tr></thead><tbody>
+<tr><td>Current timestamp</td><td><code>Date.now()</code></td></tr>
+<tr><td>Parse ISO</td><td><code>Date.parse(&quot;2026-12-03T10:30:00Z&quot;)</code></td></tr>
+<tr><td>To ISO (UTC)</td><td><code>d.toISOString()</code></td></tr>
+<tr><td>To locale string</td><td><code>d.toLocaleString(&quot;en-GB&quot;)</code></td></tr>
+<tr><td>Components (local)</td><td><code>getFullYear</code>, <code>getMonth</code>, <code>getDate</code>, <code>getHours</code>, <code>getMinutes</code></td></tr>
+<tr><td>Components (UTC)</td><td><code>getUTCFullYear</code>, <code>getUTCMonth</code>, …</td></tr>
+<tr><td>Set components</td><td><code>setFullYear</code>, <code>setMonth</code>, …</td></tr>
+<tr><td>Difference</td><td><code>b - a</code> (milliseconds)</td></tr>
+<tr><td>Add time</td><td><code>new Date(d.getTime() + 86_400_000)</code></td></tr>
+</tbody></table>
+<pre><code class='language-js'>const start = Date.now();
+await doWork();
+const elapsedMs = Date.now() - start;
+
+const daysBetween = (a, b) =&gt;
+  Math.round((b - a) / 86_400_000);
+
+const startOfDay = (d) =&gt;
+  new Date(d.getFullYear(), d.getMonth(), d.getDate());
+
+const addDays = (d, n) =&gt; {
+  const copy = new Date(d);
+  copy.setDate(copy.getDate() + n);   // calendar-aware, unlike +86400000
+  return copy;
+};</code></pre>
+<h3>12.3 Formatting</h3>
+<pre><code class='language-js'>const fmt = new Intl.DateTimeFormat(&quot;en-US&quot;, {
+  dateStyle: &quot;long&quot;, timeStyle: &quot;short&quot;, timeZone: &quot;America/New_York&quot;,
+});
+fmt.format(new Date(&quot;2026-12-03T15:00:00Z&quot;));   // &quot;December 3, 2026 at 10:00 AM&quot;
+
+new Intl.RelativeTimeFormat(&quot;en&quot;, { numeric: &quot;auto&quot; })
+  .format(-2, &quot;day&quot;);                            // &quot;2 days ago&quot;</code></pre>
+<h3>12.4 <code>Temporal</code> — the modern date API</h3>
+<p><code>Temporal</code> fixes <code>Date</code>&#x27;s design flaws: immutable values, explicit time zones, separate calendar dates from instants, and first-class durations. It is shipping in current engines; check support before relying on it in older targets.</p>
+<pre><code class='language-js'>const date = Temporal.PlainDate.from(&quot;2026-12-03&quot;);
+date.add({ days: 30 }).toString();          // &quot;2027-01-02&quot;
+date.dayOfWeek;                             // 4 (Thursday; 1 = Monday)
+
+const meeting = Temporal.ZonedDateTime.from(
+  &quot;2026-12-03T10:00[Europe/London]&quot;
+);
+meeting.withTimeZone(&quot;Asia/Tokyo&quot;).toString();
+
+Temporal.Now.instant();                     // precise current instant
+Temporal.PlainDate.from(&quot;2026-12-03&quot;).until(&quot;2027-01-02&quot;).days; // 30</code></pre>
+<blockquote><p><strong>Rule.</strong> Store instants as ISO strings or epoch milliseconds (UTC). Convert to local time only for display. Never persist a <code>Date</code> object; serialize it.</p></blockquote>
+<h1 class='part'>Part II — Data and Iteration</h1>
+<h2>13. Collections: Map, Set, and Weak Collections</h2>
+<h3>13.1 <code>Map</code> vs plain object</h3>
+<table><thead><tr>
+<th>Feature</th>
+<th><code>Object</code></th>
+<th><code>Map</code></th>
+</tr></thead><tbody>
+<tr><td>Key types</td><td>Strings and symbols</td><td>Any value, including objects</td></tr>
+<tr><td>Key order</td><td>Integer keys first, then insertion</td><td>Pure insertion order</td></tr>
+<tr><td>Size</td><td><code>Object.keys(o).length</code></td><td><code>map.size</code></td></tr>
+<tr><td>Prototype keys</td><td>Inherited keys can collide</td><td>No prototype pollution</td></tr>
+<tr><td>Iteration</td><td><code>Object.entries</code></td><td>Directly iterable</td></tr>
+<tr><td>JSON</td><td>Native-ish</td><td>Needs conversion</td></tr>
+<tr><td>Best for</td><td>Records with fixed shape</td><td>Dynamic keys, caches, counters</td></tr>
+</tbody></table>
+<pre><code class='language-js'>const map = new Map([[&quot;a&quot;, 1], [&quot;b&quot;, 2]]);
+map.set(&quot;c&quot;, 3).set(&quot;d&quot;, 4);      // chainable
+map.get(&quot;a&quot;);                      // 1
+map.has(&quot;b&quot;);                      // true
+map.delete(&quot;c&quot;);                   // true
+map.size;                          // 3
+
+for (const [key, value] of map) { }
+[...map.keys()];                   // [&quot;a&quot;,&quot;b&quot;,&quot;d&quot;]
+Object.fromEntries(map);           // { a: 1, b: 2, d: 4 }
+new Map(Object.entries({ x: 1 })); // Map { &quot;x&quot; =&gt; 1 }</code></pre>
+<p>Keys use <strong>SameValueZero</strong>: <code>NaN</code> equals <code>NaN</code> as a key, and <code>-0</code> and <code>+0</code> are the same key. Object keys are compared by reference, so two structurally equal objects are different keys.</p>
+<pre><code class='language-js'>const cache = new Map();
+const key = { id: 1 };
+cache.set(key, &quot;value&quot;);
+cache.get({ id: 1 });              // undefined — different reference</code></pre>
+<h3>13.2 <code>Set</code></h3>
+<p>A set stores unique values using SameValueZero. Insertion order is preserved.</p>
+<pre><code class='language-js'>const set = new Set([1, 2, 2, 3]);
+set.size;                  // 3
+set.add(4).add(4);         // still 4 elements
+set.has(2);                // true
+set.delete(1);
+[...set];                  // [2, 3, 4]
+
+const unique = (arr) =&gt; [...new Set(arr)];</code></pre>
+<p><strong>Set operations</strong> (ES2025) return new sets and make set algebra readable:</p>
+<pre><code class='language-js'>const a = new Set([1, 2, 3]);
+const b = new Set([2, 3, 4]);
+
+a.union(b);                  // Set {1,2,3,4}
+a.intersection(b);           // Set {2,3}
+a.difference(b);             // Set {1}
+a.symmetricDifference(b);    // Set {1,4}
+a.isSubsetOf(b);             // false
+a.isSupersetOf(new Set([1]));// true
+a.isDisjointFrom(new Set([9]));// true</code></pre>
+<h3>13.3 Weak collections</h3>
+<p><code>WeakMap</code> and <code>WeakSet</code> hold <strong>weak</strong> references: if nothing else references a key object, the entry disappears and the memory is reclaimed. Keys must be objects (or non-registered symbols in current engines); the collections are not iterable and have no <code>size</code>.</p>
+<pre><code class='language-js'>const metadata = new WeakMap();
+
+function attach(el) {
+  metadata.set(el, { clicks: 0 });   // keyed by the element itself
+  el.addEventListener(&quot;click&quot;, () =&gt; metadata.get(el).clicks++);
+}
+// When `el` is removed and unreferenced, its metadata goes with it.</code></pre>
+<p>Use weak collections for:</p>
+<ul><li><strong>Private data</strong> attached to objects you do not control.</li><li><strong>Caches</strong> keyed by objects where stale entries should not leak.</li><li><strong>Bookkeeping</strong> that must not keep DOM nodes alive.</li></ul>
+<p><code>WeakRef</code> and <code>FinalizationRegistry</code> allow explicit weak references and cleanup callbacks, but timing is nondeterministic — never build correctness on them.</p>
+<h3>13.4 Copying: shallow vs deep</h3>
+<pre><code class='language-js'>const original = { a: 1, nested: { b: 2 } };
+
+const shallow = { ...original };
+shallow.nested.b = 99;
+original.nested.b;                 // 99 — shared reference
+
+const deep = structuredClone(original);   // handles Map, Set, Date, RegExp,
+deep.nested.b = 42;                       // typed arrays, cycles, Blobs
+original.nested.b;                        // 99 — independent</code></pre>
+<p><code>structuredClone</code> cannot clone functions, DOM nodes, class instances with methods, or symbols. <code>JSON.parse(JSON.stringify(x))</code> is a legacy deep clone that silently loses <code>undefined</code>, functions, <code>Date</code> types, <code>Map</code>/<code>Set</code>, and throws on cycles — do not use it for cloning.</p>
+<h2>14. Destructuring, Spread, and Rest</h2>
+<h3>14.1 Destructuring</h3>
+<p>Extract values by position (arrays/iterables) or by name (objects). Defaults apply only when the value is <code>undefined</code>.</p>
+<pre><code class='language-js'>const [first, second = 2, ...rest] = [1, undefined, 3, 4];
+// first=1, second=2, rest=[3,4]
+
+const { name, age = 18, role: title = &quot;user&quot; } = { name: &quot;Ada&quot;, role: &quot;admin&quot; };
+// name=&quot;Ada&quot;, age=18, title=&quot;admin&quot;
+
+const { address: { city } } = user;        // nested
+
+let a = 1, b = 2;
+[a, b] = [b, a];                            // swap
+
+for (const { id, tags = [] } of items) { }</code></pre>
+<p>Function parameters destructure the same way — a clean way to accept options objects:</p>
+<pre><code class='language-js'>function render({ id, className = &quot;&quot;, children = [] }) { }
+render({ id: &quot;app&quot; });</code></pre>
+<h3>14.2 Spread</h3>
+<p>Spread expands an iterable or object into a new context.</p>
+<pre><code class='language-js'>Math.max(...[3, 1, 4]);            // 4
+const copy = [...arr];             // shallow array copy
+const merged = { ...a, ...b };     // later keys win
+const chars = [...&quot;hello&quot;];        // [&quot;h&quot;,&quot;e&quot;,&quot;l&quot;,&quot;l&quot;,&quot;o&quot;]
+const nodes = [...document.querySelectorAll(&quot;li&quot;)];  // NodeList -&gt; Array</code></pre>
+<p>Spreading a string iterates code points, not UTF-16 units — the correct way to split emoji. Spreading an object copies own enumerable properties, ignores the prototype, and evaluates getters.</p>
+<h3>14.3 Rest</h3>
+<p>Rest collects the remainder. It must be last.</p>
+<pre><code class='language-js'>const [head, ...tail] = [1, 2, 3];           // head=1, tail=[2,3]
+const { password, ...safeUser } = user;      // omit a field
+function log(level, ...messages) { }</code></pre>
+<p><code>const { password, ...safeUser }</code> is the idiomatic “omit key” pattern; it copies the rest shallowly.</p>
+<h3>14.4 Defaults vs null</h3>
+<p>Defaults trigger on <code>undefined</code> only. If <code>null</code> is a meaningful input, handle it explicitly.</p>
+<pre><code class='language-js'>const withDefault = (x = 5) =&gt; x;
+withDefault(undefined);   // 5
+withDefault(null);        // null
+
+const robust = (x) =&gt; x ?? 5;
+robust(null);             // 5</code></pre>
+<h2>15. Iteration Protocols and Generators</h2>
+<h3>15.1 The iteration protocol</h3>
+<p>An <strong>iterable</strong> has a <code>Symbol.iterator</code> method returning an <strong>iterator</strong> — an object with <code>next()</code> that returns <code>{ value, done }</code>. <code>for...of</code>, spread, <code>Array.from</code>, <code>Map</code>/<code>Set</code> constructors, and <code>yield*</code> all consume iterables.</p>
+<pre><code class='language-js'>const range = {
+  from: 1,
+  to: 3,
+  [Symbol.iterator]() {
+    let current = this.from;
+    const last = this.to;
+    return {
+      next: () =&gt; (current &lt;= last
+        ? { value: current++, done: false }
+        : { value: undefined, done: true }),
+    };
+  },
+};
+
+[...range];          // [1, 2, 3]
+for (const n of range) { }</code></pre>
+<pre><code class='language-js'>const iterable = [1, 2, 3];
+const it = iterable[Symbol.iterator]();
+it.next();           // { value: 1, done: false }
+it.next();           // { value: 2, done: false }</code></pre>
+<h3>15.2 Generators</h3>
+<p>A generator function pauses at each <code>yield</code> and resumes on <code>next()</code>. It produces values lazily — ideal for sequences, parsers, and streaming.</p>
+<pre><code class='language-js'>function* ids() {
+  let n = 0;
+  while (true) yield ++n;          // infinite, but lazy
+}
+const gen = ids();
+gen.next().value;                  // 1
+gen.next().value;                  // 2
+
+function* chain() {
+  yield 1;
+  yield* [2, 3];                   // delegate to another iterable
+  return 4;                        // value is discarded by for...of
+}
+[...chain()];                      // [1, 2, 3]</code></pre>
+<p>Generators are <strong>two-way</strong>: <code>next(value)</code> sends a value back in, which becomes the result of the paused <code>yield</code>.</p>
+<pre><code class='language-js'>function* conversation() {
+  const name = yield &quot;What is your name?&quot;;
+  yield `Hello, ${name}`;
+}
+const g = conversation();
+g.next().value;                    // &quot;What is your name?&quot;
+g.next(&quot;Ada&quot;).value;               // &quot;Hello, Ada&quot;</code></pre>
+<h3>15.3 Async generators</h3>
+<p><code>async function*</code> yields promises and is consumed with <code>for await...of</code> — the natural fit for paginated APIs and streams.</p>
+<pre><code class='language-js'>async function* pages(url) {
+  let next = url;
+  while (next) {
+    const res = await fetch(next);
+    const body = await res.json();
+    yield body.items;
+    next = body.next;
+  }
+}
+
+for await (const items of pages(&quot;/api/items&quot;)) {
+  render(items);
+}</code></pre>
+<h3>15.4 Iterator helpers</h3>
+<p>Modern engines add chainable helpers to iterators, so lazy pipelines no longer need intermediate arrays:</p>
+<pre><code class='language-js'>[1, 2, 3, 4, 5].values()
+  .filter((n) =&gt; n % 2 === 1)
+  .map((n) =&gt; n * 10)
+  .take(2)
+  .toArray();                        // [10, 30]</code></pre>
+<p>Available helpers include <code>map</code>, <code>filter</code>, <code>take</code>, <code>drop</code>, <code>flatMap</code>, <code>reduce</code>, <code>some</code>, <code>every</code>, <code>find</code>, and <code>toArray</code>. They work on any iterator, including generator output.</p>
+<h2>16. Errors and Error Handling</h2>
+<h3>16.1 Error types</h3>
+<table><thead><tr>
+<th>Type</th>
+<th>Typical cause</th>
+</tr></thead><tbody>
+<tr><td><code>Error</code></td><td>Generic application error</td></tr>
+<tr><td><code>TypeError</code></td><td>Wrong type, calling a non-function, reading <code>null</code> property</td></tr>
+<tr><td><code>RangeError</code></td><td>Value outside allowed range (e.g. invalid array length)</td></tr>
+<tr><td><code>ReferenceError</code></td><td>Undeclared or TDZ variable</td></tr>
+<tr><td><code>SyntaxError</code></td><td>Invalid syntax or malformed JSON</td></tr>
+<tr><td><code>URIError</code></td><td>Malformed URI passed to encode/decode</td></tr>
+<tr><td><code>AggregateError</code></td><td>Several errors at once (<code>Promise.any</code>, <code>Error</code> groups)</td></tr>
+</tbody></table>
+<h3>16.2 <code>try</code> / <code>catch</code> / <code>finally</code></h3>
+<pre><code class='language-js'>try {
+  const data = JSON.parse(input);
+  process(data);
+} catch (err) {
+  if (err instanceof SyntaxError) {
+    console.error(&quot;Bad JSON:&quot;, err.message);
+  } else {
+    throw err;                       // never swallow unknown errors
+  }
+} finally {
+  cleanup();                         // always runs, even on return/throw
+}</code></pre>
+<p><code>finally</code> runs on every exit path. If <code>finally</code> itself returns or throws, it <strong>overrides</strong> the pending result — avoid <code>return</code> inside <code>finally</code>. A <code>catch</code> binding can be omitted when unused: <code>catch { }</code>.</p>
+<h3>16.3 Custom errors</h3>
+<p>Subclass <code>Error</code>, set <code>name</code>, pass <code>cause</code> for context, and keep the stack.</p>
+<pre><code class='language-js'>class ValidationError extends Error {
+  constructor(message, { field, cause } = {}) {
+    super(message, { cause });
+    this.name = &quot;ValidationError&quot;;
+    this.field = field;
+  }
+}
+
+throw new ValidationError(&quot;Email is invalid&quot;, { field: &quot;email&quot; });</code></pre>
+<p><code>err.cause</code> preserves the original error without string concatenation. <code>err.stack</code> is non-standard but universally available and invaluable in logs.</p>
+<h3>16.4 Asynchronous errors</h3>
+<p>Rejections are not caught by a surrounding synchronous <code>try</code> unless awaited. Unhandled rejections surface globally:</p>
+<pre><code class='language-js'>window.addEventListener(&quot;unhandledrejection&quot;, (event) =&gt; {
+  report(event.reason);
+  event.preventDefault();
+});
+
+process.on(&quot;unhandledRejection&quot;, (reason) =&gt; { });  // Node.js</code></pre>
+<h3>16.5 Patterns</h3>
+<ul><li><strong>Fail fast</strong> at boundaries: validate input, then trust it internally.</li><li><strong>Wrap and rethrow</strong> with context (<code>throw new Error(&quot;loading user&quot;, { cause: err })</code>).</li><li><strong>Retry</strong> only idempotent operations, with exponential backoff and a cap.</li><li><strong>Result objects</strong> avoid exceptions for expected outcomes: <code>{ ok: true, value }</code> versus <code>{ ok: false, error }</code>.</li><li><strong>Never</strong> use exceptions for ordinary control flow; they are for exceptional conditions.</li></ul>
+<pre><code class='language-js'>const result = await attempt(() =&gt; fetchJson(url));
+if (!result.ok) showError(result.error);
+
+async function attempt(fn) {
+  try { return { ok: true, value: await fn() }; }
+  catch (error) { return { ok: false, error }; }
+}</code></pre>
+<h2>17. Asynchronous JavaScript</h2>
+<h3>17.1 The runtime model</h3>
+<p>JavaScript runs one synchronous stack at a time. When the stack empties, the event loop pulls the next <strong>microtask</strong> (promise callbacks, <code>queueMicrotask</code>, <code>MutationObserver</code>), draining that queue completely, then takes one <strong>task</strong> (timer, I/O, UI event), then may render. This ordering explains nearly every “why did this log after that” question.</p>
+<pre><code class='language-js'>console.log(&quot;1 — sync&quot;);
+setTimeout(() =&gt; console.log(&quot;4 — task&quot;), 0);
+Promise.resolve().then(() =&gt; console.log(&quot;3 — microtask&quot;));
+queueMicrotask(() =&gt; console.log(&quot;3b — microtask&quot;));
+console.log(&quot;2 — sync&quot;);
+
+// Output: 1, 2, 3, 3b, 4</code></pre>
+<p>Microtasks can starve rendering if they keep enqueueing more microtasks. Long synchronous work blocks everything: no clicks, no paint, no timers.</p>
+<h3>17.2 Callbacks</h3>
+<p>The original async pattern: pass a function to call later. Node popularized <strong>error-first</strong> callbacks.</p>
+<pre><code class='language-js'>fs.readFile(&quot;data.txt&quot;, &quot;utf8&quot;, (err, text) =&gt; {
+  if (err) return handle(err);
+  console.log(text);
+});</code></pre>
+<p>Deep nesting (“callback hell”) loses error handling and control flow; promises and <code>async/await</code> solve this. Callbacks remain correct for event listeners and one-shot APIs.</p>
+<h3>17.3 Promises</h3>
+<p>A promise is a placeholder for a future value. It is in one of three states: <strong>pending</strong>, <strong>fulfilled</strong>, or <strong>rejected</strong> — and settles once, immutably.</p>
+<pre><code class='language-js'>const p = new Promise((resolve, reject) =&gt; {
+  // executor runs synchronously
+  if (ok) resolve(value);
+  else reject(new Error(&quot;failed&quot;));
+});
+
+p.then(onFulfilled)
+ .catch(onRejected)
+ .finally(() =&gt; { });     // no value, passes result through</code></pre>
+<p>Rules that matter:</p>
+<ul><li><code>then</code> callbacks always run <strong>asynchronously</strong>, even on an already-settled promise.</li><li>Returning a value from <code>then</code> resolves the next promise with it.</li><li>Returning a promise <strong>adopts</strong> its state (flattening).</li><li>Throwing inside <code>then</code> rejects the chain.</li><li><code>.catch</code> is sugar for <code>.then(undefined, fn)</code> and catches everything upstream.</li><li>A rejection with no handler becomes an unhandled rejection.</li></ul>
+<pre><code class='language-js'>fetch(&quot;/api/user&quot;)
+  .then((res) =&gt; {
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  })
+  .then((user) =&gt; render(user))
+  .catch((err) =&gt; console.error(err))
+  .finally(() =&gt; hideSpinner());</code></pre>
+<h3>17.4 Combinators</h3>
+<table><thead><tr>
+<th>Method</th>
+<th>Settles when</th>
+<th>Result</th>
+</tr></thead><tbody>
+<tr><td><code>Promise.all([...])</code></td><td>All fulfil, or first rejects</td><td>Array of values; rejects fast</td></tr>
+<tr><td><code>Promise.allSettled([...])</code></td><td>All settle</td><td><code>{status, value}</code> or <code>{status, reason}</code></td></tr>
+<tr><td><code>Promise.race([...])</code></td><td>First settles</td><td>That value or error</td></tr>
+<tr><td><code>Promise.any([...])</code></td><td>First fulfils, or all reject</td><td>Value; else <code>AggregateError</code></td></tr>
+<tr><td><code>Promise.withResolvers()</code></td><td>—</td><td><code>{ promise, resolve, reject }</code></td></tr>
+<tr><td><code>Promise.try(fn)</code></td><td><code>fn</code> returns/throws</td><td>Wraps sync throws into a promise</td></tr>
+</tbody></table>
+<pre><code class='language-js'>const results = await Promise.allSettled(urls.map(load));
+const ok = results.filter((r) =&gt; r.status === &quot;fulfilled&quot;).map((r) =&gt; r.value);
+
+const [user, posts] = await Promise.all([loadUser(id), loadPosts(id)]);</code></pre>
+<p><code>Promise.withResolvers</code> is the modern way to expose a promise&#x27;s controls without the executor dance:</p>
+<pre><code class='language-js'>const { promise, resolve, reject } = Promise.withResolvers();
+button.onclick = () =&gt; resolve(&quot;clicked&quot;);
+await promise;</code></pre>
+<h3>17.5 <code>async</code> / <code>await</code></h3>
+<p>An <code>async</code> function always returns a promise. <code>await</code> pauses the function until the awaited promise settles, then resumes with the value or throws the reason. The syntax makes asynchronous code read like synchronous code.</p>
+<pre><code class='language-js'>async function loadDashboard(userId) {
+  try {
+    const user = await loadUser(userId);        // wait
+    const posts = await loadPosts(userId);      // wait
+    return { user, posts };
+  } catch (err) {
+    console.error(&quot;Dashboard failed&quot;, err);
+    throw err;
+  }
+}</code></pre>
+<p><strong>Sequential vs parallel.</strong> Awaiting independent work one after another serializes it. Start all promises first, then await the group.</p>
+<pre><code class='language-js'>// Slow: total time = sum of both
+const user = await loadUser(id);
+const posts = await loadPosts(id);
+
+// Fast: total time = max of both
+const [user2, posts2] = await Promise.all([loadUser(id), loadPosts(id)]);</code></pre>
+<h3>17.6 <code>await</code> in loops and callbacks</h3>
+<p><code>arr.forEach(async (x) =&gt; { await f(x); })</code> does <strong>not</strong> wait for the callbacks; <code>forEach</code> ignores returned promises. Use <code>for...of</code> for sequential work or <code>Promise.all</code> for parallel work.</p>
+<pre><code class='language-js'>for (const item of items) {
+  await process(item);                  // sequential, awaited
+}
+
+await Promise.all(items.map(process));  // parallel, awaited together
+
+// Concurrency limit — never fire 10,000 requests at once
+async function mapLimit(items, limit, fn) {
+  const results = [];
+  let i = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () =&gt; {
+    while (i &lt; items.length) {
+      const index = i++;
+      results[index] = await fn(items[index], index);
+    }
+  });
+  await Promise.all(workers);
+  return results;
+}</code></pre>
+<h3>17.7 Timers</h3>
+<p><code>setTimeout(fn, ms)</code> schedules a task; <code>setInterval</code> repeats; both return IDs for cancellation. Delays are minimums, not guarantees — the callback waits for the stack and the task queue. Nested timers are clamped (roughly 4 ms after five levels).</p>
+<pre><code class='language-js'>const id = setTimeout(() =&gt; { }, 1000);
+clearTimeout(id);
+
+const interval = setInterval(poll, 5000);
+clearInterval(interval);
+
+const sleep = (ms) =&gt; new Promise((r) =&gt; setTimeout(r, ms));
+await sleep(500);</code></pre>
+<p>Do not use timers to sequence dependent work; use promises. Use timers for delays and polling only.</p>
+<h3>17.8 Cancellation</h3>
+<p><code>AbortController</code> provides a standard cancellation signal across <code>fetch</code>, streams, and many APIs.</p>
+<pre><code class='language-js'>const controller = new AbortController();
+const { signal } = controller;
+
+fetch(&quot;/api/slow&quot;, { signal })
+  .then((r) =&gt; r.json())
+  .catch((err) =&gt; {
+    if (err.name === &quot;AbortError&quot;) return;   // expected
+    throw err;
+  });
+
+// Cancel after 3 seconds
+const timeout = setTimeout(() =&gt; controller.abort(), 3000);</code></pre>
+<p>Modern shorthand: <code>AbortSignal.timeout(3000)</code>, and <code>AbortSignal.any([a, b])</code> to combine signals. Pass the signal into your own async functions and check <code>signal.aborted</code> or listen for <code>abort</code>.</p>
+<h3>17.9 Retry with backoff</h3>
+<pre><code class='language-js'>async function retry(fn, { attempts = 3, base = 300 } = {}) {
+  let lastError;
+  for (let i = 0; i &lt; attempts; i++) {
+    try {
+      return await fn();
+    } catch (err) {
+      lastError = err;
+      if (i &lt; attempts - 1) {
+        const delay = base * 2 ** i + Math.random() * 100;  // jitter
+        await new Promise((r) =&gt; setTimeout(r, delay));
+      }
+    }
+  }
+  throw lastError;
+}</code></pre>
+<p>Only retry transient failures (network errors, 429, 5xx). Never retry non-idempotent writes without an idempotency key.</p>
+<h2>18. Modules</h2>
+<h3>18.1 ES modules (ESM)</h3>
+<p>ESM is the standard. Files are strict-mode, have their own scope, are evaluated once, and expose <strong>live bindings</strong> (imports reflect later changes to the exported binding).</p>
+<pre><code class='language-js'>// math.js
+export const PI = 3.14159;
+export function area(r) { return PI * r ** 2; }
+export default class Circle { }
+
+// app.js
+import Circle, { PI, area } from &quot;./math.js&quot;;
+import * as math from &quot;./math.js&quot;;
+import { area as circleArea } from &quot;./math.js&quot;;
+
+export { PI as pi };
+export * from &quot;./other.js&quot;;</code></pre>
+<ul><li>Specifiers need extensions in browsers (<code>./math.js</code>), not in bundlers.</li><li>Imports are <strong>hoisted</strong> and read-only; you cannot assign to an imported binding.</li><li>The module graph is evaluated depth-first; cycles are allowed but bindings may be uninitialized during evaluation.</li><li>Top-level <code>await</code> is allowed in modules and blocks dependents until settled.</li></ul>
+<pre><code class='language-js'>const module = await import(&quot;./heavy.js&quot;);   // dynamic, lazy, returns a promise
+module.default();</code></pre>
+<p><code>import.meta</code> exposes module metadata: <code>import.meta.url</code>, <code>import.meta.dirname</code> (Node), <code>import.meta.env</code> (Vite).</p>
+<p>Import attributes load non-JS resources:</p>
+<pre><code class='language-js'>import data from &quot;./config.json&quot; with { type: &quot;json&quot; };</code></pre>
+<h3>18.2 CommonJS (CJS)</h3>
+<p>Node&#x27;s original system: synchronous <code>require</code>, <code>module.exports</code>, and <code>__dirname</code>/<code>__filename</code>. It is still everywhere in the npm ecosystem.</p>
+<pre><code class='language-js'>const fs = require(&quot;node:fs&quot;);
+const { join } = require(&quot;node:path&quot;);
+
+module.exports = { start };
+exports.start = start;          // same object, but don&#x27;t reassign `exports`</code></pre>
+<h3>18.3 Choosing and interop</h3>
+<table><thead><tr>
+<th>Aspect</th>
+<th>ESM</th>
+<th>CJS</th>
+</tr></thead><tbody>
+<tr><td>Loading</td><td>Async, static analysis, tree-shakeable</td><td>Sync, runtime</td></tr>
+<tr><td>Top-level await</td><td>Yes</td><td>No</td></tr>
+<tr><td><code>this</code> at top level</td><td><code>undefined</code></td><td><code>module.exports</code></td></tr>
+<tr><td>File hints</td><td><code>.mjs</code>, <code>&quot;type&quot;: &quot;module&quot;</code></td><td><code>.cjs</code>, default</td></tr>
+<tr><td>Browser support</td><td>Native</td><td>Needs a bundler</td></tr>
+</tbody></table>
+<p>In <code>package.json</code>, <code>&quot;type&quot;: &quot;module&quot;</code> makes <code>.js</code> files ESM. The <code>exports</code> field controls what consumers can import and enables conditional entry points (<code>import</code>, <code>require</code>, <code>browser</code>, <code>node</code>). ESM can import CJS (default export is <code>module.exports</code>); CJS cannot <code>require</code> an ESM module synchronously.</p>
+<h2>19. Regular Expressions</h2>
+<p>Regular expressions describe patterns in text. They are powerful for <strong>matching and extracting</strong>, and a poor tool for parsing nested structures (HTML, JSON) or validating complex formats strictly.</p>
+<h3>19.1 Creating and flags</h3>
+<pre><code class='language-js'>const re1 = /ab+c/gi;                 // literal, compiled once
+const re2 = new RegExp(&quot;ab+c&quot;, &quot;gi&quot;); // dynamic patterns</code></pre>
+<table><thead><tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr></thead><tbody>
+<tr><td><code>g</code></td><td>Global — find all matches; affects <code>lastIndex</code> and <code>exec</code></td></tr>
+<tr><td><code>i</code></td><td>Case-insensitive</td></tr>
+<tr><td><code>m</code></td><td><code>^</code> and <code>$</code> match at line boundaries</td></tr>
+<tr><td><code>s</code></td><td>Dot matches newlines (dotAll)</td></tr>
+<tr><td><code>u</code></td><td>Unicode mode — code points, escapes, properties</td></tr>
+<tr><td><code>v</code></td><td>Unicode sets — extended character classes (ES2024)</td></tr>
+<tr><td><code>y</code></td><td>Sticky — match exactly at <code>lastIndex</code></td></tr>
+<tr><td><code>d</code></td><td>Record match indices (<code>match.indices</code>)</td></tr>
+</tbody></table>
+<h3>19.2 Syntax</h3>
+<table><thead><tr>
+<th>Construct</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr></thead><tbody>
+<tr><td><code>.</code></td><td>Any char except newline</td><td><code>a.c</code></td></tr>
+<tr><td><code>\d</code> <code>\D</code></td><td>Digit / non-digit</td><td><code>\d+</code></td></tr>
+<tr><td><code>\w</code> <code>\W</code></td><td>Word char / non-word</td><td><code>[A-Za-z0-9_]</code></td></tr>
+<tr><td><code>\s</code> <code>\S</code></td><td>Whitespace / non-whitespace</td><td></td></tr>
+<tr><td><code>\b</code></td><td>Word boundary</td><td><code>\bcat\b</code></td></tr>
+<tr><td><code>^</code> <code>$</code></td><td>Start / end (of string or line with <code>m</code>)</td><td></td></tr>
+<tr><td><code>[abc]</code> <code>[^abc]</code></td><td>Character set / negation</td><td><code>[aeiou]</code></td></tr>
+<tr><td><code>[a-z0-9]</code></td><td>Range</td><td></td></tr>
+<tr><td><code>*</code> <code>+</code> <code>?</code></td><td>0+, 1+, 0 or 1</td><td><code>colou?r</code></td></tr>
+<tr><td><code>{n}</code> <code>{n,}</code> <code>{n,m}</code></td><td>Exact / at least / range</td><td><code>\d{3}-\d{4}</code></td></tr>
+<tr><td><code>*?</code> <code>+?</code> <code>??</code></td><td>Lazy versions</td><td><code>&lt;.+?&gt;</code></td></tr>
+<tr><td><code>(...)</code></td><td>Capturing group</td><td><code>(ab)+</code></td></tr>
+<tr><td><code>(?:...)</code></td><td>Non-capturing group</td><td><code>(?:ab)+</code></td></tr>
+<tr><td><code>(?&lt;name&gt;...)</code></td><td>Named capture</td><td><code>(?&lt;year&gt;\d{4})</code></td></tr>
+<tr><td><code>\1</code> / <code>\k&lt;name&gt;</code></td><td>Backreference</td><td><code>(\w)\1</code></td></tr>
+<tr><td><code>a|b</code></td><td>Alternation</td><td><code>cat|dog</code></td></tr>
+<tr><td><code>(?=...)</code> <code>(?!...)</code></td><td>Lookahead</td><td><code>\d+(?=px)</code></td></tr>
+<tr><td><code>(?&lt;=...)</code> <code>(?&lt;!...)</code></td><td>Lookbehind</td><td><code>(?&lt;=\$)\d+</code></td></tr>
+<tr><td><code>\p{L}</code></td><td>Unicode property (with <code>u</code>)</td><td>Letters</td></tr>
+</tbody></table>
+<h3>19.3 Methods</h3>
+<pre><code class='language-js'>/ab/.test(&quot;abc&quot;);                       // true — boolean test
+/ab/.exec(&quot;abc&quot;);                       // [&quot;ab&quot;, index: 0, input: &quot;abc&quot;]
+
+&quot;a1b2&quot;.match(/\d/g);                    // [&quot;1&quot;,&quot;2&quot;] — strings, no groups
+[...(&quot;a1b2&quot;.matchAll(/(?&lt;letter&gt;[a-z])(?&lt;digit&gt;\d)/g))];
+// [{ groups: { letter: &quot;a&quot;, digit: &quot;1&quot; }, ... }, ...]
+
+&quot;2026-12-03&quot;.replace(/(\d{4})-(\d{2})-(\d{2})/, &quot;$3/$2/$1&quot;);
+// &quot;03/12/2026&quot;
+
+&quot;price: 42&quot;.replace(/(?&lt;amount&gt;\d+)/, (m, p1, offset, str, groups) =&gt; {
+  return `$${Number(groups.amount) * 2}`;
+});
+
+&quot;a, b,c&quot;.split(/\s*,\s*/);              // [&quot;a&quot;,&quot;b&quot;,&quot;c&quot;]</code></pre>
+<ul><li>With <code>g</code>, <code>exec</code> is stateful via <code>lastIndex</code>; reset it (<code>re.lastIndex = 0</code>) or create a fresh regex per call.</li><li><code>match</code> with <code>g</code> returns only whole matches; use <code>matchAll</code> when you need groups.</li><li><code>replace</code> replacement strings support <code>$&amp;</code> (whole match), <code>$1</code> (numbered capture), and <code>$&lt;name&gt;</code> (named capture). Use a function replacer for computed replacements.</li><li><code>split</code> includes capturing groups in the output — usually not what you want.</li></ul>
+<h3>19.4 Named groups</h3>
+<pre><code class='language-js'>const date = /(?&lt;year&gt;\d{4})-(?&lt;month&gt;\d{2})-(?&lt;day&gt;\d{2})/;
+const { groups } = date.exec(&quot;2026-12-03&quot;);
+groups.year;     // &quot;2026&quot;
+groups.day;      // &quot;03&quot;</code></pre>
+<p>Named groups make extraction self-documenting and survive pattern edits.</p>
+<h3>19.5 Practical patterns</h3>
+<pre><code class='language-js'>const patterns = {
+  email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,          // shape check only
+  url: /^https?:\/\/[^\s/$.?#].[^\s]*$/i,
+  hexColor: /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i,
+  uuid: /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i,
+  isoDate: /^\d{4}-\d{2}-\d{2}$/,
+  strongPassword: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/,
+};</code></pre>
+<h3>19.6 Pitfalls</h3>
+<ul><li><strong>Catastrophic backtracking.</strong> Nested quantifiers like <code>(a+)+$</code> can take exponential time on crafted input. Avoid nested repetition; bound repetition; test with long non-matching strings.</li><li><strong>Escaping.</strong> In a <code>RegExp</code> string, backslashes double: <code>&quot;\\d+&quot;</code>. Use <code>RegExp.escape(str)</code> (ES2025) when building a pattern from user text.</li><li><strong>Dot does not match newlines</strong> unless <code>s</code> is set.</li><li><strong><code>g</code></strong><strong> state leaks</strong> between <code>.test()</code> calls on the same regex instance.</li><li><strong><code>$</code></strong><strong> and </strong><strong><code>^</code></strong> are line anchors only with <code>m</code>; otherwise they anchor the whole string.</li><li><strong>Unicode.</strong> Without <code>u</code>, <code>.</code> and quantifiers operate on UTF-16 units and can split surrogate pairs. Use <code>/u</code> (or <code>v</code>) for user-facing text.</li><li><strong>Email validation</strong> with a monster regex is a losing game; check shape, then send a verification email.</li></ul>
+<h1 class='part'>Part III — The Platform</h1>
+<h2>20. The Browser: DOM, Events, and Web APIs</h2>
+<p>JavaScript in the browser exists to manipulate a document, react to users, and talk to the network. The DOM is a live tree of nodes; most “browser bugs” are really misunderstandings of when that tree changes and how events travel.</p>
+<h3>20.1 Selecting elements</h3>
+<pre><code class='language-js'>document.getElementById(&quot;app&quot;);                 // fastest, single
+document.querySelector(&quot;.card&quot;);                // first CSS match
+document.querySelectorAll(&quot;.card&quot;);             // static NodeList
+document.getElementsByClassName(&quot;card&quot;);        // live HTMLCollection
+element.closest(&quot;section&quot;);                     // nearest ancestor match
+element.matches(&quot;.active&quot;);                     // boolean test</code></pre>
+<p><code>querySelectorAll</code> returns a <strong>static</strong> list — it does not update when the DOM changes. <code>getElementsByClassName</code> returns a <strong>live</strong> collection. Convert to an array with <code>[...list]</code> or <code>Array.from(list)</code> before using array methods.</p>
+<h3>20.2 Traversal</h3>
+<table><thead><tr>
+<th>Property</th>
+<th>Meaning</th>
+</tr></thead><tbody>
+<tr><td><code>parentElement</code> / <code>parentNode</code></td><td>Parent (element vs any node)</td></tr>
+<tr><td><code>children</code></td><td>Live collection of child <strong>elements</strong></td></tr>
+<tr><td><code>childNodes</code></td><td>Live collection including text/comment nodes</td></tr>
+<tr><td><code>firstElementChild</code> / <code>lastElementChild</code></td><td>Element children only</td></tr>
+<tr><td><code>nextElementSibling</code> / <code>previousElementSibling</code></td><td>Element siblings</td></tr>
+<tr><td><code>closest(sel)</code></td><td>Self or nearest ancestor matching</td></tr>
+<tr><td><code>elements</code> (on forms)</td><td>Named form controls</td></tr>
+</tbody></table>
+<p>Text nodes (whitespace, comments) sit between elements. Prefer the <code>Element</code> variants unless you genuinely need nodes.</p>
+<h3>20.3 Creating and changing content</h3>
+<pre><code class='language-js'>const card = document.createElement(&quot;article&quot;);
+card.className = &quot;card&quot;;
+card.classList.add(&quot;is-loading&quot;);
+card.dataset.userId = &quot;42&quot;;           // -&gt; data-user-id=&quot;42&quot;
+card.textContent = &quot;Hello&quot;;           // safe: text only
+card.innerHTML = &quot;&lt;strong&gt;Hi&lt;/strong&gt;&quot;; // parses HTML — XSS risk
+card.style.setProperty(&quot;--gap&quot;, &quot;8px&quot;);
+
+parent.append(card);                  // strings become text nodes
+parent.prepend(card);
+card.before(header);
+card.after(footer);
+card.replaceWith(other);
+card.remove();
+
+list.insertAdjacentHTML(&quot;beforeend&quot;, &quot;&lt;li&gt;New&lt;/li&gt;&quot;);</code></pre>
+<p><code>textContent</code> is safe and fast. <code>innerHTML</code> parses markup and executes nothing directly, but it can create elements with <code>onerror</code>/<code>href=&quot;javascript:&quot;</code> — <strong>never</strong> insert untrusted HTML without sanitizing it (DOMPurify).</p>
+<pre><code class='language-js'>// Build many nodes off-DOM, then insert once
+const frag = document.createDocumentFragment();
+items.forEach((item) =&gt; frag.append(renderItem(item)));
+list.append(frag);</code></pre>
+<p><code>cloneNode(true)</code> copies a subtree (deep). It does not copy event listeners registered with <code>addEventListener</code>.</p>
+<h3>20.4 Attributes, classes, and geometry</h3>
+<pre><code class='language-js'>el.getAttribute(&quot;href&quot;);
+el.setAttribute(&quot;aria-expanded&quot;, &quot;true&quot;);
+el.removeAttribute(&quot;disabled&quot;);
+el.hasAttribute(&quot;hidden&quot;);
+
+el.classList.toggle(&quot;open&quot;, isOpen);
+el.classList.replace(&quot;old&quot;, &quot;new&quot;);
+
+const rect = el.getBoundingClientRect();  // viewport-relative box
+rect.width; rect.top; rect.bottom;
+
+el.scrollIntoView({ behavior: &quot;smooth&quot;, block: &quot;start&quot; });
+window.scrollY; window.innerHeight;</code></pre>
+<p>Reading layout properties (<code>offsetWidth</code>, <code>getBoundingClientRect</code>) forces the browser to compute layout. Batch reads, then batch writes, to avoid layout thrashing (§23.2).</p>
+<h3>20.5 Events</h3>
+<pre><code class='language-js'>button.addEventListener(&quot;click&quot;, (event) =&gt; {
+  event.preventDefault();          // cancel default behavior if cancelable
+  event.stopPropagation();         // stop bubbling to ancestors
+  console.log(event.target);       // the element that fired
+  console.log(event.currentTarget); // the element whose listener runs
+}, { once: true, passive: true });</code></pre>
+<table><thead><tr>
+<th>Option</th>
+<th>Effect</th>
+</tr></thead><tbody>
+<tr><td><code>capture: true</code></td><td>Run during the capture phase (top-down)</td></tr>
+<tr><td><code>once: true</code></td><td>Remove the listener after one call</td></tr>
+<tr><td><code>passive: true</code></td><td>Promise not to call <code>preventDefault</code>; enables scroll optimization</td></tr>
+<tr><td><code>signal</code></td><td>An <code>AbortSignal</code> that removes the listener when aborted</td></tr>
+</tbody></table>
+<p>Events flow <strong>capture → target → bubble</strong>. Most listeners run in the bubble phase, so a click on a child also reaches ancestors. That enables <strong>event delegation</strong>:</p>
+<pre><code class='language-js'>list.addEventListener(&quot;click&quot;, (event) =&gt; {
+  const row = event.target.closest(&quot;[data-id]&quot;);
+  if (!row || !list.contains(row)) return;
+  select(row.dataset.id);
+});</code></pre>
+<p>Delegation means one listener for many current and future children — fewer listeners, less cleanup.</p>
+<h3>20.6 Common event types</h3>
+<table><thead><tr>
+<th>Category</th>
+<th>Events</th>
+</tr></thead><tbody>
+<tr><td>Pointer/mouse</td><td><code>click</code>, <code>dblclick</code>, <code>pointerdown</code>, <code>pointermove</code>, <code>pointerup</code>, <code>contextmenu</code></td></tr>
+<tr><td>Keyboard</td><td><code>keydown</code>, <code>keyup</code> (use <code>event.key</code>, not deprecated <code>keyCode</code>)</td></tr>
+<tr><td>Input/forms</td><td><code>input</code>, <code>change</code>, <code>submit</code>, <code>focus</code>, <code>blur</code>, <code>invalid</code></td></tr>
+<tr><td>Document</td><td><code>DOMContentLoaded</code>, <code>load</code>, <code>beforeunload</code>, <code>visibilitychange</code></td></tr>
+<tr><td>Media</td><td><code>play</code>, <code>pause</code>, <code>timeupdate</code>, <code>ended</code></td></tr>
+<tr><td>Drag/drop</td><td><code>dragstart</code>, <code>dragover</code>, <code>drop</code></td></tr>
+<tr><td>Animation</td><td><code>animationend</code>, <code>transitionend</code></td></tr>
+</tbody></table>
+<pre><code class='language-js'>document.addEventListener(&quot;keydown&quot;, (e) =&gt; {
+  if (e.key === &quot;Escape&quot;) closeDialog();
+  if ((e.ctrlKey || e.metaKey) &amp;&amp; e.key === &quot;k&quot;) {
+    e.preventDefault();
+    openSearch();
+  }
+});</code></pre>
+<p>Custom events carry structured data:</p>
+<pre><code class='language-js'>el.dispatchEvent(new CustomEvent(&quot;cart:add&quot;, {
+  detail: { id, qty },
+  bubbles: true,
+}));</code></pre>
+<h3>20.7 Script loading</h3>
+<pre><code class='language-html'>&lt;script src=&quot;app.js&quot;&gt;&lt;/script&gt;            &lt;!-- blocks parsing --&gt;
+&lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;      &lt;!-- after parse, in order --&gt;
+&lt;script src=&quot;app.js&quot; async&gt;&lt;/script&gt;      &lt;!-- whenever ready, order not guaranteed --&gt;
+&lt;script type=&quot;module&quot; src=&quot;app.js&quot;&gt;&lt;/script&gt; &lt;!-- deferred by default --&gt;</code></pre>
+<p><code>DOMContentLoaded</code> fires after HTML is parsed; <code>load</code> waits for images and stylesheets. With <code>defer</code>, scripts run before <code>DOMContentLoaded</code>.</p>
+<h3>20.8 Forms</h3>
+<pre><code class='language-js'>form.addEventListener(&quot;submit&quot;, (event) =&gt; {
+  event.preventDefault();
+  const data = new FormData(form);
+  const payload = Object.fromEntries(data);
+  fetch(&quot;/api/signup&quot;, {
+    method: &quot;POST&quot;,
+    headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+    body: JSON.stringify(payload),
+  });
+});
+
+input.checkValidity();               // runs constraint validation
+input.setCustomValidity(&quot;Too short&quot;);
+input.reportValidity();              // shows the browser message</code></pre>
+<p><code>FormData</code> handles file inputs and URL-encodes fields. For JSON APIs, convert it. Constraint validation (<code>required</code>, <code>minlength</code>, <code>pattern</code>, <code>type=&quot;email&quot;</code>) is free UX, but always validate again on the server.</p>
+<h3>20.9 Storage</h3>
+<table><thead><tr>
+<th>API</th>
+<th>Capacity</th>
+<th>Sync?</th>
+<th>Lifetime</th>
+<th>Use for</th>
+</tr></thead><tbody>
+<tr><td><code>localStorage</code></td><td>~5 MB</td><td>Yes</td><td>Until cleared</td><td>Preferences, tokens (with care)</td></tr>
+<tr><td><code>sessionStorage</code></td><td>~5 MB</td><td>Yes</td><td>Tab session</td><td>Drafts, per-tab state</td></tr>
+<tr><td>Cookies</td><td>~4 KB each</td><td>Yes</td><td>Expiry / session</td><td>Auth sessions, server-readable flags</td></tr>
+<tr><td>IndexedDB</td><td>Large</td><td>No</td><td>Until cleared</td><td>Offline data, files, caches</td></tr>
+<tr><td>Cache API</td><td>Large</td><td>No</td><td>Until cleared</td><td>HTTP responses for offline</td></tr>
+</tbody></table>
+<pre><code class='language-js'>localStorage.setItem(&quot;theme&quot;, &quot;dark&quot;);
+localStorage.getItem(&quot;theme&quot;);     // &quot;dark&quot; or null
+localStorage.removeItem(&quot;theme&quot;);
+
+// Values are strings — serialize structures
+const prefs = JSON.parse(localStorage.getItem(&quot;prefs&quot;) ?? &quot;{}&quot;);
+localStorage.setItem(&quot;prefs&quot;, JSON.stringify({ ...prefs, theme: &quot;dark&quot; }));</code></pre>
+<p><code>localStorage</code> is synchronous and per-origin; it blocks the main thread and is not shared between subdomains. It is not a database. Cookies are the only storage automatically sent with requests; set <code>Secure</code>, <code>SameSite=Lax</code> or <code>Strict</code>, and preferably <code>HttpOnly</code> from the server.</p>
+<h3>20.10 <code>fetch</code></h3>
+<pre><code class='language-js'>const res = await fetch(&quot;/api/users?page=2&quot;, {
+  method: &quot;GET&quot;,
+  headers: { Accept: &quot;application/json&quot; },
+  credentials: &quot;same-origin&quot;,
+  signal: AbortSignal.timeout(5000),
+});
+
+if (!res.ok) throw new Error(`HTTP ${res.status}`);
+const users = await res.json();</code></pre>
+<ul><li><code>fetch</code> rejects only on <strong>network failure</strong>, not on 404/500. Check <code>res.ok</code> or <code>res.status</code>.</li><li>The body can be read <strong>once</strong>; <code>json()</code>, <code>text()</code>, <code>blob()</code>, and <code>arrayBuffer()</code> consume it.</li><li>POST JSON: set <code>Content-Type: application/json</code> and <code>JSON.stringify(body)</code>.</li><li>CORS is enforced by the browser; the server must send the right headers for cross-origin requests.</li><li>Streaming: <code>res.body</code> is a <code>ReadableStream</code>; read chunks for progress or large payloads.</li><li>Always attach a timeout or signal to user-facing requests.</li></ul>
+<pre><code class='language-js'>const res = await fetch(&quot;/api/items&quot;, {
+  method: &quot;POST&quot;,
+  headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
+  body: JSON.stringify({ name: &quot;New&quot; }),
+});</code></pre>
+<h3>20.11 URL and query strings</h3>
+<pre><code class='language-js'>const url = new URL(&quot;/search&quot;, location.origin);
+url.searchParams.set(&quot;q&quot;, &quot;js reference&quot;);
+url.searchParams.append(&quot;tag&quot;, &quot;docs&quot;);
+url.toString();                       // &quot;.../search?q=js+reference&amp;tag=docs&quot;
+
+const params = new URLSearchParams(location.search);
+params.get(&quot;q&quot;);                      // decoded value
+params.has(&quot;tag&quot;);
+
+new URL(&quot;https://example.com/a/b?x=1&quot;).pathname;  // &quot;/a/b&quot;</code></pre>
+<p><code>URL</code> and <code>URLSearchParams</code> handle encoding correctly; manual string concatenation does not.</p>
+<h3>20.12 History and navigation</h3>
+<pre><code class='language-js'>history.pushState({ page: 2 }, &quot;&quot;, &quot;/page/2&quot;);  // no reload
+history.replaceState({ page: 2 }, &quot;&quot;, &quot;/page/2&quot;);
+
+window.addEventListener(&quot;popstate&quot;, (event) =&gt; {
+  render(event.state);
+});</code></pre>
+<p>Client-side routers build on <code>pushState</code> plus <code>popstate</code>. <code>location.assign(url)</code> navigates; <code>location.reload()</code> reloads; <code>location.hash</code> changes fire <code>hashchange</code>.</p>
+<h3>20.13 Animation</h3>
+<p>Prefer CSS transitions/animations for declarative motion; use <code>requestAnimationFrame</code> for JS-driven animation. It runs before paint, typically 60 or 120 times per second.</p>
+<pre><code class='language-js'>let start;
+function step(timestamp) {
+  if (!start) start = timestamp;
+  const progress = Math.min((timestamp - start) / 500, 1);
+  box.style.transform = `translateX(${progress * 200}px)`;
+  if (progress &lt; 1) requestAnimationFrame(step);
+}
+requestAnimationFrame(step);</code></pre>
+<p>Animate <code>transform</code> and <code>opacity</code> — they can be GPU-composited. Animating <code>width</code>, <code>top</code>, or <code>margin</code> triggers layout every frame. The Web Animations API (<code>el.animate(keyframes, options)</code>) offers a promise-based middle ground.</p>
+<h3>20.14 Observers</h3>
+<pre><code class='language-js'>const io = new IntersectionObserver((entries) =&gt; {
+  for (const entry of entries) {
+    if (entry.isIntersecting) loadImage(entry.target);
+  }
+}, { rootMargin: &quot;200px&quot; });
+io.observe(img);
+
+const ro = new ResizeObserver((entries) =&gt; {
+  for (const entry of entries) layout(entry.contentRect);
+});
+ro.observe(container);
+
+const mo = new MutationObserver((mutations) =&gt; {
+  for (const m of mutations) console.log(m.type, m.target);
+});
+mo.observe(el, { childList: true, subtree: true, attributes: true });</code></pre>
+<p><code>IntersectionObserver</code> powers lazy loading and infinite scroll far more efficiently than scroll listeners. <code>ResizeObserver</code> replaces window-resize hacks. Disconnect observers when the target is gone.</p>
+<h3>20.15 Workers, sockets, and streams</h3>
+<pre><code class='language-js'>// main.js
+const worker = new Worker(&quot;worker.js&quot;, { type: &quot;module&quot; });
+worker.postMessage({ cmd: &quot;parse&quot;, text });
+worker.onmessage = (e) =&gt; console.log(e.data);
+
+// worker.js — no DOM access, separate thread
+self.onmessage = ({ data }) =&gt; {
+  const result = heavyParse(data.text);
+  self.postMessage(result);          // structured clone
+};</code></pre>
+<p>Workers keep heavy computation off the main thread. Data crosses via structured clone (functions cannot be sent); transferables (<code>ArrayBuffer</code>) move ownership instead of copying.</p>
+<p><code>WebSocket</code> gives full-duplex messaging; <code>EventSource</code> gives one-way server-sent events with automatic reconnect; <code>ReadableStream</code>/<code>WritableStream</code> handle incremental data for fetch, files, and compression.</p>
+<h3>20.16 Security essentials</h3>
+<ul><li><strong>XSS</strong> is the dominant browser risk: untrusted strings reaching <code>innerHTML</code>, <code>insertAdjacentHTML</code>, <code>eval</code>, or <code>javascript:</code> URLs. Use <code>textContent</code>, sanitize with DOMPurify, and adopt a Content-Security-Policy.</li><li><strong>CSRF</strong> tricks a logged-in browser into sending a state-changing request. Use <code>SameSite</code> cookies, CSRF tokens, and never mutate state on <code>GET</code>.</li><li><strong>Same-origin policy</strong> blocks cross-origin reads unless CORS explicitly allows them; it does not block cross-origin writes or resource embedding.</li><li><strong>Secrets never belong in front-end code</strong>; anything shipped to the browser is public.</li><li><strong><code>eval</code></strong><strong>, </strong><strong><code>new Function</code></strong><strong>, and </strong><strong><code>document.write</code></strong> are injection vectors and deoptimize the engine. Avoid them.</li></ul>
+<h2>21. Advanced Language Features</h2>
+<h3>21.1 Symbols</h3>
+<p>Symbols are unique, immutable primitives usable as property keys. They avoid name collisions and power language protocols.</p>
+<pre><code class='language-js'>const id = Symbol(&quot;id&quot;);
+const obj = { [id]: 1 };              // not in Object.keys or JSON
+
+Symbol.for(&quot;app.user&quot;);               // global registry — same symbol everywhere
+Symbol.keyFor(Symbol.for(&quot;app.user&quot;)); // &quot;app.user&quot;
+
+// Well-known symbols customize language behavior
+class Range {
+  *[Symbol.iterator]() { yield 1; yield 2; }
+}
+[...new Range()];                     // [1, 2]</code></pre>
+<p><code>Symbol.toPrimitive</code>, <code>Symbol.toStringTag</code>, <code>Symbol.hasInstance</code>, <code>Symbol.asyncIterator</code>, and <code>Symbol.dispose</code> are hooks the engine calls automatically.</p>
+<h3>21.2 Proxy and Reflect</h3>
+<p>A <code>Proxy</code> wraps an object and intercepts operations through <strong>traps</strong>. <code>Reflect</code> performs the default operation, which is how you forward correctly.</p>
+<pre><code class='language-js'>const validator = new Proxy({}, {
+  set(target, key, value) {
+    if (key === &quot;age&quot; &amp;&amp; typeof value !== &quot;number&quot;) {
+      throw new TypeError(&quot;age must be a number&quot;);
+    }
+    return Reflect.set(target, key, value);
+  },
+  get(target, key) {
+    return key in target ? Reflect.get(target, key) : `no ${String(key)}`;
+  },
+});
+
+validator.age = 30;
+validator.age;        // 30
+validator.email;      // &quot;no email&quot;</code></pre>
+<table><thead><tr>
+<th>Trap</th>
+<th>Intercepts</th>
+</tr></thead><tbody>
+<tr><td><code>get</code> / <code>set</code></td><td>Property read / write</td></tr>
+<tr><td><code>has</code></td><td><code>in</code> operator</td></tr>
+<tr><td><code>deleteProperty</code></td><td><code>delete</code></td></tr>
+<tr><td><code>ownKeys</code></td><td><code>Object.keys</code>, iteration</td></tr>
+<tr><td><code>apply</code> / <code>construct</code></td><td>Function calls / <code>new</code></td></tr>
+<tr><td><code>getPrototypeOf</code> / <code>setPrototypeOf</code></td><td>Prototype access</td></tr>
+</tbody></table>
+<p>Proxies enable validation, logging, defaults, and reactive state (Vue 3&#x27;s reactivity uses them). They add overhead and cannot intercept private fields; use them deliberately, not everywhere.</p>
+<h3>21.3 JSON</h3>
+<pre><code class='language-js'>JSON.stringify({ a: 1, b: undefined, c: () =&gt; {} });
+// &#x27;{&quot;a&quot;:1}&#x27; — undefined and functions are dropped
+
+JSON.stringify(obj, [&quot;id&quot;, &quot;name&quot;], 2);      // key allow-list, pretty print
+JSON.stringify(obj, (key, value) =&gt;          // replacer function
+  key === &quot;password&quot; ? undefined : value);
+
+JSON.parse(text, (key, value) =&gt;             // reviver
+  key === &quot;date&quot; ? new Date(value) : value);
+
+JSON.stringify({ toJSON() { return { ok: true }; } });  // custom serialization</code></pre>
+<p>JSON has no <code>undefined</code>, functions, BigInt, <code>Map</code>, <code>Set</code>, or circular references. <code>Date</code> serializes via <code>toJSON</code> to an ISO string. <code>JSON.stringify</code> throws on cycles and on BigInt. For rich data, use <code>structuredClone</code> locally and define explicit wire formats across the network.</p>
+<h3>21.4 <code>Intl</code></h3>
+<p>The <code>Intl</code> namespace provides locale-aware formatting without bundling data.</p>
+<pre><code class='language-js'>new Intl.DateTimeFormat(&quot;ja-JP&quot;, { dateStyle: &quot;full&quot; }).format(new Date());
+new Intl.NumberFormat(&quot;de-DE&quot;, { style: &quot;currency&quot;, currency: &quot;EUR&quot; }).format(9.99);
+new Intl.RelativeTimeFormat(&quot;en&quot;, { numeric: &quot;auto&quot; }).format(-1, &quot;hour&quot;);
+new Intl.PluralRules(&quot;en&quot;).select(1);         // &quot;one&quot;
+new Intl.ListFormat(&quot;en&quot;).format([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]); // &quot;a, b, and c&quot;
+new Intl.Collator(&quot;sv&quot;).compare(&quot;ä&quot;, &quot;z&quot;);    // locale-correct ordering
+new Intl.Segmenter(&quot;en&quot;, { granularity: &quot;word&quot; }).segment(text);</code></pre>
+<p>Use <code>Intl</code> instead of hand-rolled formatting; it handles pluralization, currency, calendars, and time zones correctly.</p>
+<h3>21.5 Resource management with <code>using</code></h3>
+<p><code>using</code> declarations call <code>[Symbol.dispose]()</code> automatically at scope exit — deterministic cleanup for handles, locks, and connections.</p>
+<pre><code class='language-js'>class TempFile {
+  constructor(path) { this.path = path; }
+  [Symbol.dispose]() { fs.unlinkSync(this.path); }
+}
+
+{
+  using file = new TempFile(&quot;tmp.txt&quot;);
+  // ... use file
+} // unlink runs here, even on throw</code></pre>
+<p><code>await using</code> works with <code>[Symbol.asyncDispose]</code>. Support is recent; transpilers can lower it.</p>
+<h3>21.6 Decorators</h3>
+<p>Decorators are a stage-3 proposal for annotating classes and members. They are widely used through TypeScript and bundlers; runtime support is still settling, so treat them as a compile-time tool.</p>
+<pre><code class='language-js'>function logged(value, context) {
+  if (context.kind === &quot;method&quot;) {
+    return function (...args) {
+      console.log(`calling ${context.name}`);
+      return value.apply(this, args);
+    };
+  }
+}
+
+class Service {
+  @logged
+  fetch() { }
+}</code></pre>
+<h3>21.7 Things to avoid</h3>
+<table><thead><tr>
+<th>Feature</th>
+<th>Why</th>
+<th>Alternative</th>
+</tr></thead><tbody>
+<tr><td><code>eval</code> / <code>new Function</code></td><td>Injection, CSP violations, deoptimization</td><td>Parse data, use a sandbox</td></tr>
+<tr><td><code>with</code></td><td>Ambiguous scope, forbidden in strict mode</td><td>Destructure explicitly</td></tr>
+<tr><td><code>document.write</code></td><td>Destroys the document after load</td><td>DOM APIs</td></tr>
+<tr><td><code>__proto__</code> assignment</td><td>Prototype pollution risk</td><td><code>Object.create</code>, <code>setPrototypeOf</code></td></tr>
+<tr><td>Modifying built-in prototypes</td><td>Global breakage, collisions</td><td>Utility functions</td></tr>
+<tr><td><code>arguments</code> object</td><td>Not a real array, no arrows</td><td>Rest parameters</td></tr>
+</tbody></table>
+<h1 class='part'>Part IV — Craft</h1>
+<h2>22. Patterns and Architecture</h2>
+<p>Patterns are vocabulary for recurring shapes. Use them when they reduce coupling, not to decorate code.</p>
+<h3>22.1 Module pattern</h3>
+<p>Encapsulate private state and expose a small surface. ES modules make this native; the closure form still appears in single-file scripts.</p>
+<pre><code class='language-js'>const store = (() =&gt; {
+  let state = { count: 0 };
+  return {
+    increment: () =&gt; ++state.count,
+    getState: () =&gt; ({ ...state }),   // return a copy, not the internals
+  };
+})();</code></pre>
+<h3>22.2 Factory</h3>
+<p>A function returns objects without callers using <code>new</code>. Useful when construction is conditional or configured.</p>
+<pre><code class='language-js'>function createLogger(level = &quot;info&quot;) {
+  const levels = { debug: 10, info: 20, warn: 30, error: 40 };
+  return {
+    log(lvl, msg) {
+      if (levels[lvl] &gt;= levels[level]) console[lvl](msg);
+    },
+  };
+}</code></pre>
+<h3>22.3 Observer / pub-sub</h3>
+<p>Decouple producers from consumers. The DOM&#x27;s <code>addEventListener</code> is the built-in version; a small emitter covers application events.</p>
+<pre><code class='language-js'>function createEmitter() {
+  const listeners = new Map();
+  return {
+    on(event, fn) {
+      if (!listeners.has(event)) listeners.set(event, new Set());
+      listeners.get(event).add(fn);
+      return () =&gt; listeners.get(event).delete(fn); // unsubscribe
+    },
+    emit(event, payload) {
+      listeners.get(event)?.forEach((fn) =&gt; fn(payload));
+    },
+  };
+}</code></pre>
+<p>Always return an unsubscribe function; leaked listeners are the most common memory leak in UI code.</p>
+<h3>22.4 Strategy</h3>
+<p>Replace branching with interchangeable functions.</p>
+<pre><code class='language-js'>const pricing = {
+  basic: (n) =&gt; n * 10,
+  pro: (n) =&gt; n * 8,
+  enterprise: (n) =&gt; n * 5,
+};
+const total = (plan, seats) =&gt; (pricing[plan] ?? pricing.basic)(seats);</code></pre>
+<h3>22.5 Composition and dependency injection</h3>
+<p>Small pure functions compose; dependencies passed as parameters are testable and replaceable.</p>
+<pre><code class='language-js'>const createUserService = ({ db, mailer, clock = () =&gt; new Date() }) =&gt; ({
+  async register(input) {
+    const user = await db.users.insert({ ...input, createdAt: clock() });
+    await mailer.sendWelcome(user.email);
+    return user;
+  },
+});</code></pre>
+<h3>22.6 Architectural habits</h3>
+<ul><li><strong>Separate concerns</strong>: pure domain logic, I/O at the edges, UI rendering last.</li><li><strong>Keep functions small</strong> and name them for intent (<code>loadActiveUsers</code>, not <code>getData</code>).</li><li><strong>Validate at boundaries</strong> (HTTP, forms, storage) and trust types internally.</li><li><strong>Prefer explicit data flow</strong> over shared mutable globals.</li><li><strong>Colocate</strong> code by feature; avoid deep generic folders until scale demands them.</li><li><strong>Write tests at the behavior level</strong>; use <code>node:test</code>, Vitest, or Jest. Test pure functions heavily, I/O with fakes.</li><li><strong>Use TypeScript</strong> for anything larger than a script; types catch whole classes of runtime errors and document contracts. JSDoc with <code>// @ts-check</code> is a lightweight middle ground.</li></ul>
+<h2>23. Pitfalls and Performance</h2>
+<h3>23.1 The gotcha table</h3>
+<table><thead><tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr></thead><tbody>
+<tr><td><code>this</code> is <code>undefined</code> in a callback</td><td>Method passed unbound</td><td>Arrow function or <code>.bind()</code></td></tr>
+<tr><td>Loop logs the final index</td><td><code>var</code> closure shares one binding</td><td>Use <code>let</code></td></tr>
+<tr><td><code>[1,10,2].sort()</code> gives <code>[1,10,2]</code></td><td>Default sort is lexicographic</td><td>Pass <code>(a,b) =&gt; a-b</code></td></tr>
+<tr><td><code>0.1 + 0.2 !== 0.3</code></td><td>Binary floating point</td><td>Compare with epsilon; integer cents</td></tr>
+<tr><td><code>await</code> in <code>forEach</code> does nothing</td><td><code>forEach</code> ignores returned promises</td><td><code>for...of</code> or <code>Promise.all(map)</code></td></tr>
+<tr><td>Array mutation leaks between components</td><td>Shared reference</td><td>Copy with spread / <code>toSorted</code></td></tr>
+<tr><td><code>JSON.parse(JSON.stringify(x))</code> loses data</td><td>JSON type limits</td><td><code>structuredClone</code></td></tr>
+<tr><td><code>null</code> crashes property access</td><td>Missing guard</td><td><code>?.</code> and <code>??</code></td></tr>
+<tr><td><code>&quot;1&quot; == 1</code> is <code>true</code></td><td>Loose equality coercion</td><td><code>===</code></td></tr>
+<tr><td><code>parseInt</code> surprises</td><td>It receives the array index as the radix</td><td>Pass a function: <code>map(x =&gt; parseInt(x, 10))</code></td></tr>
+<tr><td><code>NaN</code> comparisons never match</td><td><code>NaN !== NaN</code></td><td><code>Number.isNaN</code></td></tr>
+<tr><td>Deleting array elements leaves holes</td><td><code>delete arr[i]</code></td><td><code>splice</code></td></tr>
+<tr><td><code>map</code> over sparse arrays skips holes</td><td>Holes are not elements</td><td><code>Array.from</code> to normalize</td></tr>
+<tr><td>Async error escapes <code>try</code></td><td>Missing <code>await</code></td><td><code>await</code> or <code>.catch</code></td></tr>
+<tr><td>Memory grows over time</td><td>Listeners, timers, closures retained</td><td>Cleanup on unmount; <code>AbortController</code></td></tr>
+<tr><td>Date is off by hours</td><td>UTC vs local parsing</td><td>ISO with <code>Z</code>; explicit time zones</td></tr>
+</tbody></table>
+<h3>23.2 Performance principles</h3>
+<ol><li><strong>Measure first.</strong> Use DevTools Performance and Memory, or <code>performance.mark</code>/<code>measure</code>. Intuition about hot paths is usually wrong.</li><li><strong>Do less work.</strong> The fastest code is code that does not run: cache, memoize, lazy-load, virtualize long lists.</li><li><strong>Avoid layout thrashing.</strong> Interleaving reads (<code>offsetHeight</code>) and writes (<code>style.width</code>) forces repeated synchronous layout. Read in one pass, write in the next, or batch with <code>requestAnimationFrame</code>.</li><li><strong>Batch DOM updates.</strong> Build a <code>DocumentFragment</code>, then append once. Each insertion can trigger style and layout work.</li><li><strong>Debounce/throttle</strong> scroll, resize, input, and search handlers; mark scroll listeners <code>passive</code>.</li><li><strong>Split bundles</strong> with dynamic <code>import()</code> for routes and heavy features; ship less JavaScript.</li><li><strong>Prefer maps for hot lookups</strong> with dynamic keys; objects are fine for fixed shapes.</li><li><strong>Avoid accidental retention</strong>: remove listeners, clear intervals, abort fetches, null out large caches, use <code>WeakMap</code> for object-keyed data.</li><li><strong>Do not micro-optimize</strong> <code>for</code> vs <code>forEach</code> or <code>i++</code> vs <code>++i</code>; engines optimize both. Optimize algorithms and I/O.</li><li><strong>Keep the main thread free.</strong> Move heavy parsing/crypto to workers; break long tasks with <code>scheduler.yield()</code> or chunking.</li></ol>
+<pre><code class='language-js'>// Measure a section
+performance.mark(&quot;start&quot;);
+doWork();
+performance.mark(&quot;end&quot;);
+performance.measure(&quot;work&quot;, &quot;start&quot;, &quot;end&quot;);
+console.table(performance.getEntriesByName(&quot;work&quot;));</code></pre>
+<h2>24. Cheat Sheets</h2>
+<h3>24.1 Choose the right tool</h3>
+<table><thead><tr>
+<th>Task</th>
+<th>Use</th>
+</tr></thead><tbody>
+<tr><td>Key-value with dynamic keys</td><td><code>Map</code></td></tr>
+<tr><td>Unique values</td><td><code>Set</code></td></tr>
+<tr><td>Fixed-shape record</td><td>Object literal</td></tr>
+<tr><td>Ordered list</td><td>Array</td></tr>
+<tr><td>Immutable update</td><td>Spread / <code>toSorted</code> / <code>with</code></td></tr>
+<tr><td>Deep copy of plain data</td><td><code>structuredClone</code></td></tr>
+<tr><td>Iterate values</td><td><code>for...of</code></td></tr>
+<tr><td>Transform list</td><td><code>map</code></td></tr>
+<tr><td>Select subset</td><td><code>filter</code></td></tr>
+<tr><td>Fold to one value</td><td><code>reduce</code></td></tr>
+<tr><td>Find one item</td><td><code>find</code></td></tr>
+<tr><td>Test any/all</td><td><code>some</code> / <code>every</code></td></tr>
+<tr><td>Group items</td><td><code>Object.groupBy</code> / <code>Map.groupBy</code></td></tr>
+<tr><td>Lazy sequence</td><td>Generator</td></tr>
+<tr><td>Parallel async</td><td><code>Promise.all</code></td></tr>
+<tr><td>Tolerate failures</td><td><code>Promise.allSettled</code></td></tr>
+<tr><td>First success</td><td><code>Promise.any</code></td></tr>
+<tr><td>Cancel work</td><td><code>AbortController</code></td></tr>
+<tr><td>Persistent settings</td><td><code>localStorage</code></td></tr>
+<tr><td>Large local data</td><td>IndexedDB</td></tr>
+<tr><td>HTTP</td><td><code>fetch</code></td></tr>
+<tr><td>URL building</td><td><code>URL</code> + <code>URLSearchParams</code></td></tr>
+<tr><td>Locale formatting</td><td><code>Intl</code></td></tr>
+<tr><td>Regex extraction</td><td>Named groups + <code>matchAll</code></td></tr>
+</tbody></table>
+<h3>24.2 Type conversion</h3>
+<table><thead><tr>
+<th>From → To</th>
+<th>Code</th>
+<th>Note</th>
+</tr></thead><tbody>
+<tr><td>String → Number</td><td><code>Number(s)</code> / <code>+s</code></td><td>Whole string must be numeric</td></tr>
+<tr><td>String → Integer</td><td><code>parseInt(s, 10)</code></td><td>Stops at first invalid char</td></tr>
+<tr><td>Any → String</td><td><code>String(x)</code> / <code></code> <code>${x}</code> <code></code></td><td>Explicit and predictable</td></tr>
+<tr><td>Any → Boolean</td><td><code>Boolean(x)</code> / <code>!!x</code></td><td>Eight falsy values</td></tr>
+<tr><td>Number → String (base)</td><td><code>n.toString(16)</code></td><td></td></tr>
+<tr><td>String → Array</td><td><code>[...s]</code> / <code>s.split(&quot;&quot;)</code></td><td>Spread respects code points</td></tr>
+<tr><td>Array → String</td><td><code>arr.join(&quot;,&quot;)</code></td><td></td></tr>
+<tr><td>Object → Array</td><td><code>Object.entries(o)</code></td><td>Pairs</td></tr>
+<tr><td>Array → Object</td><td><code>Object.fromEntries(pairs)</code></td><td></td></tr>
+<tr><td>Object → JSON</td><td><code>JSON.stringify(o)</code></td><td>Drops undefined/functions</td></tr>
+<tr><td>JSON → Object</td><td><code>JSON.parse(s)</code></td><td>May throw</td></tr>
+</tbody></table>
+<h3>24.3 Console utilities</h3>
+<table><thead><tr>
+<th>Call</th>
+<th>Purpose</th>
+</tr></thead><tbody>
+<tr><td><code>console.log(...)</code></td><td>General output, supports format tokens</td></tr>
+<tr><td><code>console.table(rows)</code></td><td>Tabular view of arrays/objects</td></tr>
+<tr><td><code>console.dir(obj, { depth: null })</code></td><td>Inspect deeply</td></tr>
+<tr><td><code>console.group()</code> / <code>groupEnd()</code></td><td>Nested, collapsible output</td></tr>
+<tr><td><code>console.time(label)</code> / <code>timeEnd</code></td><td>Wall-clock timing</td></tr>
+<tr><td><code>console.count(label)</code></td><td>Call counter</td></tr>
+<tr><td><code>console.assert(cond, msg)</code></td><td>Log only when false</td></tr>
+<tr><td><code>console.trace()</code></td><td>Stack trace at the call site</td></tr>
+<tr><td><code>console.warn</code> / <code>error</code></td><td>Severity styling</td></tr>
+</tbody></table>
+<h3>24.4 ECMAScript timeline</h3>
+<table><thead><tr>
+<th>Edition</th>
+<th>Year</th>
+<th>Highlights</th>
+</tr></thead><tbody>
+<tr><td>ES5</td><td>2009</td><td>Strict mode, <code>JSON</code>, array extras, getters/setters</td></tr>
+<tr><td>ES2015 (ES6)</td><td>2015</td><td><code>let</code>/<code>const</code>, arrows, classes, modules, promises, generators, <code>Map</code>/<code>Set</code>, destructuring, spread, template literals, <code>Symbol</code>, <code>Proxy</code></td></tr>
+<tr><td>ES2016</td><td>2016</td><td><code>**</code>, <code>includes</code></td></tr>
+<tr><td>ES2017</td><td>2017</td><td><code>async</code>/<code>await</code>, <code>Object.entries/values</code>, <code>padStart/End</code></td></tr>
+<tr><td>ES2018</td><td>2018</td><td>Object spread, async iteration, <code>Promise.finally</code>, named groups</td></tr>
+<tr><td>ES2019</td><td>2019</td><td><code>flat</code>/<code>flatMap</code>, <code>Object.fromEntries</code>, optional <code>catch</code> binding</td></tr>
+<tr><td>ES2020</td><td>2020</td><td><code>?.</code>, <code>??</code>, <code>BigInt</code>, dynamic <code>import</code>, <code>Promise.allSettled</code>, <code>globalThis</code></td></tr>
+<tr><td>ES2021</td><td>2021</td><td>Logical assignment, <code>replaceAll</code>, <code>Promise.any</code>, <code>WeakRef</code></td></tr>
+<tr><td>ES2022</td><td>2022</td><td>Top-level <code>await</code>, class fields and private <code>#</code>, <code>.at()</code>, <code>Object.hasOwn</code>, error <code>cause</code></td></tr>
+<tr><td>ES2023</td><td>2023</td><td><code>toSorted</code>/<code>toReversed</code>/<code>toSpliced</code>/<code>with</code>, <code>findLast</code>, hashbang</td></tr>
+<tr><td>ES2024</td><td>2024</td><td><code>Object.groupBy</code>, <code>Promise.withResolvers</code>, <code>Array.fromAsync</code>, <code>RegExp</code> <code>v</code> flag</td></tr>
+<tr><td>ES2025</td><td>2025</td><td>Set methods, iterator helpers, <code>Promise.try</code>, <code>RegExp.escape</code>, import attributes</td></tr>
+</tbody></table>
+<h2>25. Glossary and Further Reading</h2>
+<table><thead><tr>
+<th>Term</th>
+<th>Definition</th>
+</tr></thead><tbody>
+<tr><td><strong>ASI</strong></td><td>Automatic semicolon insertion — the parser inserting <code>;</code> at line breaks.</td></tr>
+<tr><td><strong>Closure</strong></td><td>A function together with the lexical environment it captured.</td></tr>
+<tr><td><strong>Coercion</strong></td><td>Implicit type conversion performed by operators.</td></tr>
+<tr><td><strong>CORS</strong></td><td>Cross-Origin Resource Sharing — server headers that relax the same-origin policy.</td></tr>
+<tr><td><strong>Debounce</strong></td><td>Delay a call until input stops.</td></tr>
+<tr><td><strong>Event loop</strong></td><td>The scheduler that drains task and microtask queues around the call stack.</td></tr>
+<tr><td><strong>Hoisting</strong></td><td>Declarations being registered before execution; initialization differs by keyword.</td></tr>
+<tr><td><strong>IIFE</strong></td><td>Immediately Invoked Function Expression — a function run at definition.</td></tr>
+<tr><td><strong>Immutable</strong></td><td>Data that is never changed in place; updates produce new values.</td></tr>
+<tr><td><strong>Iterable</strong></td><td>An object with <code>Symbol.iterator</code>; consumable by <code>for...of</code> and spread.</td></tr>
+<tr><td><strong>JIT</strong></td><td>Just-in-time compilation — optimizing hot code at runtime.</td></tr>
+<tr><td><strong>Macrotask</strong></td><td>A task such as a timer or I/O callback, processed one at a time.</td></tr>
+<tr><td><strong>Microtask</strong></td><td>A high-priority callback (promise reactions) drained before the next task.</td></tr>
+<tr><td><strong>Module</strong></td><td>A file with its own scope, explicit exports/imports, and strict mode.</td></tr>
+<tr><td><strong>Mutation</strong></td><td>Changing an object in place.</td></tr>
+<tr><td><strong>Polyfill</strong></td><td>Code that implements a newer feature for older engines.</td></tr>
+<tr><td><strong>Promise</strong></td><td>A placeholder for a future value that settles once.</td></tr>
+<tr><td><strong>Prototype chain</strong></td><td>The linked objects consulted when a property is missing.</td></tr>
+<tr><td><strong>Pure function</strong></td><td>Same input, same output, no side effects.</td></tr>
+<tr><td><strong>Realm</strong></td><td>A global environment (window, iframe, worker) with its own built-ins.</td></tr>
+<tr><td><strong>Serialization</strong></td><td>Converting values to a transport/storage format and back.</td></tr>
+<tr><td><strong>Shallow copy</strong></td><td>A copy whose nested objects are still shared.</td></tr>
+<tr><td><strong>Structured clone</strong></td><td>The browser/Node algorithm for deep-copying rich values.</td></tr>
+<tr><td><strong>TDZ</strong></td><td>Temporal Dead Zone — the span where a <code>let</code>/<code>const</code> exists but is uninitialized.</td></tr>
+<tr><td><strong>Throttle</strong></td><td>Guarantee a maximum call rate.</td></tr>
+<tr><td><strong>Transpiler</strong></td><td>A tool that lowers newer syntax for older targets.</td></tr>
+<tr><td><strong>Tree shaking</strong></td><td>Dead-code elimination based on static imports.</td></tr>
+<tr><td><strong>Truthy / falsy</strong></td><td>Whether a value becomes <code>true</code> or <code>false</code> in a boolean context.</td></tr>
+<tr><td><strong>XSS</strong></td><td>Cross-site scripting — injecting executable content into a page.</td></tr>
+</tbody></table>
+<h3>Further reading</h3>
+<ul><li><strong>MDN Web Docs</strong> — the practical reference for every API in this document.</li><li><strong>TC39 / ECMA-262</strong> — the normative specification, including proposal stages.</li><li><strong>JavaScript.info</strong> — structured explanations from basics to internals.</li><li><strong>Node.js API docs</strong> — server-side modules, streams, and the <code>node:</code> namespace.</li><li><strong>web.dev</strong> — performance, accessibility, and modern browser guidance.</li><li><strong>Can I Use</strong> — compatibility tables for newer features.</li></ul>
+<blockquote><p><strong>Final note.</strong> Depth comes from reading specifications and debugging real programs, not from memorizing syntax. When in doubt: check the return value, check whether it mutates, check what happens with <code>null</code>, and check the order of asynchronous work. Those four questions resolve most JavaScript confusion.</p></blockquote>
+</body></html>

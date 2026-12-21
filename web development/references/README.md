@@ -1,6 +1,6 @@
 # Web Development Reference Set
 
-A grouped, practical map of HTML, CSS, JavaScript, and PHP.
+A grouped, practical map of HTML, CSS, JavaScript, PHP, and Python.
 
 | File | Covers |
 |---|---|
@@ -8,6 +8,7 @@ A grouped, practical map of HTML, CSS, JavaScript, and PHP.
 | [`css-reference.md`](./css-reference.md) | At-rules, selectors, pseudo-classes/elements, every major CSS function, properties by category, units, modern features |
 | [`javascript-reference.md`](./javascript-reference.md) | Language fundamentals, all major built-in methods, DOM API, events, Web APIs, modules |
 | [`php-reference.md`](./php-reference.md) | Curated map of PHP's 1,000+ built-in functions, grouped by task |
+| [`python-reference.md`](./python-reference.md) | Language fundamentals, every built-in type and function, control flow, OOP, stdlib tour, typing, async, idioms, version timeline |
 
 ## Quick clarification
 

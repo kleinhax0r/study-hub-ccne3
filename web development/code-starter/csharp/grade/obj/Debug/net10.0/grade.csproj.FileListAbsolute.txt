@@ -1,0 +1,14 @@
+C:\Users\WIMAX COMPUTECH\Documents\Default Project\code-starter\csharp\grade\bin\Debug\net10.0\grade.exe
+C:\Users\WIMAX COMPUTECH\Documents\Default Project\code-starter\csharp\grade\bin\Debug\net10.0\grade.deps.json
+C:\Users\WIMAX COMPUTECH\Documents\Default Project\code-starter\csharp\grade\bin\Debug\net10.0\grade.runtimeconfig.json
+C:\Users\WIMAX COMPUTECH\Documents\Default Project\code-starter\csharp\grade\bin\Debug\net10.0\grade.dll
+C:\Users\WIMAX COMPUTECH\Documents\Default Project\code-starter\csharp\grade\bin\Debug\net10.0\grade.pdb
+C:\Users\WIMAX COMPUTECH\Documents\Default Project\code-starter\csharp\grade\obj\Debug\net10.0\grade.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\WIMAX COMPUTECH\Documents\Default Project\code-starter\csharp\grade\obj\Debug\net10.0\grade.AssemblyInfoInputs.cache
+C:\Users\WIMAX COMPUTECH\Documents\Default Project\code-starter\csharp\grade\obj\Debug\net10.0\grade.AssemblyInfo.cs
+C:\Users\WIMAX COMPUTECH\Documents\Default Project\code-starter\csharp\grade\obj\Debug\net10.0\grade.csproj.CoreCompileInputs.cache
+C:\Users\WIMAX COMPUTECH\Documents\Default Project\code-starter\csharp\grade\obj\Debug\net10.0\grade.dll
+C:\Users\WIMAX COMPUTECH\Documents\Default Project\code-starter\csharp\grade\obj\Debug\net10.0\refint\grade.dll
+C:\Users\WIMAX COMPUTECH\Documents\Default Project\code-starter\csharp\grade\obj\Debug\net10.0\grade.pdb
+C:\Users\WIMAX COMPUTECH\Documents\Default Project\code-starter\csharp\grade\obj\Debug\net10.0\grade.genruntimeconfig.cache
+C:\Users\WIMAX COMPUTECH\Documents\Default Project\code-starter\csharp\grade\obj\Debug\net10.0\ref\grade.dll
