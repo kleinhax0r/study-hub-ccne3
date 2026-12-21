@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Post Archive</title>
+  <style>
+    /* Compound selectors: only tables, captions, cells and links INSIDE .post */
+    .post { background: #819089; padding: 10px; width: 300px; }
+    .post h3 { background: #d49445; color: white; padding: 8px; margin: 0; font-weight: bold; text-transform: lowercase; }
+
+    .post table { font-size: 12px; border-collapse: separate; margin: 10px auto; color: black; }
+    .post table caption { font-size: 15px; font-weight: bold; margin-bottom: 5px; color: white; }
+    .post table th { color: white; font-weight: bold; font-size: 15px; padding: 4px; text-align: center; background: #819089; }
+    .post table td { border: 1px solid #555; padding: 4px; text-align: center; color: black; background: #6b6f60; }
+    .post table a { color: white; font-weight: bold; text-decoration: none; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="post">
+    <h3>Post Archive</h3>
+    <table>
+      <caption>Apr 2023</caption>
+      <thead>
+        <tr>
+          <th scope="col">Sun</th><th scope="col">Mon</th><th scope="col">Tue</th><th scope="col">Wed</th>
+          <th scope="col">Thu</th><th scope="col">Fri</th><th scope="col">Sat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td></tr>
+        <tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td><a href="#">7</a></td><td>8</td></tr>
+        <tr><td>9</td><td>10</td><td><a href="#">11</a></td><td>12</td><td>13</td><td>14</td><td>15</td></tr>
+        <tr><td>16</td><td>17</td><td>18</td><td>19</td><td><a href="#">20</a></td><td><a href="#">21</a></td><td>22</td></tr>
+        <tr><td>23</td><td><a href="#">24</a></td><td>25</td><td><a href="#">26</a></td><td>27</td><td>28</td><td>29</td></tr>
+        <tr><td>30</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

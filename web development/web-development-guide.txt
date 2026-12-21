@@ -1,0 +1,4467 @@
+CCNE STUDY GUIDE
+
+
+
+
+WEB
+DEVELOPMENT
+From the first HTML page to interactive JavaScript
+
+11 lectures explained from the basics
+
+33 exercises with code and step-by-step reasoning
+
+5 worked summary applications
+
+Revision tables, common mistakes and expected results
+
+
+
+
+Prepared for Mohammed Rammal
+Lebanese University - Faculty of Technology, Saida
+Based on the course materials of Dr. Zeinab Farhat
+
+
+HTML / CSS / JAVASCRIPT / DOM / FORMS
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+Contents
+
+How to use this guide                                     3
+
+
+1. How the web works                                      4
+
+
+2. HTML foundations, text, links and lists                6
+
+
+3. Tables, images and image maps                          9
+
+
+4. Multimedia, semantic layout, forms and metadata        12
+
+
+5. CSS syntax, selectors, cascade and visual properties   15
+
+
+6. CSS box model, spacing and positioning                 18
+
+
+7. CSS states, layout and animations                      21
+
+
+8. JavaScript fundamentals, functions and arrays          23
+
+
+9. Objects, strings, dates, numbers and Booleans          26
+
+
+10. Browser Object Model and timers                       29
+
+
+11. DOM, events, traversal and form validation            31
+
+
+12. Solved HTML and CSS exercises                         35
+
+
+13. Solved JavaScript exercises                           48
+
+
+14. Explained summary applications                        63
+
+
+15. Revision toolkit and source corrections               70
+
+
+16. Coverage and references                               73
+
+
+
+
+CCNE | Mohammed Rammal                                     2
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+How to use this guide
+This guide starts from the basics. It explains what the code means, how the browser uses it, and
+how to solve the exercises yourself. Read the course chapters in order, then work through the TD
+solutions. The explanations are in English; French exercise instructions are translated or restated
+where needed.
+
+The original files sometimes disagree or contain typing and logic errors. This guide preserves the
+intended learning objectives and clearly explains important corrections. Sample names, book
+descriptions, and other open-ended content are illustrative. External images and media mentioned
+in examples are filenames you must supply; they were not included in the archives.
+
+
+A practical way to study
+Read one concept, type its example, predict what it will do, then open the file in a browser. Change
+one value and observe what changes. For JavaScript, use the browser's developer tools console to
+see messages and errors. A saved HTML file can be opened directly; no installation or server is
+needed for the basic examples here.
+
+Create a folder named web-practice. Save HTML as index.html, CSS as style.css and external
+JavaScript as main.js when a section uses those filenames. On Windows, choose "All files" in
+Notepad's Save As dialog so the filename does not become index.html.txt. Save using UTF-8.
+Reload the browser after saving changes.
+
+
+The page template used in solutions
+Many solutions show a BODY block, a CSS block and sometimes a JavaScript block. Put CSS inside
+the style element in the head; put the BODY block inside body; put JavaScript inside script just
+before the closing body tag. Do not paste the labels BODY, CSS or JavaScript into your file. This
+shared wrapper avoids repeating the same page structure in every answer.
+
+
+  <!doctype html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Web practice</title>
+    <style>
+      /* Paste the exercise's CSS here. */
+    </style>
+  </head>
+  <body>
+    <!-- Paste the exercise's BODY here. -->
+    <script>
+      // Paste the exercise's JavaScript here.
+    </script>
+  </body>
+  </html>
+
+
+The script comes after the HTML so the elements already exist when the script selects them. For an
+external script in the head, use the following instead and place only JavaScript in main.js:
+
+
+  <script src="main.js" defer></script>
+
+
+
+
+CCNE | Mohammed Rammal                                                                                3
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+1. How the web works
+Source: Lecture 1, with the repeated introductory material in Lecture 2.
+
+
+1.1 Structure, appearance and behaviour
+HTML describes what the page contains: headings, paragraphs, links, tables and input fields. CSS
+describes how those elements look and where they appear. JavaScript performs calculations,
+responds to events and changes the page. For example, HTML creates a Calculate button, CSS
+makes it blue, and JavaScript reads two inputs when you click it.
+
+Web development also includes server programs, databases, deployment and security. This course
+concentrates on the browser side. Front-end means the interface running in the browser. Back-end
+means the server-side logic and data processing. A front-end can be interactive without a back-end:
+the calculators in this guide are examples.
+
+
+1.2 Browser, server, webpage and website
+A browser is software that requests resources, interprets HTML and CSS, executes JavaScript and
+displays the result. Graphical browsers show images and multimedia. Text browsers such as Lynx
+mainly present text. Mobile browsers adapt interaction to touch screens; an embedded browser or
+WebView displays web content inside another application. These categories can overlap.
+
+A web server receives a request and returns a response. It may send an existing file or ask an
+application to build a response using database information. Servers can handle authentication,
+HTTPS and traffic distribution. A webpage is one document; a website is a collection of related
+pages and resources.
+
+A typical visit follows these steps: you enter a URL; the browser identifies the server, usually using
+DNS to resolve the hostname; it sends an HTTP request; the server replies with status information
+and content; the browser parses the HTML and requests referenced CSS, JavaScript and images. A
+page can therefore require several requests.
+
+Browsers also cache resources to reduce repeated downloads, manage cookies, store permitted site
+data, and provide security checks and extensions. A cookie is a small value exchanged with a
+server. A session often uses a cookie containing an identifier while the server keeps the session
+data. Do not assume passwords themselves should be stored in ordinary cookies.
+
+
+1.3 Protocols, addresses and URLs
+A protocol is a set of communication rules. IP addresses identify network interfaces for routing; DNS
+connects human-readable hostnames with addressing information. HTTP defines requests and
+responses for web resources. HTTPS protects HTTP traffic using TLS.
+
+
+  https://example.com:443/courses/web.html?chapter=2#links
+
+
+Here https is the scheme, example.com is the hostname, 443 is an explicit port, /courses/web.html
+is the path, chapter=2 is the query, and links is the fragment. A fragment normally identifies a
+location within the returned document and is not part of the HTTP request target sent to the server.
+Multiple query parameters are separated using &.
+
+
+
+
+CCNE | Mohammed Rammal                                                                                   4
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+1.4 Static, dynamic, hypertext and hypermedia
+A static resource is served as stored. Changing its source normally requires editing it, but a static
+HTML file can still contain JavaScript that updates the displayed page. Server-generated dynamic
+content is built during a request, perhaps from a database. A URL does not need a special extension
+to be dynamic, and an .html filename alone does not tell you everything about the application's
+behaviour.
+
+Hypertext contains links that let readers move between documents or sections. Hypermedia
+extends linked content to images, audio, video and other media. The important idea is non-linear
+navigation: the reader chooses which link to follow.
+
+
+1.5 HTML's development
+Early HTML grew from Tim Berners-Lee's work on sharing linked documents. The course mentions
+the early 1990s versions, HTML 2.0 in 1995, HTML 3.2 and 4.0 in 1997, HTML 4.01 in 1999 and the
+HTML5 recommendation in 2014. Today HTML is maintained as a Living Standard. Treat this as
+historical context, not a reason to use obsolete tags. HTML is a markup language; CSS is a style
+language; JavaScript is a programming language.
+
+
+
+
+CCNE | Mohammed Rammal                                                                              5
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+2. HTML foundations, text, links and
+lists
+Source: Lectures 1-2 and summary chapter 2.
+
+
+2.1 Understand the document structure
+The doctype asks the browser to use standards mode. It is a declaration, not an element with a
+closing tag. The html element contains head and body. The head contains metadata, the tab title,
+stylesheet links and similar information. The body contains the displayed content. A title element
+changes the browser tab; an h1 creates a visible heading.
+
+An element generally consists of an opening tag, content and a closing tag: <p>Hello</p>.
+Attributes appear in the opening tag: <p class="intro">Hello</p>. Nest elements correctly: the last
+element opened should normally be the first closed. For example,
+<strong><em>Hello</em></strong> has correct nesting.
+
+Void elements such as br, hr, img, input, meta and link do not have closing tags. In HTML, a trailing
+slash such as <br /> is tolerated but does not turn every element into a self-closing element. Never
+write </br>. HTML tag names are case-insensitive in ordinary HTML, but lowercase is the usual
+convention. JavaScript names are case-sensitive.
+
+
+2.2 Headings, paragraphs and whitespace
+Use h1 through h6 to express heading hierarchy: h1 is the main heading; h2 introduces a major
+subsection; h3 is a subsection of that. Their default sizes are not their meaning. Change size using
+CSS instead of choosing a heading only because it looks bigger.
+
+A p element creates a paragraph. Ordinary spaces and source line breaks usually collapse into a
+single space when displayed. A br forces a line break within content, such as an address. An hr
+expresses a thematic break and usually draws a horizontal line. A pre element preserves
+whitespace and normally uses a monospace font. For code, pre and code are often combined.
+
+
+  <h1>Network report</h1>
+  <h2>Equipment</h2>
+  <p>Router, switch and two computers.</p>
+  <p>Faculty of Technology<br>Saida</p>
+  <hr>
+  <pre><code>line 1
+       indented line 2</code></pre>
+
+
+Do not use dozens of br elements to position content; margins and layout belong in CSS.
+
+
+2.3 Formatting and meaning
+strong expresses importance; b draws attention without adding the same importance. em
+expresses stress emphasis; i marks text such as a technical term or alternate voice. They commonly
+appear bold or italic by default, but CSS can change that appearance.
+
+mark highlights relevant text. small indicates side comments or small print. del marks deleted
+content; ins marks inserted content. s indicates something no longer accurate without necessarily
+representing an edit. u can mark a non-textual annotation and is often underlined. Use CSS
+text-decoration for purely decorative underlining.
+
+
+CCNE | Mohammed Rammal                                                                                 6
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+sub creates a subscript such as X1; sup creates a superscript such as 2 squared. abbr marks an
+abbreviation and its title can give an expansion. q marks a short quotation; browsers usually add
+quotation marks. var identifies a variable, kbd identifies keyboard input, code identifies code and
+samp identifies program output.
+
+  <p><strong>Important:</strong> save your work.</p>
+  <p>Formula: X<sub>1</sub> + 2<sup>2</sup>.</p>
+  <p><abbr title="HyperText Markup Language">HTML</abbr></p>
+  <p>Press <kbd>Ctrl</kbd> + <kbd>S</kbd>.</p>
+  <p>Old price <del>$20</del>, new price <ins>$15</ins>.</p>
+
+
+To display markup as text, escape its delimiters: &lt; becomes <, &gt; becomes > and &amp;
+becomes &. For example, &lt;h1&gt;Title&lt;/h1&gt; is shown as code rather than creating a
+heading. &copy; represents the copyright symbol; &nbsp; represents a non-breaking space.
+
+
+2.4 Links and paths
+An anchor creates a hyperlink using href. A relative path is resolved from the current document's
+location. If index.html and about.html are together, use about.html. Use images/logo.png for a file in
+a child folder, ../index.html for the parent folder and /contact for a path from the site's root. A CSS
+url(...) in an external stylesheet is resolved relative to that stylesheet.
+
+
+  <a href="https://example.com">External page</a>
+  <a href="about.html">About this site</a>
+  <a href="#contact">Jump to contact</a>
+  <h2 id="contact">Contact</h2>
+  <a href="mailto:info@example.com">Email us</a>
+  <a href="tel:+9611234567">Call</a>
+  <a href="notes.pdf" download>Download notes</a>
+
+
+A hostname written as href="google.com" is interpreted as a relative path, not automatically as an
+external HTTPS address. A Windows path on the lecturer's computer will not work on your
+computer. Use portable relative paths or actual web URLs.
+
+target="_self" uses the current browsing context. _blank requests a new context, usually a tab.
+_parent targets the parent frame and _top targets the top-level context. rel describes the
+relationship, such as author or next; noopener is useful for links that open another tab. title provides
+supplementary information; hreflang indicates the destination language; type hints at the resource
+type; download suggests downloading a supported resource, subject to browser rules. A media
+attribute is not a substitute for responsive layout.
+
+A bookmark's href and destination id must match exactly: href="#chapter1" with id="chapter1",
+without an extra space. A mailto link opens the configured mail client; it does not send a message
+on its own. In HTML source, escape the ampersand between mailto parameters as &amp;.
+
+The course shows javascript: links. Understand them when reading old code, but use a button and
+an event listener for an action. Navigation is a link's job; a button is naturally keyboard-accessible
+for actions. Default link colours are commonly blue for unvisited, purple for visited and red while
+active, but styles can change them.
+
+
+
+
+CCNE | Mohammed Rammal                                                                                   7
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+2.5 Lists
+An ordered list ol contains li items and communicates sequence. Its type can be 1, a, A, i or I. start
+changes the initial number and an li value changes numbering from that item. An unordered list ul
+also contains li items but communicates a collection without sequence. Use CSS list-style-type for
+its bullet shape.
+
+
+  <ol type="I" start="3">
+    <li>HTML</li>
+    <li value="7">CSS</li>
+    <li>JavaScript</li>
+  </ol>
+  <ul style="list-style-type:square">
+    <li>Networks
+       <ul><li>LAN</li><li>WAN</li></ul>
+    </li>
+    <li>Web development</li>
+  </ul>
+  <dl>
+    <dt>HTML</dt><dd>Page structure.</dd>
+    <dt>CSS</dt><dd>Presentation.</dd>
+  </dl>
+
+
+The ordered markers are III, VII, VIII. A nested list belongs inside its parent li, not beside it as an
+unrelated child of ul. A description list uses dl as the container, dt for the term and dd for its
+explanation. It is useful for definitions rather than numbered steps.
+
+
+
+
+CCNE | Mohammed Rammal                                                                                    8
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+3. Tables, images and image maps
+Source: Lecture 3 and summary chapter 3.
+
+
+3.1 Build the table grid
+Use a table for data that naturally has rows and columns. tr creates a row; th creates a header cell;
+td creates an ordinary cell. thead, tbody and tfoot group the heading, body and summary rows.
+caption provides the table's title. They describe structure; CSS controls colours and spacing.
+
+
+  <table>
+    <caption>Marks</caption>
+    <thead>
+      <tr><th scope="col">Student</th><th scope="col">Mark</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Ali</th><td>85</td></tr>
+      <tr><th scope="row">Riham</th><td>90</td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">Average</th><td>87.5</td></tr></tfoot>
+  </table>
+
+
+The scope attributes clarify what each header describes. A caption is a child of table and precedes
+the row groups. colgroup, placed after a caption and before row groups, contains col elements that
+can apply supported column styling such as backgrounds or widths. A col span="2" describes two
+columns; it does not merge cells.
+
+
+3.2 colspan and rowspan
+colspan="2" makes a cell occupy two adjacent column slots in its row. rowspan="2" makes it
+occupy the same column slot across two rows. When writing the next row, do not add a new cell for
+a slot already occupied by a rowspan. Count logical slots, not merely the number of td tags.
+
+  <table>
+    <tr><th colspan="3">Weekly report</th></tr>
+    <tr><td rowspan="2">Ali</td><td>HTML</td><td>80</td></tr>
+    <tr><td>CSS</td><td>90</td></tr>
+  </table>
+
+
+The last row has two written cells but three occupied column slots because Ali continues from the
+row above. Merging cells does not require a separate merge tag. TD2 Exercise 2 works through this
+carefully.
+
+
+3.3 Table appearance and old attributes
+You will see border, cellpadding, cellspacing, width, align and bgcolor attributes in the sources.
+Recognize their purpose for the exam: border draws lines, cellpadding adds inner cell space,
+cellspacing separates cells, width sets a size, align positions or aligns, and bgcolor sets a
+background. Use CSS for new pages:
+
+
+  table {
+    width: 90%;
+    margin: 0 auto;
+
+
+
+
+CCNE | Mohammed Rammal                                                                                9
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+    border-collapse: collapse;
+  }
+  th, td { border: 1px solid #777; padding: 8px; }
+
+
+With border-collapse: separate, border-spacing controls the gap between cells. With collapse,
+touching borders are combined and border-spacing does not control the result. caption-side can
+move the caption below; empty-cells controls empty cells under the separate-border model.
+table-layout: fixed with a defined table width uses a more predictable column layout; auto considers
+content. Use text-align for horizontal cell text alignment and vertical-align: top, middle or bottom for
+vertical alignment. align="Bottom" is not the correct way to request bottom alignment.
+
+
+3.4 Images and alternatives
+img embeds an image. src is its source; alt provides its text alternative. Informative images need a
+useful description; purely decorative images normally use alt="". width and height HTML attributes
+use numbers of CSS pixels, such as width="300". CSS dimensions include units, such as
+width:300px.
+
+  <a href="gallery.html">
+    <img src="images/garden.jpg" alt="Flower pots in a garden"
+         width="600" height="400" title="Our garden">
+  </a>
+
+
+The anchor makes the image clickable. title is optional supplementary information, not a
+replacement for alt. JPEG is useful for photos and lacks transparency; PNG supports transparency
+and lossless images; GIF supports simple animation and limited colour; SVG is scalable vector
+graphics. These are examples, not an exhaustive list of web image formats.
+
+
+  img { max-width:100%; height:auto; }
+
+
+This stops an image exceeding its container while preserving aspect ratio. width:100% forces it to
+fill the container and may enlarge a small image. If both width and height are forced, use object-fit
+when you need controlled cropping rather than distortion.
+
+
+3.5 Image maps
+An image map gives different clickable areas to one image. usemap="#campus" connects img to a
+map with name="campus". area defines each clickable region, its link and its alternative
+description.
+
+
+  <img src="campus.png" width="600" height="400"
+       alt="Campus plan" usemap="#campus">
+  <map name="campus">
+    <area shape="rect" coords="20,30,180,120"
+          href="library.html" alt="Library">
+    <area shape="circle" coords="300,150,40"
+          href="lab.html" alt="Laboratory">
+    <area shape="poly" coords="400,50,500,50,450,130"
+          href="hall.html" alt="Main hall">
+  </map>
+
+
+Rectangle coordinates mean x1,y1,x2,y2; circle means centre x,y,radius; polygon means pairs of
+vertex coordinates. Coordinates start at the image's upper-left corner. The rectangle
+
+
+CCNE | Mohammed Rammal                                                                                10
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+350,270,500,270 in the source has zero height, so this guide uses a non-degenerate rectangle. If
+you resize a mapped image, do not assume hard-coded coordinates will scale correctly; keep
+dimensions consistent or implement coordinate scaling.
+
+
+
+
+CCNE | Mohammed Rammal                                                                             11
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+4. Multimedia, semantic layout, forms
+and metadata
+Source: Lecture 4 and summary chapter 4.
+
+
+4.1 Video and audio
+video and audio embed media with native controls. A source element offers one candidate file and
+MIME type. The browser selects a playable source. Support depends on the container and codec, not
+just the extension.
+
+
+  <video width="600" controls poster="preview.jpg">
+    <source src="lesson.mp4" type="video/mp4">
+    <source src="lesson.webm" type="video/webm">
+    Your browser cannot play this video.
+  </video>
+  <audio controls>
+    <source src="music.mp3" type="audio/mpeg">
+    <source src="music.ogg" type="audio/ogg">
+    Your browser cannot play this audio.
+  </audio>
+
+
+controls requests play/pause/volume controls. loop repeats playback; muted starts muted; autoplay
+requests automatic playback but may be blocked; poster supplies the video's preview image. These
+are Boolean attributes: controls="false" still includes controls because the attribute is present.
+Remove it to make it false. MP4, WebM and Ogg/Theora are course video examples; MP3, Ogg
+Vorbis and WAV are audio examples. WAV files are often much larger when uncompressed.
+
+
+4.2 Semantic page layout
+A div is a generic container. A span is a generic inline container. section groups related content and
+usually has a heading; article represents content that can stand independently; nav groups major
+navigation links; main contains the main page content; aside holds complementary material. header
+introduces a page or section; footer contains its ending information. Semantic elements make
+structure clearer to readers, assistive tools and maintainers.
+
+Use id for one unique identity and class for reusable categories. An element can have several
+classes: class="card highlighted". style adds inline CSS; title gives supplementary information; lang
+declares language; data-category stores custom information exposed as element.dataset.category.
+hidden hides content by default; tabindex="0" includes an otherwise non-focusable element in the
+normal keyboard order. ARIA attributes provide accessibility information when needed; prefer
+native HTML controls first.
+
+
+  <header><h1>My university page</h1></header>
+  <nav><a href="#news">News</a> <a href="#contact">Contact</a></nav>
+  <main>
+    <section id="news"><h2>News</h2><p>Welcome.</p></section>
+  </main>
+  <footer id="contact"><p>&copy; 2026 Student project</p></footer>
+
+
+A tag's semantic name does not automatically create columns. CSS still provides layout.
+
+
+
+
+CCNE | Mohammed Rammal                                                                              12
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+4.3 Frames and embedded documents
+The old frame and frameset system is obsolete. An iframe embeds another document inside the
+current one. src selects it; width/height set dimensions; title identifies it to users of assistive
+technology; loading="lazy" can delay loading; allowfullscreen permits supported fullscreen
+behaviour; sandbox restricts capabilities, with tokens such as allow-scripts granting selected
+permissions.
+
+
+  <iframe src="help.html" title="Help instructions"
+          width="500" height="250" loading="lazy"
+          sandbox style="border:1px solid #777"></iframe>
+
+
+An external site may forbid embedding. A normal watch-page URL is not necessarily an embeddable
+video URL. The old frameborder attribute is replaced by CSS border. Avoid adding broad sandbox
+exceptions without understanding the embedded content.
+
+
+4.4 Forms: what actually gets submitted
+A form gathers controls. action selects the destination and method defines submission. GET
+normally encodes values in the URL query and is useful for retrieval such as a search. POST
+normally sends values in the request body and is useful for submissions. POST alone does not
+encrypt data; HTTPS supplies transport encryption. A password input only hides what is displayed
+on screen.
+
+A control's name becomes the submitted key. Its id connects labels and JavaScript selectors.
+Without name, an ordinary input's value is not included in normal form submission. Disabled
+controls are also excluded. Radio buttons in one group share a name and have different values.
+Only the selected radio is submitted; unchecked checkboxes are not submitted.
+
+
+  <form action="/register" method="post">
+    <label for="username">Name</label>
+    <input id="username" name="username" required>
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+    <button type="submit">Register</button>
+  </form>
+
+
+This illustrates submission to a server; no /register service is supplied by this guide. For local
+demonstrations, a submit listener prevents navigation and displays a result.
+
+
+4.5 Control types and important attributes
+text accepts a single line; password masks display; email requests email-format checking; number
+supports numeric constraints; radio chooses one item per name; checkbox allows independent
+choices. textarea handles multiple lines. select contains option elements, optionally grouped with
+optgroup. file chooses a file; real file upload normally needs method="post" and
+enctype="multipart/form-data".
+
+range uses min, max and step for a slider; color chooses a colour; date and time offer date/time
+input. Browser presentation varies. required rejects missing input; minlength and maxlength limit
+supported text inputs; pattern checks a regular expression; readonly prevents editing while
+retaining submission; disabled prevents ordinary interaction and submission. placeholder is a hint,
+not a replacement for a label.
+
+
+
+CCNE | Mohammed Rammal                                                                                13
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+A submit button submits its form. A button with type="button" performs only its scripted action. A
+reset button restores initial/default values; it does not necessarily empty every field. Inside a form,
+specify button types explicitly so a calculation button does not accidentally submit.
+
+
+  <label><input type="radio" name="level" value="1">Year 1</label>
+  <label><input type="radio" name="level" value="2">Year 2</label>
+  <label><input type="checkbox" name="topics" value="web">Web</label>
+  <label for="major">Major</label>
+  <select id="major" name="major">
+    <option value="">Choose...</option><option value="ccne">CCNE</option>
+  </select>
+  <textarea name="message" rows="4" cols="30"></textarea>
+
+
+
+4.6 Metadata and UTF-8
+meta belongs in head. charset="UTF-8" tells the browser the character encoding. UTF-8 uses one to
+four bytes per Unicode scalar value and includes ASCII compatibility. Correct encoding matters for
+accents and Arabic as well as ordinary English.
+
+
+  <meta charset="UTF-8">
+  <meta name="description" content="Student web development notes">
+  <meta name="author" content="Mohammed Rammal">
+  <meta name="keywords" content="HTML, CSS, JavaScript">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+
+The viewport line helps the page use the device's width, but responsive CSS is still required. A
+description supplies a page summary; author identifies authorship; keywords are historical
+metadata and do not guarantee search ranking. http-equiv="refresh" content="30" requests
+refreshing after 30 seconds; a value such as "4;url=next.html" requests a delayed redirect.
+Automatic refreshing may interrupt users.
+
+
+
+
+CCNE | Mohammed Rammal                                                                                14
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+5. CSS syntax, selectors, cascade and
+visual properties
+Source: Lecture 5 and summary chapter 5.
+
+
+5.1 Read a CSS rule
+In p { color:red; font-size:18px; }, p is the selector. Inside braces are declarations. Each declaration
+contains a property, a colon and a value; a semicolon separates declarations. CSS comments use /*
+... */ and are different from HTML comments. An invalid declaration is normally ignored; it does not
+usually stop the entire stylesheet.
+
+Inline CSS goes in an element's style attribute. Internal CSS goes in a style element in head.
+External CSS goes in a .css file linked using <link rel="stylesheet" href="style.css">. Imported CSS
+uses @import url("extra.css"); inside a stylesheet or style element, before ordinary style rules. Do
+not put raw @import directly in head without style. A .css file contains CSS without HTML style tags.
+type="text/css" is unnecessary for ordinary HTML stylesheets.
+
+
+5.2 Selectors: choose exactly the intended elements
+A type selector p matches paragraphs; * matches every element. .intro matches any element with
+that class; p.intro matches only paragraphs with it. #title matches the unique element with that id.
+IDs should not be repeated in one document.
+
+A descendant selector section p matches paragraphs anywhere inside a section. section > p
+matches only direct children. input[type="text"] matches a specific attribute value; [required]
+matches presence. h1,h2,h3 groups separate selectors; it does not require nesting. A space, a
+comma and > mean different things.
+
+
+  <section>
+    <p class="intro">A</p>
+    <div><p>B</p></div>
+  </section>
+  <p>C</p>
+
+
+section p matches A and B. section > p matches A. .intro matches A. p matches A, B and C.
+section,p matches the section plus all paragraphs. This is why the calendar solution uses .post table
+td instead of styling every td on the page.
+
+
+5.3 Cascade and specificity
+The source's shortcut "inline > internal > external" is incomplete. Within ordinary author styles in
+the same layer, selectors compete by specificity; if specificity ties, later declarations win. Internal
+CSS does not inherently outrank external CSS. An ID selector is more specific than a class selector,
+which is more specific than a type selector. Pseudo-classes count with classes; pseudo-elements
+count with types. The universal selector and combinators do not add specificity.
+
+
+  p { color:black; }                 /* 0 IDs, 0 classes, 1 type */
+  .note { color:blue; }              /* 0 IDs, 1 class, 0 types */
+  #special { color:red; }            /* 1 ID, 0 classes, 0 types */
+
+
+
+
+CCNE | Mohammed Rammal                                                                                15
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+For <p id="special" class="note">Hello</p>, red wins. An ordinary inline style beats those ordinary
+stylesheet declarations. An author !important declaration beats an ordinary inline declaration.
+!important is a declaration annotation, not an @rule. Avoid using it to patch every conflict. Cascade
+origins, layers, animations and transitions add further ordering rules; the simplified comparison
+here states its assumptions. See standard reference S3.
+
+Inheritance passes some values, such as colour and font family, from parent to descendants when
+they have no directly applicable value. Borders, margins and padding do not simply inherit by
+default. A directly targeted p rule can beat a colour inherited from a parent even if the parent's
+selector has an ID. inherit requests inheritance; initial requests the property's initial value.
+
+
+5.4 Units and colours
+px is a CSS pixel, not necessarily one physical screen pixel. Absolute unit relationships include 1in =
+96px, 1pt = 1/72in and 1pc = 12pt; cm and mm are physical-style units. rem is relative to the root
+font size. For font-size, em is relative to the parent font size; in many other properties it is relative
+to the element's own computed font size. % depends on the property and its reference size.
+
+vw and vh are one percent of the viewport width and height. vmin uses the smaller viewport
+dimension; vmax uses the larger. ch relates to the width of the font's zero glyph and ex to its
+x-height. Unitless zero is allowed; nonzero dimensions generally need units. Write 20px, not 20 px.
+A unitless line-height such as 1.6 scales conveniently with font size.
+
+Colours can be named (navy), hexadecimal (#ff0000 or #f00), RGB (rgb(255,0,0)) or HSL
+(hsl(0,100%,50%)). Alpha supplies transparency: rgba(255,0,0,0.5). opacity:0.5 makes the entire
+element and its contents translucent; a translucent background colour affects only the painted
+background.
+
+
+5.5 Backgrounds
+background-color paints the background. background-image uses url(...). background-repeat can be
+repeat, repeat-x, repeat-y or no-repeat. background-position sets placement such as center;
+background-attachment chooses scroll or fixed; background-size:cover fills an area with possible
+cropping, while contain keeps the full image visible with possible spare space.
+
+
+  .banner {
+    background: #eef url("banner.jpg") no-repeat center / cover;
+    min-height: 180px;
+  }
+
+
+The slash separates position from size in the shorthand. A missing image does not create a visible
+img alternative; provide meaningful content in HTML when the image conveys information.
+
+
+5.6 Fonts and text
+font-family lists fallback fonts; quote names containing spaces and end with a generic family such
+as sans-serif. font-style is normal/italic/oblique; font-weight controls boldness; font-size sets size;
+font-variant can request small-caps; font-stretch changes width only when supported by the
+selected font. The font shorthand needs a size and family and can include style, variant, weight and
+line height.
+
+
+  body { font: 16px/1.6 Arial, sans-serif; color:#222; }
+  h1 { font: italic small-caps bold 28px Georgia, serif; }
+
+
+
+CCNE | Mohammed Rammal                                                                                 16
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+Text properties include color, direction (ltr/rtl), letter-spacing, word-spacing, text-indent, text-align,
+text-decoration, text-transform and white-space. text-transform changes displayed letter case
+without changing the source string. text-align:center centres inline content within its container; it
+does not centre the container itself. white-space:pre preserves spaces and breaks; pre-wrap also
+allows wrapping. normal collapses whitespace.
+
+
+  h2 { text-shadow: 1px 2px 3px #999; }
+
+
+The values are horizontal offset, vertical offset, optional blur and colour. text-shadow:20px alone is
+invalid. Use a valid complete value.
+
+
+5.7 Links, tables and practical debugging
+Common link pseudo-classes are :link, :visited, :hover and :active. When equal-specificity
+declarations set the same property, ordering them in that sequence makes hover and active visible
+in the expected order. This is a cascade convention, not a rule that a hover selector can never work
+elsewhere. Add :focus-visible styling for keyboard users.
+
+If CSS seems ignored, check the stylesheet path, the required rel="stylesheet", spelling, braces, the
+selected element's actual class/id, and a more specific rule. Inspect computed styles in developer
+tools. A tiny typo such as .main-title instead of #main-title changes what is selected.
+
+
+
+
+CCNE | Mohammed Rammal                                                                                   17
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+6. CSS box model, spacing and
+positioning
+Source: Lecture 6 and summary chapter 6.
+
+
+6.1 Lists, borders and outlines
+list-style-type selects markers: disc, circle, square, decimal, lower-alpha, upper-roman and similar
+values. list-style-position is inside or outside; none belongs to list-style-type, not position.
+list-style-image chooses an image; list-style is shorthand. The source's marker-offset property is not
+a usable modern spacing technique; adjust padding and margins, or use ::marker for supported
+marker styling.
+
+A border has width, style and colour: border:2px solid navy. Without a visible style, setting width
+alone will not create the expected line. Values include solid, dotted, dashed, double, groove, ridge,
+inset, outset, none and hidden. Individual sides can be configured using border-top-width,
+border-left-color and similar names. border-radius rounds corners.
+
+An outline is drawn around the border without taking extra layout space. It can overlap nearby
+content. outline-width, outline-style, outline-color and the outline shorthand control it. Preserve
+visible keyboard focus instead of removing outlines without a replacement.
+
+
+6.2 Content, padding, border and margin
+From inside to outside, a box has content, padding, border and margin. Padding separates content
+from the border; margin separates that border from surrounding boxes. A background paints into
+the padding area, but the margin remains outside it.
+
+For the default content-box model, width describes the content only. If width=200px, left/right
+padding=10px and left/right borders=2px, the border-box width is 224px. With 15px margins on
+each side, the horizontal space consumed is 254px. With box-sizing:border-box and width=200px,
+padding and border are included inside that 200px.
+
+  * { box-sizing: border-box; }
+  .card { width:200px; padding:10px; border:2px solid #333; }
+
+
+The four-value shorthand follows top, right, bottom, left. One value applies to all sides; two values
+mean vertical then horizontal; three mean top, horizontal, bottom. Example: margin:10px 20px
+30px 40px. Padding cannot be negative; margins can. For a normal block narrower than its
+container, margin-inline:auto or margin:0 auto commonly centres it horizontally. Some vertical
+margins in normal block flow collapse rather than add; do not assume every pair of margins sums.
+
+
+
+
+CCNE | Mohammed Rammal                                                                                18
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+      margin (outside)
+                                                                           width: 200px
+            border
+              padding
+                                                                           padding: 10px + 10px
+
+                                                                           border: 2px + 2px
+                                  content
+                                                                           border-box: 224px
+
+                                                                           with margins: 254px
+
+
+
+
+6.3 Dimensions, overflow and hiding
+width/height set size; min-width/min-height and max-width/max-height impose limits. line-height
+controls line boxes, not the element's overall height. A fixed height can clip long text, so use
+min-height or natural height when content varies.
+
+overflow:visible allows extra content outside the box; hidden clips it; scroll provides a scrolling
+mechanism even when not needed, subject to the browser's scrollbar display; auto provides
+scrolling when needed. overflow-x and overflow-y control each direction.
+
+visibility:hidden hides the content while preserving its box. display:none removes the element's
+layout box. opacity:0 makes the box transparent but it can still receive interaction unless separately
+handled. visibility:collapse has special behaviour for table rows/columns and some layout contexts;
+use hidden or none for predictable ordinary content hiding.
+
+
+6.4 Positioning
+static is normal positioning. relative keeps the original layout space but offsets the painted box from
+its normal position. absolute removes the element from normal flow and positions it within a
+containing block, commonly the nearest ancestor with position other than static. Without such an
+ancestor it is usually positioned against the initial containing block, not permanently fixed to the
+screen. fixed usually positions against the viewport and remains there while scrolling. Transformed
+ancestors can change these containing-block rules.
+
+
+  <div class="panel"><span class="badge">New</span></div>
+
+
+
+  .panel { position:relative; width:300px; height:150px; }
+  .badge { position:absolute; top:10px; right:10px; }
+
+
+The badge is 10px from the panel's top and right edges. top, right, bottom and left do not move an
+ordinary static element. With relative positioning, left:20px moves right and top:-10px moves up.
+sticky, a useful extension, behaves like normal flow until a threshold such as top:0 is reached within
+its scroll container.
+
+
+
+
+CCNE | Mohammed Rammal                                                                                19
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+6.5 Layers and z-index
+z-index controls stacking within stacking contexts. For otherwise comparable positioned boxes, a
+higher value appears in front. But a child's very large z-index cannot automatically escape an
+ancestor's lower stacking context. Positioned elements with relevant z-index values, transforms and
+opacity can create stacking contexts. Flex and grid items also support z-index in cases that do not
+require position. The course's overlapping coloured rectangles demonstrate the basic comparison;
+learn that before the context exceptions.
+
+
+
+
+CCNE | Mohammed Rammal                                                                           20
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+7. CSS states, layout and animations
+Source: Lecture 7 and summary chapter 7.
+
+
+7.1 Pseudo-classes and pseudo-elements
+A pseudo-class describes an element's state or structural position. Use no space before its colon
+when applying it to that element: button:hover. button :hover instead means a hovered
+descendant. :focus selects a focused control; :checked matches checked radios/checkboxes;
+:disabled and :enabled select control states; :not(.intro) excludes matching elements.
+
+:first-child and :last-child examine position among element siblings. p:first-child matches a
+paragraph only if it is the parent's first element child. If an h2 comes before it, it does not match.
+:nth-child(2) means the second element child; :nth-child(even) means positions 2,4,6; odd means
+1,3,5. These positions start at 1, unlike JavaScript array indexes.
+
+A pseudo-element describes a part of an element. ::first-letter and ::first-line style the
+corresponding rendered portions; ::selection styles selection; ::marker styles list markers;
+::placeholder styles input hints; ::before and ::after generate content. Generated content normally
+requires content, even if the value is an empty string.
+
+
+  .note::before { content:"Tip: "; font-weight:bold; }
+  li::marker { color:crimson; }
+  input:focus { outline:2px solid #06c; }
+  tbody tr:nth-child(even) { background:#eef; }
+
+
+Do not rely on generated CSS content for essential information that should be present in the
+document.
+
+
+7.2 At-rules, images and effects
+@import includes CSS. @charset "UTF-8"; is a stylesheet encoding declaration and, when used,
+must appear at the beginning of the external CSS file. @font-face declares a font-family and src, for
+example url("MyFont.woff2"). @media conditionally applies rules. @keyframes defines animation
+steps. !important belongs after a declaration value and is not an at-rule.
+
+Image effects include border, border-radius, width, height, opacity and filter. Filters can be
+combined in order: filter:grayscale(100%) blur(2px). brightness(0%) makes an image black; 100%
+keeps its brightness; contrast(0%) produces uniform gray. grayscale and invert go from none at 0%
+to full effect at 100%. hue-rotate uses an angle; values can exceed 360deg and cycle around the
+hue wheel. A blur needs a nonnegative length.
+
+
+7.3 Float and display
+float:left or right lets inline content wrap around a box, often an article image. clear:both prevents
+following content from sitting alongside floats. A parent with display:flow-root can contain floats.
+Use flex or grid for most multi-column interfaces rather than relying on floats.
+
+A block box normally starts on a new line and its auto width fills available space. An inline box stays
+within a line; ordinary non-replaced inline boxes do not respond to width/height as a block does.
+inline-block stays inline while allowing block-like sizing. none creates no box. flex and grid control
+the layout of their direct children; inline-flex and inline-grid change the outer container to an
+inline-level box. display:table imitates table layout; display:list-item creates a list-item box.
+
+
+CCNE | Mohammed Rammal                                                                                   21
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+7.4 Flexbox and grid
+Flexbox arranges items along a main axis, normally a row. justify-content distributes space along
+that axis; align-items aligns the cross axis. flex-direction:column changes the axes. gap inserts
+spacing and flex-wrap:wrap permits more lines. A child with flex:1 shares available space.
+
+  .cards {
+    display:flex; gap:16px; flex-wrap:wrap;
+    justify-content:center; align-items:stretch;
+  }
+  .cards > section { flex:1; min-width:180px; }
+
+
+Grid describes rows and columns together. repeat(2,1fr) creates two equal fractional tracks.
+grid-template-rows:200px 100px creates two fixed-height rows. Named grid areas can map
+meaningful page regions. Apply grid-area explicitly so children go in the intended areas.
+
+
+  .layout {
+    display:grid;
+    grid-template-columns:160px 1fr 180px;
+    gap:12px;
+  }
+  @media (max-width:650px) {
+    .layout { grid-template-columns:1fr; }
+  }
+
+
+The media query stacks the three columns on a narrow screen. minmax(0,1fr) is helpful when a
+track must shrink instead of overflowing because of long content. Flex is especially useful for a row
+or column of controls; grid is especially useful for a whole page or a gallery.
+
+
+7.5 CSS animation
+@keyframes describes changing values at percentages of an animation. animation-name selects
+those steps; duration is the time per iteration; timing-function controls speed progression; delay
+postpones the start; iteration-count selects repeats; direction selects normal/reverse/alternate;
+fill-mode controls the applied values outside the active interval. forwards retains the ending
+appearance; backwards applies the starting appearance during the delay; both does both.
+animation-play-state can pause it.
+
+
+  .box {
+    width:80px; height:80px; background:blue;
+    animation:move 4s linear 1s 3 alternate forwards;
+  }
+  @keyframes move {
+    0%   { transform:translate(0,0); background:blue; }
+    50% { transform:translate(200px,0); background:red; }
+    100% { transform:translate(200px,200px); background:green; }
+  }
+
+
+After a one-second delay, each iteration takes four seconds; there are three iterations. The first
+moves right then down; the second reverses; the third goes forward. This keyframe path is two
+segments, not a single diagonal. In shorthand, the first time is duration and the second time is
+delay. A transition is different: it interpolates when a property's value changes, often on hover,
+rather than defining a multi-step keyframe sequence.
+
+
+
+
+CCNE | Mohammed Rammal                                                                               22
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+8. JavaScript fundamentals, functions
+and arrays
+Source: Lecture 8 and the JavaScript basics TD.
+
+
+8.1 Scripts, DHTML and output
+JavaScript provides behaviour. Dynamic HTML or DHTML is a historical name for combining HTML,
+CSS, JavaScript and the DOM to update a page without a full reload; it is not a separate language.
+JavaScript can also run on servers, although this course uses it in the browser.
+
+Use script in a page or src for an external .js file. Inline event attributes are shown in the course;
+addEventListener provides a cleaner general approach. JavaScript comments use // for one line and
+/* ... */ for multiple lines. console.log displays developer output; an element's textContent displays
+page output. document.write appears in the sources but can replace the current document when
+called after loading. Prefer DOM updates for buttons and interactive examples. document.writeln
+adds a source newline, which normally collapses in HTML; it does not automatically create a visible
+br.
+
+
+8.2 Variables, values and scope
+let declares a reassignable block-scoped binding. const declares a block-scoped binding that cannot
+be reassigned. var is function-scoped and behaves differently around blocks and hoisting. Prefer
+const unless reassignment is needed. const does not freeze an object's contents: you can change
+properties of a const object or push into a const array.
+
+Names are case-sensitive and cannot be reserved words. For ordinary course names, start with a
+letter, _ or $, then use letters/digits/_/$. Do not write spaces or start with a digit. A local variable is
+limited by its scope; a global binding is accessible from the wider script environment. A var declared
+inside a function is local to that function, not each nested if block. In a classic browser script,
+top-level var commonly becomes a window property; top-level let/const do not become window
+properties in the same way. Modules have their own scope.
+
+Primitive values include string, number, boolean, undefined, null, bigint and symbol. The last two
+extend the course's shorter list. Arrays, regular expressions, functions and ordinary objects are
+objects. JavaScript is dynamically typed: a let variable can later hold a different type. typeof helps
+inspect values; a historical quirk is typeof null returning "object". Use Array.isArray to detect an
+array.
+
+
+8.3 Operators and input conversion
+Arithmetic operators are +, -, *, /, %, **, ++ and --. % gives remainder; i%2===0 tests evenness.
+Assignment uses =, +=, -=, *=, /= and %=. Comparison uses <, >, <=, >=, ==, !=, === and !==.
+The valid operators are >= and <=; => defines an arrow function and =< is invalid. Strict equality
+=== avoids the type coercion of ==.
+
+
+  "2" + "3"       // "23": string concatenation
+  Number("2") + 3 // 5: numeric addition
+  5 / 2           // 2.5, not integer division
+
+
+
+
+CCNE | Mohammed Rammal                                                                                   23
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+  5 % 2           // 1
+  "5" == 5        // true
+  "5" === 5       // false
+
+
+Logical && means both conditions, || means at least one, and ! negates truthiness. They
+short-circuit: later operands may not run. && and || return operand values, not always Boolean
+values. False-like values include false, 0, empty string, null, undefined and NaN. A nonempty string
+such as "Failed" is truthy. This matters in TD4's promote method.
+
+Bitwise &, |, ^, ~, <<, >> and >>> work on integer bit patterns; most number bitwise operations
+use 32-bit conversion. Do not replace && with & in a logical test. The conditional operator condition
+? a : b chooses one expression. typeof reports a type; new constructs objects; delete can remove an
+object property. Do not use delete to remove an array item when you want later indexes to shift;
+splice is appropriate for that.
+
+input.value and prompt results are strings. prompt also returns null on Cancel. Number converts a
+whole numeric string; parseInt(text,10) parses an integer prefix; parseFloat parses a numeric prefix.
+Number("12x") is NaN, while parseInt("12x",10) is 12. Reject blank input before Number because
+Number("") and Number(" ") are 0. Use Number.isFinite(n) to reject NaN and infinities.
+
+
+8.4 Conditions and loops
+if runs a block when its condition is truthy. else provides the alternative and else if tests another
+condition only after previous tests fail. switch can compare one expression to several cases; use
+break to avoid unintentional fall-through.
+
+
+  const mark = 75;
+  if (mark >= 80) console.log("Very good");
+  else if (mark >= 50) console.log("Passed");
+  else console.log("Failed");
+
+
+A while loop checks before each iteration; it can run zero times. A do...while checks afterward, so it
+runs at least once. A for loop groups initialization, condition and update. None is inherently infinite;
+all need a condition that eventually becomes false or a break.
+
+
+  let sum = 0;
+  for (let i = 1; i <= 3; i++) {
+    sum += i;
+  }
+  console.log(sum); // 6
+
+
+Trace: i=1 gives sum=1; i=2 gives 3; i=3 gives 6; after i becomes 4, the condition fails. break exits
+a loop; continue skips to its next iteration. Use for...of to visit array values, or an index-based loop
+when you need indexes. Array indexes go from 0 to length-1: i<array.length is correct;
+i<=array.length visits one extra undefined element.
+
+
+8.5 Functions and callbacks
+A function groups a task. Parameters are names in its definition; arguments are values supplied
+when it is called. return sends a value back and ends the current call. A function that reaches the
+end without returning a value returns undefined. Printing a result and returning it are different
+operations.
+
+
+
+CCNE | Mohammed Rammal                                                                                  24
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+  function cube(n) { return n * n * n; }
+  const result = cube(4); // argument 4 gives return value 64
+  console.log(result);
+  const multiply = function(a,b) { return a*b; };
+  const square = n => n*n;
+  const add = (a,b) => { return a+b; };
+
+
+A function declaration, a function expression and an arrow function can all express calculations. A
+callback is a function passed to another function for later use. button.addEventListener("click",
+show) passes the function; show() calls it immediately. Arrow functions do not create their own this,
+so use ordinary method syntax when you need the receiver object's this.
+
+Built-ins include Math.round(4.7)=5, Math.sqrt(16)=4 and Math.random(), which returns a value
+from 0 inclusive to 1 exclusive. To generate an integer 1 through 6, use
+Math.floor(Math.random()*6)+1.
+
+
+8.6 Arrays: structure and methods
+An array is an ordered collection, and it may contain mixed types. Prefer [10,20,30] to new
+Array(10), because the latter creates an array of length 10 with empty slots, not [10]. arr[0]
+accesses the first element; length gives the number of slots. push appends and returns the new
+length; pop removes and returns the last item.
+
+concat joins arrays into a new array without changing the originals. join returns one string with a
+separator; its default separator is a comma. indexOf returns the first matching index or -1, so index
+0 must not be mistaken for "not found". includes returns true/false. find returns the first value
+passing a callback or undefined; filter returns a new array of every passing value, or [] when none
+pass.
+
+  const a = [5,22,19,25,34];
+  a.find(n => n > 20);       // 22
+  a.filter(n => n % 2 === 0); // [22,34]
+  a.concat([10,20,30]);      // [5,22,19,25,34,10,20,30]
+  a.join(" - ");           // "5 - 22 - 19 - 25 - 34"
+
+
+reverse mutates the array. sort also mutates; by default it compares string forms, so [2,10,1].sort()
+gives [1,10,2]. Numeric sorting needs (a,b)=>a-b. To preserve the original, copy first with [...a]. A
+shallow copy still shares any nested objects.
+
+copyWithin(target,start,end) copies a section inside the same array and preserves its length. start is
+included; end is excluded and defaults to length. For [1,2,3,4,5], copyWithin(2,1,3) gives [1,2,2,3,5].
+Read positions 1 and 2, then write at positions 2 and 3. Overlap behaves as if the source range were
+saved first. fill(value,start,end) replaces a range, also excluding end; [1,2,3].fill(0,0,2) gives [0,0,3].
+Both mutate. The source's "length-1" end defaults are incorrect; see reference S2.
+
+
+
+
+CCNE | Mohammed Rammal                                                                                  25
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+9. Objects, strings, dates, numbers and
+Booleans
+Source: Lecture 9, with array and function examples from Lecture 8.
+
+
+9.1 Objects and this
+An object groups properties and methods. A property stores a value; a method is a function used
+through the object. Create objects with a literal, new Object(), or a constructor called with new.
+JavaScript uses prototypes and also supports class syntax; the source's statement that classes are
+unavailable is outdated.
+
+
+  const employee = {
+     id:1, name:"Ali", salary:1500,
+     increaseSalary(percent) {
+        this.salary += this.salary * percent / 100;
+     },
+     getDetails() {
+        return `ID: ${this.id}, Name: ${this.name}, Salary: ${this.salary}`;
+     }
+  };
+  employee.increaseSalary(10);
+  console.log(employee.salary); // 1650
+
+
+In employee.increaseSalary(10), this refers to employee because of the call form. Dot notation uses
+a known name: employee.name. Bracket notation can use a variable: employee["name"]. Object
+assignment shares a reference: const b=employee does not copy it. A constructor such as function
+Student(id,name){this.id=id;this.name=name;} initializes each new instance. Use names such as
+Student with a capital letter by convention.
+
+
+9.2 Strings and indexes
+Use ordinary string primitives rather than new String("text") wrapper objects. Strings are
+immutable: methods normally return a new string, so assign the result when you want to keep it.
+Indexes begin at 0. length measures UTF-16 code units; many ordinary Latin characters use one
+unit, but some symbols require two.
+
+Searching methods include indexOf, lastIndexOf, includes, startsWith and endsWith. They are
+case-sensitive. indexOf returns -1 if absent. slice(start,end) extracts up to but not including end and
+supports negative positions from the end. substring clamps negative positions to zero and swaps
+reversed endpoints. Legacy substr(start,length) uses a length rather than an end index; prefer slice
+in new code.
+
+
+  const s = "JavaScript";
+  s.length;            // 10
+  s.charAt(4);         // "S"
+  s.slice(0,4);        // "Java"
+  s.slice(-6);         // "Script"
+  s.substring(4,0);    // "Java"
+  s.toLowerCase();     // "javascript"
+  " hello ".trim(); // "hello"
+
+
+
+
+CCNE | Mohammed Rammal                                                                               26
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+Case matters: "Javascript" has a lowercase s at index 4, while "JavaScript" has uppercase S.
+toUpperCase and toLowerCase return converted strings. trim/trimStart/trimEnd remove outer
+whitespace, not spaces inside words. replace replaces the first string match; replaceAll replaces all
+string matches. A global regular expression can also replace all matches. split converts a string into
+an array; join is an array method that converts it back. charCodeAt returns a UTF-16 code unit,
+while at supports negative indexes. concat and + join strings.
+
+
+  "web web".replace("web","HTML");    // "HTML web"
+  "web web".replaceAll("web","HTML"); // "HTML HTML"
+  "Ali,Riham".split(",");             // ["Ali","Riham"]
+  "abc".at(-1);                        // "c"
+
+
+
+9.3 Date objects and clocks
+new Date() creates the current date/time. new Date(milliseconds) interprets milliseconds since the
+Unix epoch. new Date(year,monthIndex,day,hour,minute,second,millisecond) uses local
+components and a zero-based month. new Date(dateString) parses a string; prefer clear standard
+formats and avoid ambiguous month/day strings.
+
+getFullYear() returns the year, getMonth() returns 0-11, getDate() returns the day of month 1-31,
+and getDay() returns weekday 0-6 with Sunday=0. getHours, getMinutes and getSeconds give local
+time. getTime or valueOf returns the timestamp. toString and toTimeString create readable text.
+Setters include setFullYear, setMonth, setDate, setHours, setMinutes and setSeconds. There is no
+standard setDay() for changing a weekday and no getFullYears().
+
+Date components normalize overflow. new Date(2024,2,0).getDate() is 29: day zero of March
+means the last day of February. This gives a reliable month length without dividing timestamps by
+24 hours across daylight-saving changes. Numeric component constructors treat years 0-99
+specially as 1900-1999; the bonus calendar uses setFullYear to support those small years correctly.
+
+
+  <p>Current time: <span id="clock"></span></p>
+
+
+
+  function tick() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2,"0");
+    document.getElementById("clock").textContent =
+      `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+  tick();
+  const timer = setInterval(tick,1000);
+  // Later, clearInterval(timer) stops the clock updates.
+
+
+The interval is created once, outside tick. The source creates a new repeating interval inside the
+repeating function, causing accumulating timers. A timer requests a delay; it does not guarantee
+exact real-time execution.
+
+
+9.4 Numbers and Boolean values
+JavaScript number values include integers and floating-point values. 13e4 means 130000. Prefer
+primitives such as const n=16 to new Number(16). Number.isFinite checks for a finite number
+without converting strings. Number.isInteger checks the represented value is integral.
+Number.parseInt and Number.parseFloat perform prefix parsing. toString returns a string;
+toFixed(2) returns a string rounded for display to two decimal places.
+
+
+CCNE | Mohammed Rammal                                                                               27
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+Floating-point arithmetic can produce tiny errors: 0.1+0.2 is not represented exactly as 0.3. In the
+invoice examples, money is handled in integer cents before formatting. Use the original numeric
+values for calculations, not formatted strings containing currency symbols.
+
+Use true and false or Boolean(value), not new Boolean(value). Boolean(0) is false and
+Boolean("false") is true because the latter is a nonempty string. new Boolean(false) creates an
+object, and objects are truthy. valueOf retrieves a wrapper's primitive value; it is not a general
+replacement for Boolean conversion. toSource is not a portable standard Boolean method. The
+typed declaration "Boolean b=..." shown in the source is not JavaScript syntax.
+
+
+
+
+CCNE | Mohammed Rammal                                                                               28
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+10. Browser Object Model and timers
+Source: Lecture 10 and the supplied chapter 10 summary.
+
+
+10.1 Browser objects versus language objects
+The BOM is a convenient collective name for browser-provided objects such as window, history,
+navigator and screen. It is not one single separate standard. Array, String and Date belong to the
+language; document, screen and browser dialogs are provided by the host environment.
+window.document gives access to the page's DOM.
+
+alert(message) shows an OK dialog; confirm(message) returns true or false; prompt(message)
+returns entered text or null if cancelled. They normally block interaction while displayed. Validate a
+prompt result before converting or splitting it. window.open requests a new browsing context and
+can be blocked; call it directly in a user action when needed. window.close is restricted and cannot
+generally close any arbitrary user-opened tab.
+
+setTimeout(fn,delay) requests one future call; clearTimeout(id) cancels a pending timeout.
+setInterval(fn,delay) repeats until clearInterval(id). Delays use milliseconds: 1000ms=1 second.
+Pass functions, not strings containing code. Store the timer identifier if you need to stop it.
+
+
+  const timeoutId = setTimeout(() => console.log("Once"),2000);
+  const intervalId = setInterval(() => console.log("Again"),1000);
+  // clearTimeout(timeoutId);
+  // clearInterval(intervalId);
+
+
+
+10.2 History, navigator and screen
+history.back() requests the previous session-history entry; forward() requests the next; go(-2)
+moves two entries back; go(2) moves two forward; go(0) reloads. History is not a readable array
+exposing all visited URLs. You can navigate among entries, but browser privacy restricts inspecting
+the user's browsing history.
+
+navigator.language gives a preferred language and navigator.onLine gives a connectivity indication,
+not proof that a particular server is reachable. navigator.cookieEnabled reports a cookie capability
+indication. userAgent identifies browser information but may be reduced or misleading. appName,
+appCodeName, appVersion and platform are legacy identification fields; do not use them as reliable
+feature detection. userLanguage and systemLanguage are legacy browser-specific fields; plugins
+and mimeTypes are legacy and restricted. Test the actual API you need instead.
+
+screen.width/height describe screen dimensions in CSS pixels; availWidth/availHeight describe
+available screen area; colorDepth/pixelDepth describe colour-depth information.
+window.innerWidth/innerHeight describe the viewport and are usually more relevant to layout.
+Re-read viewport dimensions after resizing when needed; the walking animation should not retain a
+stale width forever.
+
+
+
+
+CCNE | Mohammed Rammal                                                                               29
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+10.3 Console tools for debugging
+console.log and info show information; warn and error distinguish diagnostics.
+console.assert(condition,message) logs if the condition is false; it is not a replacement for
+application validation. console.table displays structured data. group/groupEnd organize output;
+time(label)/timeEnd(label) measure elapsed execution; trace shows a call stack; clear clears the
+console.
+
+When a page fails, open developer tools, read the first error and its line number, then check
+variable spelling, missing elements and invalid input. ReferenceError often means a name is
+missing; TypeError may mean calling a method on null or using the wrong kind of value;
+SyntaxError means the program could not be parsed. Debugging is easier when computation,
+validation and page rendering are separate functions.
+
+
+
+
+CCNE | Mohammed Rammal                                                                             30
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+11. DOM, events, traversal and form
+validation
+Source: Lecture 11, summary chapter 11, Regex.pdf and Form_Validation(L).pdf.
+
+
+11.1 The DOM tree
+The DOM is the browser's object representation of a document. The Document node is above the
+html element; html is the document element, not the Document node itself. Elements contain other
+elements and text nodes. Attributes are associated with elements and are not ordinary child nodes
+in childNodes. Whitespace between tags can create text nodes.
+
+JavaScript changes DOM objects and the browser updates the display. Selecting an element is not
+the same as selecting its value. For an input, element.value is its editable content; for a paragraph,
+textContent is its text. A selector returning null means nothing matched, often because of a typo or
+because the script ran too early.
+
+
+
+                                                Document
+
+
+
+
+                                                   html
+
+
+
+
+                           head                                             body
+
+
+
+
+                                                             button                p
+
+
+
+
+11.2 Selection methods
+getElementById("title") returns one element or null and takes no #. querySelector("#title") takes a
+CSS selector and returns the first match or null. querySelectorAll("p") returns a static NodeList.
+getElementsByTagName("p") and getElementsByClassName("note") return live HTMLCollections.
+getElementsByName("gender") returns a live NodeList for matching name attributes. Collections
+are array-like; length and indexes work, but not every array method is directly available.
+
+  const title = document.getElementById("title");
+  const first = document.querySelector(".note");
+  const all = document.querySelectorAll("section p");
+  for (const paragraph of all) paragraph.style.color = "navy";
+
+
+A live collection changes when the document changes; a querySelectorAll result remains the
+original set. If removing items from a live collection, a loop can skip items as indexes shift. Use a
+static selection or copy the collection first.
+
+
+
+
+CCNE | Mohammed Rammal                                                                                  31
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+11.3 Create, move, remove and replace nodes
+createElement creates an unattached element. appendChild attaches it at the end; insertBefore
+inserts before an existing direct child; removeChild removes a direct child;
+replaceChild(newNode,oldNode) replaces a direct child. Appending an existing node moves it; it
+does not duplicate it.
+
+
+  <div id="output"><p id="old">Old</p></div>
+
+
+
+  const output = document.getElementById("output");
+  const p = document.createElement("p");
+  p.textContent = "New text";
+  output.appendChild(p);
+  const before = document.createElement("p");
+  before.textContent = "First";
+  output.insertBefore(before,output.firstChild);
+  const replacement = document.createElement("p");
+  replacement.textContent = "Replacement";
+  output.replaceChild(replacement,document.getElementById("old"));
+  output.removeChild(before);
+
+
+The result contains Replacement then New text. Calling
+document.body.replaceChild(newNode,oldNode) fails if oldNode is not a direct child of body. A
+modern element.remove() removes itself; replaceChildren(...) replaces a parent's children. These
+are useful additions, while the course methods remain valid.
+
+
+11.4 Content, attributes and styles
+textContent handles plain text; innerHTML parses markup; innerText reflects rendered text more
+closely and can depend on layout. outerHTML includes the selected element's own tags. Setting
+outerHTML replaces that element, so an old variable may still refer to the detached object. Use
+textContent for user-entered messages so they are displayed as text rather than parsed as HTML.
+
+getAttribute reads an attribute, setAttribute writes it, hasAttribute checks presence and
+removeAttribute removes it. Use classList.add/remove/toggle for classes. style.backgroundColor
+sets an inline CSS property: JavaScript uses camelCase rather than CSS's hyphenated
+background-color. The CSS declaration may still be overridden by a relevant important rule.
+
+
+  const box = document.getElementById("output");
+  box.classList.add("highlight");
+  box.setAttribute("title","Results");
+  box.style.backgroundColor = "aquamarine";
+
+
+Boolean attributes work by presence: setAttribute("disabled","false") still disables a control. Set
+control.disabled=false or remove the attribute to enable it.
+
+
+11.5 Events and event handlers
+An event reports an occurrence such as a click, input change, key press or load. A listener is a
+function called when the event is delivered. Use addEventListener("click",fn), not "onclick" as its
+event type. Multiple distinct listeners can coexist. Remove a listener with the same function
+reference and corresponding capture setting; a newly created anonymous function is not the
+original callback.
+
+
+
+CCNE | Mohammed Rammal                                                                                32
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+Mouse events include click, mousedown, mouseup, mousemove, mouseover and mouseout.
+Keyboard events include keydown and keyup; event.key identifies the key. focus and blur track
+entering/leaving a control. input fires as the value is edited; change generally fires when a changed
+value is committed. submit belongs to the form, including submissions triggered by Enter. load
+waits for loading; DOMContentLoaded is enough for DOM setup. resize reports viewport changes. Do
+not rely on unload for saving data when leaving a page.
+
+
+  <button id="hello" type="button">Say hello</button>
+  <p id="message"></p>
+
+
+
+  function greet() {
+    document.getElementById("message").textContent = "Hello!";
+  }
+  const button = document.getElementById("hello");
+  button.addEventListener("click",greet);
+  // button.removeEventListener("click",greet);
+
+
+
+11.6 Capturing, target and bubbling
+For a bubbling event, dispatch passes through ancestors toward the target during capture, reaches
+the target, then travels outward through ancestors during bubbling. addEventListener's
+capture:true selects the capturing phase; false is the usual default. event.target identifies the
+element where the event originated; currentTarget identifies the object whose listener is currently
+running.
+
+If a button is inside a div and both ancestors have capture and bubble listeners, a simplified log
+order is outer capture, button target listener, outer bubble. Some events, such as ordinary focus
+and blur, do not bubble in the usual way. preventDefault cancels a cancelable default action, such
+as form navigation. stopPropagation stops further propagation; these are different operations. See
+reference S4.
+
+
+11.7 Regular expressions and validation
+A regular expression is a pattern checked with regex.test(value). ^ anchors the beginning; $
+anchors the end; [A-Z] means one uppercase ASCII letter; [A-Za-z] means an ASCII letter; \d means
+a digit; \s includes whitespace. + means one or more; * means zero or more; ? means optional;
+{m,n} sets a repeat count. Escape a literal dot as \.; otherwise . means a character wildcard. (...)
+groups; (?:...) groups without capturing; | expresses alternatives.
+
+  const letters = /^[A-Za-z]+$/;
+  const phone = /^\d{8}$/;
+  const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  console.log(letters.test("Ali")); // true
+  console.log(letters.test("Ali2")); // false
+
+
+The email pattern is a practical classroom check, not a complete definition of every possible valid
+email address. The supplied optional +961 pattern is a classroom format rule, not a complete
+validation of Lebanese numbering. Phone inputs should be text or tel so leading zeros survive.
+Password patterns that merely allow letters and digits do not require both categories; use separate
+tests or lookaheads when the requirement says both must occur.
+
+Validate missing values, format, range and relationships between fields. trim names and email to
+ignore accidental outer spaces; do not trim passwords silently. For password confirmation, compare
+
+
+CCNE | Mohammed Rammal                                                                             33
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+the exact strings and recheck confirmation when the original password changes. Real-time
+validation uses input/change events; also validate every field on submit so untouched fields are
+checked. Client-side checks improve feedback, but a real server must validate again.
+
+The supplied extended form has branches that append an error without marking the form invalid,
+and it references an undefined formulaire variable. The bonus solution fixes both by collecting all
+errors and deciding from errors.length. It is a programming exercise based on an old sample, not a
+statement about current travel or health requirements.
+
+
+
+
+CCNE | Mohammed Rammal                                                                             34
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+12. Solved HTML and CSS exercises
+All solutions below use the shared page wrapper near the beginning of this guide. Each BODY, CSS
+and JavaScript block belongs in that wrapper. Solutions are independent: do not combine all
+exercise scripts in one page, because IDs and variable names may intentionally repeat across
+separate exercises.
+
+
+TD1 - Exercise 1: headings, strong and line breaks
+Task. Create the title, subtitle and two paragraphs shown in the sheet, using strong and br.
+
+Method and explanation. Use h1 and h2 for heading hierarchy. A paragraph groups each pair of
+sentences, strong marks the word paragraph, and br starts a new line without creating a second
+paragraph. The supplied </br> is corrected to <br>.
+
+BODY
+
+
+  <h1>This is a title</h1>
+  <h2>This is a subtitle</h2>
+  <p>This is a <strong>paragraph</strong>.<br>
+  Did you understand correctly?</p>
+  <p>This is another <strong>paragraph</strong>.<br>
+  Did you really understand?</p>
+
+
+Expected result and checks. Two headings appear, then two paragraphs. Each paragraph has a
+bold word and a deliberate line break.
+
+
+TD1 - Exercise 2: formatted lists and definitions
+Task. Create the page titled Formatted Exercise with hardware, web languages and linked
+definitions.
+
+Method and explanation. The hardware order uses Roman numerals, web languages use square
+bullets, and dl pairs terms with descriptions. Replace course-machine paths with relative URLs.
+Local destination files are illustrative and must exist if you want those links to open successfully.
+
+BODY
+
+
+  <h2>Hardware devices</h2>
+  <ol type="I">
+    <li>CD-ROM drive</li><li>DVD drive</li>
+    <li>Hard disk</li><li>Modem</li>
+  </ol>
+  <h2>Web languages</h2>
+  <ul style="list-style-type:square">
+    <li>HTML</li><li>JavaScript</li><li>PHP</li><li>Java</li>
+  </ul>
+  <h2>Descriptions</h2>
+  <dl>
+    <dt><a href="td1-1.html">HTML</a></dt>
+    <dd>A markup language.</dd>
+    <dt><a href="css.html">CSS</a></dt>
+    <dd>Cascading Style Sheets.</dd>
+    <dt><a href="https://www.britannica.com/technology/technology">
+
+
+
+
+CCNE | Mohammed Rammal                                                                              35
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+      Technology</a></dt>
+    <dd>The development of tools to achieve objectives.</dd>
+  </dl>
+
+
+Expected result and checks. Set the wrapper title to Formatted Exercise. The hardware markers
+are I, II, III, IV. A dt names a term; its following dd explains it.
+
+
+TD1 - Exercise 3: logical and physical text formatting
+Task. Reproduce the logical/physical formatting demonstration.
+
+Method and explanation. Use semantic tags where the sentence expresses meaning and CSS for
+purely visual enlargement. The source describes enlarged fundamental passages but uses small,
+which makes them smaller; this solution corrects that contradiction. kbd supplies a concrete
+keyboard-input example where the sheet leaves the example empty.
+
+BODY
+
+
+  <h1>HTML Exercise: Text Formatting</h1>
+  <h2>The Logical Elements</h2>
+  <ul>
+    <li><strong>Jeanne Balibar</strong> enchanted us in
+       <em>Va savoir</em>, the latest film by
+       <strong>Jacques Rivette</strong> (Les Critiques anonymes).</li>
+    <li>An excerpt: <code>&lt;TITLE&gt;Anonymous Critics&lt;/TITLE&gt;</code>.</li>
+    <li>An HTML definition:
+       <abbr title="HyperText Markup Language">HTML</abbr>.</li>
+    <li>An <var>X</var> variable.</li>
+    <li>Keyboard entry example: <kbd>Ctrl + S</kbd>.</li>
+    <li>Consider <q>art house cinemas</q>.</li>
+    <li>Indices: X<sub>1</sub>.</li>
+    <li>Exponents: 2<sup>2</sup>.</li>
+  </ul>
+  <p><em>All human beings are born free and equal
+  in dignity and rights.</em></p>
+  <h2>Physical Elements</h2>
+  <ul>
+    <li>The <code>teletype font</code> demonstrates monospace text.</li>
+    <li><i>Italics</i> change the appearance of text.</li>
+    <li><b>Increasing the boldness</b> draws attention.</li>
+    <li><u>Underlining</u> can be confused with links in
+       an <mark>HTML</mark> document.</li>
+    <li>To note an error, <del>cross out incorrect text</del>.</li>
+    <li><span class="larger">Fundamental passages</span>
+       can be visually enlarged.</li>
+    <li><small>Notes can appear in smaller text.</small></li>
+  </ul>
+
+
+CSS
+
+
+  .larger { font-size:1.2em; }
+
+
+Expected result and checks. Literal TITLE tags are displayed without becoming actual markup; X
+has a subscript and 2 has a superscript. All nesting is closed correctly.
+
+
+
+
+CCNE | Mohammed Rammal                                                                      36
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+TD1 - Exercise 4: table, icons, lists and semantic tags
+Task. Create the language table, linked icon list and explanation of semantic layout.
+
+Method and explanation. The table contains two cells with lists. The ordered list has three linked
+icons. Image filenames are required local assets; the archives do not include the actual icons. The
+explanation retains the six semantic tags in the correction.
+
+BODY
+
+  <table>
+    <caption>Type of languages</caption>
+    <tr><th>Markup Language</th><th>Programming Language</th></tr>
+    <tr>
+       <td><ul class="square">
+         <li>XML</li><li>SGML</li><li>XHTML</li>
+       </ul></td>
+       <td><ul class="circle">
+         <li>JavaScript</li><li>C#</li><li>C++</li>
+       </ul></td>
+    </tr>
+  </table>
+  <ol type="I">
+    <li><a href="html.html">HTML5
+       <img src="htmlicone.png" alt="HTML5 logo" width="50"></a></li>
+    <li><a href="css.html">CSS
+       <img src="cssicone.png" alt="CSS logo" width="50"></a></li>
+    <li><a href="javascript.html">JavaScript
+       <img src="javascripticone.png" alt="JavaScript logo" width="50"></a></li>
+  </ol>
+  <hr>
+  <h2><u>Web languages</u></h2>
+  <img src="htmlicone.png" alt="HTML5" height="50">
+  <img src="cssicone.png" alt="CSS" height="50">
+  <img src="javascripticone.png" alt="JavaScript" height="50">
+  <p>Semantic elements clarify each part of a page.</p>
+  <ul class="semantic">
+    <li>header: introductory title, logo or banner.</li>
+    <li>footer: copyright, contact and legal information.</li>
+    <li>nav: major navigation links.</li>
+    <li>article: a self-contained item.</li>
+    <li>aside: complementary information.</li>
+    <li>section: a group of related content.</li>
+  </ul>
+
+
+CSS
+
+  table { border:2px solid #777; border-spacing:5px; background:#eee; }
+  th, td { border:1px solid #777; padding:3px; }
+  caption { color:red; font-size:1.5rem; font-weight:bold; }
+  .square, .semantic { list-style-type:square; }
+  .circle { list-style-type:circle; }
+  .semantic { color:#6161d0; }
+
+
+Expected result and checks. The table has two columns. Do not close an ol using </ul>, and
+avoid duplicate or mismatched closing tags in the supplied sample.
+
+
+
+
+CCNE | Mohammed Rammal                                                                           37
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+TD1 - Exercise 5: a favourite-book page
+Task. Use heading levels, hyperlinks, header, sections and footer to present a favourite book.
+
+Method and explanation. The detailed model appears on pages 8-9 of the correction. The text
+here is deliberately illustrative, since the prompt lets the student choose a book. Header introduces
+the page, each section has an h2, and footer contains the contact link.
+
+BODY
+
+
+  <header><h1>Your Favorite Book</h1></header>
+  <section>
+    <h2>The Journey</h2>
+    <p><strong>Author:</strong> A. Writer (sample content)</p>
+    <p>This fictional example follows a student learning to face
+    difficult choices. I like its themes of patience and friendship.</p>
+    <p>For more information, visit this
+      <a href="book-details.html">page</a>.</p>
+  </section>
+  <section>
+    <h2>Other Works by the Author</h2>
+    <ul>
+      <li><a href="book-two.html">A New Beginning</a></li>
+      <li><a href="book-three.html">The Long Road</a></li>
+      <li><a href="book-four.html">Home Again</a></li>
+    </ul>
+  </section>
+  <footer><p>For any information:
+    <a href="mailto:contact@example.com">Contact Us</a></p></footer>
+
+
+Expected result and checks. The book titles and destination files are examples, not claims about
+real publications. Replace them with your own choice.
+
+
+TD2 - Exercise 1: the university-style homepage
+Task. Create a homepage with logo/title, navigation to presentation/studies/staff, news,
+announcements and contact/copyright footer.
+
+Method and explanation. Use nav for navigation and sections for the two content topics. The
+studies sublist belongs inside its li. The source email link lacks mailto:, so it is corrected. A logo file
+is a dependency; the named pages are the intended site structure.
+
+BODY
+
+
+  <header>
+    <h1><img src="logo.png" alt="Site logo" width="75"> My Website</h1>
+    <p>Welcome to our website!</p>
+  </header>
+  <nav>
+    <ul>
+      <li><a href="presentation.html">Presentation</a></li>
+      <li><a href="studies.html">Studies</a>
+         <ul>
+           <li><a href="social-sciences.html">Social Sciences</a></li>
+           <li><a href="engineering.html">Engineering</a></li>
+         </ul>
+      </li>
+      <li><a href="staff.html">Staff</a></li>
+    </ul>
+
+
+
+
+CCNE | Mohammed Rammal                                                                                    38
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+  </nav>
+  <main>
+    <section><h2>News</h2>
+      <p>Stay updated with our latest activities.</p></section>
+    <section><h2>Announcements</h2>
+      <p>Important updates will be shared here.</p></section>
+  </main>
+  <footer>
+    <p>Contact: <a href="mailto:info@example.com">info@example.com</a>
+      | <a href="tel:+9611234567">+961 1 234 567</a></p>
+    <p>&copy; 2026 My Website</p>
+  </footer>
+
+
+Expected result and checks. News and announcements are separate sections. This exercise asks
+for the homepage and navigation structure; create the linked pages separately if implementing the
+complete site.
+
+
+TD2 - Exercise 2: reconstruct the merged-cell table
+Task. Reconstruct the three-column table using colspan/rowspan, the specified alignments and six
+body rows.
+
+Method and explanation. Count three logical columns on every row. Row 2 has a two-column cell
+and one normal cell. Row 3 starts a two-row cell in column 3, so row 4 has only two new cells. Row 5
+merges columns 2-3 across rows 5-6, so row 6 needs only one new cell. The final answer to question
+12 is ONE td.
+
+BODY
+
+
+  <table>
+    <thead><tr><th>Title1</th><th>Title2</th><th>Title3</th></tr></thead>
+    <tbody>
+      <tr><td>Single Cell</td><td>Single Cell</td><td>Single Cell</td></tr>
+      <tr>
+        <td colspan="2" class="right">Two Columns Assembled</td>
+        <td>Single Cell</td>
+      </tr>
+      <tr>
+        <td>Single Cell</td><td>Single Cell</td>
+        <td rowspan="2" class="bottom">Two Lines Assembled</td>
+      </tr>
+      <tr><td>Single Cell</td><td>Single Cell</td></tr>
+      <tr>
+        <td>Single Cell</td>
+        <td colspan="2" rowspan="2" class="top-center">
+           Two columns and two rows
+        </td>
+      </tr>
+      <tr><td>Single Cell</td></tr>
+    </tbody>
+  </table>
+
+
+CSS
+
+
+  table { width:90%; margin:0 auto; border:1px solid #777; }
+  th, td { border:1px solid #777; }
+  .right { text-align:right; }
+
+
+
+
+CCNE | Mohammed Rammal                                                                            39
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+  .bottom { vertical-align:bottom; }
+  .top-center { text-align:center; vertical-align:top; }
+
+
+
+
+                Title1                       Title2                              Title3
+
+                  A                            B                                   C
+
+                            colspan = 2                                            C
+
+                  A                            B
+                                                                           rowspan = 2
+                  A                            B
+
+                  A
+                                                      colspan = 2, rowspan = 2
+             one new cell
+
+
+Expected result and checks. Body rows contain 3, 2, 3, 2, 2, 1 written cells. The logical grid
+remains three columns. An extra cell in row 4 overfills that row because column 3 is already
+occupied. One fewer cell leaves an unfilled grid slot. The source label Aligned Bottom contradicts its
+top-alignment instruction; this solution follows the written instruction.
+
+
+TD2 - Exercise 3: registration form in a table
+Task. Reproduce the registration form screenshot with name, password, address, games, gender,
+age, photo and action buttons.
+
+Method and explanation. A table is used because this exercise explicitly requests it. Labels
+connect to controls, checkboxes permit several games, radio buttons share a name, and age uses a
+select. The local submit handler displays a demonstration message instead of posting to a
+nonexistent service.
+
+BODY
+
+
+  <form id="registration" enctype="multipart/form-data">
+  <table>
+    <tr><th colspan="2">Registration Form</th></tr>
+    <tr><td><label for="name">Enter Name</label></td>
+      <td><input id="name" name="name" required></td></tr>
+    <tr><td><label for="pass">Enter Password</label></td>
+      <td><input id="pass" name="password" type="password" required></td></tr>
+    <tr><td><label for="address">Enter Address</label></td>
+      <td><textarea id="address" name="address"></textarea></td></tr>
+    <tr><td>Select Game</td><td>
+      <label><input type="checkbox" name="games" value="hockey">Hockey</label><br>
+      <label><input type="checkbox" name="games" value="football">Football</label><br>
+      <label><input type="checkbox" name="games" value="badminton">Badminton</label><br>
+      <label><input type="checkbox" name="games" value="cricket">Cricket</label><br>
+      <label><input type="checkbox" name="games" value="volleyball">Volleyball</label>
+    </td></tr>
+    <tr><td>Gender</td><td>
+      <label><input type="radio" name="gender" value="male">Male</label>
+      <label><input type="radio" name="gender" value="female">Female</label>
+    </td></tr>
+    <tr><td><label for="age">Select your age</label></td><td>
+      <select id="age" name="age">
+        <option value="">Select</option>
+
+
+
+
+CCNE | Mohammed Rammal                                                                              40
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+        <option>18</option><option>19</option><option>20</option>
+        <option>21</option><option>22</option><option>23</option>
+      </select>
+    </td></tr>
+    <tr><td><label for="photo">Select Photo</label></td>
+      <td><input type="file" id="photo" name="photo" accept="image/*"></td></tr>
+    <tr><td colspan="2" class="actions">
+      <button type="button" id="click">Click me</button>
+      <button type="reset">Reset</button>
+      <button type="submit">Submit form</button>
+    </td></tr>
+  </table>
+  </form>
+  <p id="status"></p>
+
+
+CSS
+
+  table { margin:20px auto; border:1px solid #888; background:cyan; }
+  th, td { border:1px solid #aaa; padding:4px; }
+  th { color:red; background:#fffbd6; }
+  .actions { text-align:center; background:white; }
+
+
+JavaScript
+
+
+  document.getElementById("click").addEventListener("click", () => {
+    document.getElementById("status").textContent = "Button clicked.";
+  });
+  document.getElementById("registration").addEventListener("submit", event => {
+    event.preventDefault();
+    document.getElementById("status").textContent =
+      "Valid local demonstration; no registration was sent.";
+  });
+
+
+Expected result and checks. Reset restores defaults. Click me does not submit. A real file upload
+would need a server action and POST; accept="image/*" is a picker hint, not complete file
+validation.
+
+
+TD3 - Exercise 1: personal page with embedded CSS
+Task. Implement the yellow header, About Me, four hobbies, centred image with hover effect, and
+dark contact footer.
+
+Method and explanation. This combines ID, class, descendant and state selectors. Header styling
+applies to header; the unique title uses #main-title. The first/last hobby selectors are scoped to the
+hobby list. Footer paragraph colour is explicitly inherited so a generic p rule cannot leave dark text
+on the dark footer.
+
+BODY
+
+
+  <header><h1 id="main-title">Welcome to My Web Page</h1></header>
+  <section>
+    <h2 class="section-title">About Me</h2>
+    <p class="intro">Hello! My name is <strong>Mohammed</strong>.
+      I am learning web development.</p>
+    <p>I enjoy networks, programming and sharing ideas.</p>
+  </section>
+  <section><h2 class="section-title">My Hobbies</h2>
+
+
+
+CCNE | Mohammed Rammal                                                                              41
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+    <ul class="hobby-list">
+      <li>Coding</li><li>Reading</li><li>Gaming</li><li>Photography</li>
+    </ul>
+  </section>
+  <section><h2 class="section-title">My Favorite Image</h2>
+    <img class="photo" src="cssicone.png" alt="CSS logo" width="160">
+  </section>
+  <footer><p>Contact: <a href="mailto:student@example.com">
+    student@example.com</a></p></footer>
+
+
+CSS
+
+  body { margin:0; font-family:Arial,sans-serif; background:#fafafa; }
+  header { background:#ffeb3b; text-align:center; padding:20px; color:#333; }
+  #main-title { margin:0; }
+  section { margin:20px; }
+  .section-title { color:#06c; border-bottom:2px solid #06c; }
+  p { line-height:1.6; margin:10px 0; color:#444; }
+  .intro { font-style:italic; }
+  .hobby-list { background:#aee; padding:24px; width:220px; border-radius:10px; }
+  .hobby-list li:first-child { font-weight:bold; color:#045; }
+  .hobby-list li:last-child { color:#804; }
+  .photo { display:block; margin:20px auto; border:5px solid green;
+    border-radius:15px; transition:transform .2s,border-color .2s; }
+  .photo:hover { transform:scale(1.1); border-color:orangered; }
+  footer { background:#333; color:white; text-align:center; padding:15px; }
+  footer p { color:inherit; }
+  footer a { color:#ffeb3b; text-decoration:none; }
+  footer a:hover { color:#ff9800; text-decoration:underline; }
+
+
+Expected result and checks. Hovering the image enlarges its painted size by 10% and changes
+the border. The original image asset must be provided.
+
+
+TD3 - Exercise 2: paragraphs and a styled books table
+Task. Implement the centred container, yellow header, introductory paragraphs, three-book table
+and dark footer with pseudo-class effects.
+
+Method and explanation. Use tbody in the row selectors so the table heading is not counted
+among body rows. The first body row is bold; even body rows are shaded; a later hover rule
+temporarily overrides that shading. Class intro targets only the introductory paragraph.
+
+BODY
+
+
+  <div class="container">
+    <header><h1>My Styled Web Page</h1></header>
+    <div class="content">
+      <p class="intro">Welcome! This page demonstrates paragraphs,
+        divs and tables with CSS styling.</p>
+      <p>Classes and pseudo-classes make the page interactive.</p>
+    </div>
+    <div class="table-section"><h2>My Favorite Books</h2>
+      <table>
+        <thead><tr><th>Title</th><th>Author</th><th>Year</th></tr></thead>
+        <tbody>
+           <tr><td>The Alchemist</td><td>Paulo Coelho</td><td>1988</td></tr>
+           <tr><td>1984</td><td>George Orwell</td><td>1949</td></tr>
+           <tr><td>To Kill a Mockingbird</td><td>Harper Lee</td><td>1960</td></tr>
+        </tbody>
+
+
+
+CCNE | Mohammed Rammal                                                                            42
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+      </table>
+    </div>
+    <footer>Contact: <a href="mailto:email@example.com">email@example.com</a></footer>
+  </div>
+
+
+CSS
+
+
+  body { background:#f5f5f5; font-family:Arial,sans-serif; }
+  .container { width:90%; max-width:1000px; margin:20px auto; }
+  header { background:#fc0; text-align:center; padding:20px; }
+  p { line-height:1.6; margin:10px 0; }
+  .intro { font-style:italic; color:#06c; }
+  .table-section { margin-top:30px; }
+  table { width:100%; border-collapse:collapse; }
+  th,td { border:1px solid #aaa; padding:10px; text-align:left; }
+  th { background:#4caf50; color:white; }
+  tbody tr:nth-child(even) { background:#e5f3e8; }
+  tbody tr:hover { background:#ffe39b; }
+  tbody tr:first-child { font-weight:bold; }
+  footer { background:#111; color:white; text-align:center;
+    padding:15px; margin-top:30px; }
+  footer a { color:#ffeb3b; text-decoration:none; }
+  footer a:hover { color:orange; text-decoration:underline; }
+
+
+Expected result and checks. Three data rows appear. The second body row has a pale green
+background; hover highlights whichever body row the pointer enters.
+
+
+TD3 - Exercise 3: recreate the three-column blog
+Task. Recreate the screenshot: yellow title, left menu, central dated posts, dashed right sidebar
+and bottom contact footer.
+
+Method and explanation. Grid creates three columns and lets the header/footer span all of them.
+The main content needs its own grid-area; the original external CSS has missing/mismatched area
+assignments and a wrong linked filename. This embedded version avoids that path mismatch.
+
+BODY
+
+
+  <div class="blog">
+    <header><h1>My blog about my life</h1></header>
+    <nav><h3>Menu</h3>
+      <a href="#meeting">Today</a><br>
+      <a href="#car">Yesterday</a><br>
+      <a href="#parents">Last week</a><br>
+      <a href="#posts">Archives</a>
+    </nav>
+    <main id="posts">
+      <article id="meeting"><h2>Meeting with supervisor</h2>
+        <p><strong>14 Dec 2011</strong></p>
+        <p>Today I went to the university by bus.
+        I had a meeting with my PhD supervisor.</p></article>
+      <article id="car"><h2>New car!!!</h2>
+        <p><strong>12 Dec 2011</strong></p>
+        <p>Today I bought my new car. It is a Honda Accord.</p>
+        <p>I met some friends at a pub.</p></article>
+      <article id="parents"><h2>Visit my parents</h2>
+        <p><strong>10 Dec 2011</strong></p>
+        <p>My supervisor was out of his office.</p>
+        <p>I visited my parents and we had dinner together.</p></article>
+
+
+
+CCNE | Mohammed Rammal                                                                              43
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+    </main>
+    <aside><h3>Last posts</h3>
+      <a href="#meeting">Meeting with supervisor</a><br>
+      <a href="#car">New car!!!</a><br>
+      <a href="#parents">Visit my parents</a>
+    </aside>
+    <footer>Contact me:
+      <a href="mailto:email@something.com">email@something.com</a></footer>
+  </div>
+
+
+CSS
+
+
+  body { margin:0; font-family:Arial,sans-serif; }
+  .blog { display:grid; grid-template-columns:150px minmax(0,1fr) 180px;
+    grid-template-areas:"head head head" "menu posts side" "foot foot foot"; }
+  header { grid-area:head; background:yellow; text-align:center; }
+  nav { grid-area:menu; background:#eee; padding:12px; }
+  main { grid-area:posts; border-left:1px solid green; padding:0 10px; }
+  aside { grid-area:side; border:2px dashed green; padding:12px;
+    text-align:right; align-self:start; }
+  footer { grid-area:foot; background:#eee; text-align:center; padding:20px; }
+  @media(max-width:650px) {
+    .blog { grid-template-columns:1fr;
+      grid-template-areas:"head" "menu" "posts" "side" "foot"; }
+  }
+
+
+Expected result and checks. The centre grows with the available width while the sidebars stay
+fixed on a wide screen. At 650px or below, the regions stack in reading order.
+
+
+TD3 - Exercise 4: recreate the colourful CV layout
+Task. Recreate Kimps Bart's sample CV screenshot with left links, green heading, HTML logo and
+yellow/red/blue content columns.
+
+Method and explanation. This is the sample CV in the TD, not the student's personal CV. Grid
+positions the sidebar/header/logo/content; flex divides the three cards. The supplied HTML repeats
+the competences id and skills section and links the wrong stylesheet; use three unique sections and
+correct styling.
+
+BODY
+
+
+  <div class="cv">
+    <nav><a href="#experience">Achievements</a><br>
+      <a href="#training">Event(s)</a></nav>
+    <header><h1>Kimps Bart's CV</h1>
+      <p>I am a secondary school computer science teacher</p></header>
+    <img class="logo" src="htmlicone.png" alt="HTML5 logo" width="100">
+    <main>
+      <section id="experience"><h3>My experience:</h3><ul>
+        <li>2003-2008: Teacher, computer science bachelor's degree</li>
+        <li>2003-2016: Prison education</li>
+        <li>2008-2016: IFAPME education</li>
+        <li>2016-2017: Secondary education</li>
+      </ul></section>
+      <section id="skills"><h3>My skills:</h3><ul>
+        <li>Microsoft Access</li><li>Microsoft Excel</li>
+        <li>Microsoft Word</li><li>Microsoft PowerPoint</li>
+        <li>VBA</li><li>HTML</li><li>CSS</li><li>JavaScript</li>
+
+
+
+
+CCNE | Mohammed Rammal                                                                           44
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+      </ul></section>
+      <section id="training"><h3>My training:</h3><ol>
+         <li>I am self-taught.</li>
+         <li>I learn on the OpenClassrooms site.</li><li>A great site.</li>
+      </ol></section>
+    </main>
+  </div>
+
+
+CSS
+
+
+  body { margin:0; background:#eee; font-family:Arial,sans-serif; }
+  .cv { display:grid; grid-template-columns:140px minmax(0,1fr) 120px;
+    grid-template-areas:"side head logo" "side cards ."; gap:8px; }
+  nav { grid-area:side; background:#ddd; padding:20px 8px; }
+  header { grid-area:head; background:green; text-align:center;
+    color:white; padding:12px; }
+  header p { color:red; }
+  .logo { grid-area:logo; max-width:100%; }
+  main { grid-area:cards; display:flex; gap:10px; }
+  main section { flex:1; padding:10px; border-radius:5px; }
+  #experience { background:yellow; color:black; }
+  #skills { background:red; color:white; }
+  #training { background:blue; color:white; }
+  @media(max-width:650px) {
+    .cv { grid-template-columns:1fr;
+      grid-template-areas:"side" "head" "logo" "cards"; }
+    main { flex-direction:column; }
+  }
+
+
+Expected result and checks. The experience, skills and training panels appear once each. The
+HTML logo requires the local image asset.
+
+
+TD3 - Exercise 5: header, navigation and content sections
+Task. Create a header, Home/About/Services/Contact navigation and multiple styled div content
+sections. The supplied example uses a Bricolage Express theme.
+
+Method and explanation. The written requirement specifies the four navigation labels. This
+solution follows them while retaining the provided repair-service theme. All anchors lead to real
+sections within the page. Each content section is a div as explicitly requested.
+
+BODY
+
+
+  <header id="home"><h1>Bricolage Express</h1></header>
+  <nav><a href="#home">Home</a><a href="#about">About</a>
+    <a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <div class="content" id="about"><h2>About</h2>
+    <p>Small repair and maintenance services.</p></div>
+  <div class="content" id="services"><h2>Services</h2>
+    <div class="cards">
+      <div><h3>Electrical work</h3><p>Repairs and maintenance.</p></div>
+      <div><h3>Plumbing</h3><p>Water and drainage repairs.</p></div>
+      <div><h3>Welding</h3><p>Metal repair work.</p></div>
+    </div>
+  </div>
+  <div class="content" id="contact"><h2>Contact</h2>
+    <p><a href="mailto:repairs@example.com">repairs@example.com</a></p></div>
+
+
+
+
+CCNE | Mohammed Rammal                                                                              45
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+CSS
+
+
+  body { margin:0; font-family:Arial,sans-serif; }
+  header { background:#10c3ca; text-align:center; padding:20px; }
+  nav { background:#111; padding:12px; }
+  nav a { color:white; font-size:18px; padding:8px; display:inline-block; }
+  .content { border:1px solid #777; margin:20px; padding:16px; }
+  .cards { display:flex; gap:16px; flex-wrap:wrap; }
+  .cards > div { background:#111; color:white; flex:1; padding:12px; }
+  .cards h3 { background:#10c3ca; color:black; padding:10px; }
+
+
+Expected result and checks. The header and navigation have different backgrounds. Each
+section has its own border, interior spacing and exterior margin.
+
+
+TD3 - Exercise 6: style the Post Archive calendar
+Task. Style the supplied .post calendar using compound selectors: smaller type, larger bold
+caption, gray cell borders, centred black text and white bold links.
+
+Method and explanation. The TD calendar is April 2023: it starts on Saturday and has 30 days.
+The sample HTML file incorrectly labels the same grid September 2011. The TD also contains Kill
+instead of Tue and some rows with eight cells; both are corrected. The selectors stay inside .post so
+other tables keep their own styling.
+
+BODY
+
+  <div class="post">
+  <h3>Post Archive</h3>
+  <table>
+  <caption>Apr 2023</caption>
+  <thead>
+  <tr>
+  <th scope="col">Sun</th>
+  <th scope="col">Mon</th>
+  <th scope="col">Tue</th>
+  <th scope="col">Wed</th>
+  <th scope="col">Thu</th>
+  <th scope="col">Fri</th>
+  <th scope="col">Sat</th>
+  </tr>
+  </thead>
+  <tbody>
+    <tr><td></td><td></td><td></td><td></td><td></td><td></td><td>1</td></tr>
+    <tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td><a href="#day-7">7</a></td><td>8</td></tr>
+    <tr>
+  <td>9</td>
+  <td>10</td>
+  <td>
+  <a href="#day-11">11</a>
+  </td>
+  <td>12</td>
+  <td>13</td>
+  <td>14</td>
+  <td>15</td>
+  </tr>
+    <tr>
+  <td>16</td>
+  <td>17</td>
+  <td>18</td>
+  <td>19</td>
+  <td>
+
+
+
+
+CCNE | Mohammed Rammal                                                                                     46
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+  <a href="#day-20">20</a>
+  </td>
+  <td>
+  <a href="#day-21">21</a>
+  </td>
+  <td>22</td>
+  </tr>
+    <tr>
+  <td>23</td>
+  <td>
+  <a href="#day-24">24</a>
+  </td>
+  <td>25</td>
+  <td>
+  <a href="#day-26">26</a>
+  </td>
+  <td>27</td>
+  <td>28</td>
+  <td>29</td>
+  </tr>
+    <tr><td>30</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </tbody>
+  </table>
+  </div>
+
+
+CSS
+
+
+  .post { width:280px; padding:10px; background:#819089; }
+  .post h3 { margin:0; padding:8px; background:#b87525; color:white; }
+  .post table { font-size:12px; border-spacing:3px; margin:10px auto; }
+  .post table caption { font-size:16px; font-weight:bold; padding:6px; }
+  .post table th, .post table td {
+    border:1px solid #555; color:black; text-align:center; padding:5px;
+  }
+  .post table td { background:#6b6f60; }
+  .post table a { color:white; font-weight:bold; }
+
+
+Expected result and checks. There are six leading blank cells, then Saturday 1. Sunday 30
+appears in the last row. Every row has exactly seven cells. The linked dates demonstrate styling;
+add matching content IDs if using them for navigation.
+
+
+
+
+CCNE | Mohammed Rammal                                                                              47
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+13. Solved JavaScript exercises
+JavaScript basics - Exercise 1: even numbers 1 to 20
+Task. Display all even numbers from 1 to 20 with a red, bold, italic heading and double green
+border, then That's end.
+
+Method and explanation. Start at 2 and add 2, or test each integer with remainder. This loop
+uses the latter so the parity test is explicit. Each matching number becomes an li, and the final
+message is outside the list.
+
+BODY
+
+
+  <h2>Even numbers from 1 to 20</h2>
+  <ul id="numbers"></ul>
+  <p>That's end</p>
+
+
+CSS
+
+  h2 { color:red; font-weight:bold; font-style:italic; border:4px double green; }
+
+
+JavaScript
+
+
+  const list = document.getElementById("numbers");
+  for (let i = 1; i <= 20; i++) {
+    if (i % 2 === 0) {
+      const item = document.createElement("li");
+      item.textContent = i;
+      list.appendChild(item);
+    }
+  }
+
+
+Expected result and checks. The list is 2,4,6,8,10,12,14,16,18,20. There are ten entries, and no 0
+because the lower bound is 1.
+
+
+JavaScript basics - Exercise 2: click to welcome
+Task. Create an aquamarine, italic, spaced button that displays Hello Zeinab followed by Bienvenue
+sur notre page.
+
+Method and explanation. The function is registered as the click callback. pre-line preserves the
+newline in plain text. This avoids document.write replacing the loaded page when the button is
+clicked.
+
+BODY
+
+  <button id="hello" type="button">Welcome</button>
+  <p id="message"></p>
+
+
+CSS
+
+
+  button { background:aquamarine; font-style:italic; margin:20px; }
+  #message { white-space:pre-line; }
+
+
+
+
+CCNE | Mohammed Rammal                                                                              48
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+JavaScript
+
+  function welcome() {
+    document.getElementById("message").textContent =
+      "Hello Zeinab\nBienvenue sur notre page";
+  }
+  document.getElementById("hello").addEventListener("click",welcome);
+
+
+Expected result and checks. Clicking displays two lines. The French line means Welcome to our
+page.
+
+
+JavaScript basics - Exercise 3: change the background
+Task. Change the page background when a button is clicked.
+
+Method and explanation. JavaScript sets the body's backgroundColor property. CSS uses
+background-color, but JavaScript style access uses camelCase. Each click alternates between two
+colours.
+
+BODY
+
+
+  <button id="change" type="button">Change background</button>
+
+
+JavaScript
+
+
+  let coloured = false;
+  document.getElementById("change").addEventListener("click", () => {
+    coloured = !coloured;
+    document.body.style.backgroundColor = coloured ? "lightblue" : "white";
+  });
+
+
+Expected result and checks. First click: light blue. Second click: white.
+
+
+JavaScript basics - Exercise 4: array elements and sum
+Task. Declare five numbers, display every element using a loop, and calculate the sum.
+
+Method and explanation. Initialize sum to 0, then add the current array element on each
+iteration. Using length avoids hard-coding the loop bound. join formats output but does not perform
+numeric addition.
+
+BODY
+
+  <pre id="output"></pre>
+
+
+JavaScript
+
+
+  const numbers = [5,10,15,20,25];
+  let sum = 0;
+  const lines = [];
+  for (let i = 0; i < numbers.length; i++) {
+    lines.push(`numbers[${i}] = ${numbers[i]}`);
+    sum += numbers[i];
+
+
+
+
+CCNE | Mohammed Rammal                                                                            49
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+  }
+  lines.push(`Sum = ${sum}`);
+  document.getElementById("output").textContent = lines.join("\n");
+
+
+Expected result and checks. The five lines show indexes 0-4. Running totals are 5,15,30,50,75,
+and the final sum is 75.
+
+
+JavaScript basics - Exercise 5: find, filter, concat and copyWithin
+Task. Find the first number above 20, filter even values, concatenate [10,20,30], and copy original
+elements 2 and 3 to the third position.
+
+Method and explanation. The third position means index 2. The second and third elements
+occupy indexes 1 and 2, so the source range is [1,3), not [2,3). concat returns a new array;
+copyWithin changes the original. Display the earlier results before mutation to make that distinction
+visible.
+
+BODY
+
+
+  <pre id="output"></pre>
+
+
+JavaScript
+
+
+  const numbers = [5,22,19,25,34];
+  function firstAbove20(values) {
+    return values.find(n => n > 20);
+  }
+  const first = firstAbove20(numbers);
+  const even = numbers.filter(n => n % 2 === 0);
+  const joined = numbers.concat([10,20,30]);
+  const original = numbers.join(", ");
+  numbers.copyWithin(2,1,3);
+  document.getElementById("output").textContent = [
+    `Original: ${original}`,
+    `First above 20: ${first}`,
+    `Even: ${even.join(", ")}`,
+    `Concatenated: ${joined.join(", ")}`,
+    `After copyWithin: ${numbers.join(", ")}`
+  ].join("\n");
+
+
+Expected result and checks. First above 20: 22. Even: 22,34. Concatenated:
+5,22,19,25,34,10,20,30. Mutated original: 5,22,22,19,34. Its length stays 5.
+
+
+TD4 - Exercise 1: display weekdays
+Task. Populate an array with the seven days of the week and display them.
+
+Method and explanation. An array stores the values in order. join returns one string with a
+chosen separator; assigning it to textContent displays it without HTML parsing.
+
+BODY
+
+
+  <h2>Days of the week</h2>
+  <p id="days"></p>
+
+
+
+
+CCNE | Mohammed Rammal                                                                             50
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+JavaScript
+
+
+  const days = ["Sunday","Monday","Tuesday","Wednesday",
+                "Thursday","Friday","Saturday"];
+  document.getElementById("days").textContent = days.join(" - ");
+
+
+Expected result and checks. Sunday - Monday - Tuesday - Wednesday - Thursday - Friday -
+Saturday.
+
+
+TD4 - Exercise 2: Oddeven from 0 to 15
+Task. Write a function named Oddeven using a for loop, displaying the parity of every integer from
+0 through 15.
+
+Method and explanation. Zero is even because 0 divided by 2 leaves remainder 0. Both
+endpoints are included, so the function produces sixteen lines. A pre element preserves line breaks.
+
+BODY
+
+
+  <pre id="result"></pre>
+
+
+JavaScript
+
+
+  function Oddeven() {
+    const lines = [];
+    for (let i = 0; i <= 15; i++) {
+      lines.push(`${i} is ${i % 2 === 0 ? "even" : "odd"}`);
+    }
+    document.getElementById("result").textContent = lines.join("\n");
+  }
+  Oddeven();
+
+
+Expected result and checks. The first three lines are 0 is even, 1 is odd, 2 is even; the last is 15
+is odd. Eight values are even and eight are odd.
+
+
+TD4 - Exercise 3: count vowels
+Task. Count a,e,i,o,u in a supplied string, ignoring case and excluding y.
+
+Method and explanation. Normalize each character to lowercase and test membership in aeiou.
+Increment only on a match. A counter begins at zero; returning it lets the function be used with any
+input rather than just one hard-coded sentence.
+
+BODY
+
+
+  <p id="count"></p>
+
+
+JavaScript
+
+
+  function countVowels(text) {
+    let count = 0;
+    for (const ch of text.toLowerCase()) {
+      if ("aeiou".includes(ch)) count++;
+    }
+    return count;
+
+
+
+CCNE | Mohammed Rammal                                                                             51
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+  }
+  const text = "Hello World";
+  document.getElementById("count").textContent =
+    `${text}: ${countVowels(text)} vowels`;
+
+
+Expected result and checks. Hello World has e,o,o, so the answer is 3. Empty text gives 0; AEIOU
+gives 5; rhythm gives 0. This classroom rule counts the five unaccented English vowels.
+
+
+TD4 - Exercise 4: date formatting
+Task. Display the current local date in mm-dd-yyyy, mm/dd/yyyy, dd-mm-yyyy and dd/mm/yyyy.
+
+Method and explanation. getMonth is zero-based, so add 1 for display. getDate is day of month;
+getDay would incorrectly produce a weekday number. Pad day and month to two digits. The helper
+accepts a Date so a known example is easy to verify.
+
+BODY
+
+  <pre id="date"></pre>
+
+
+JavaScript
+
+
+  function dateFormats(d) {
+    const dd = String(d.getDate()).padStart(2,"0");
+    const mm = String(d.getMonth()+1).padStart(2,"0");
+    const yyyy = d.getFullYear();
+    return [`${mm}-${dd}-${yyyy}`,`${mm}/${dd}/${yyyy}`,
+            `${dd}-${mm}-${yyyy}`,`${dd}/${mm}/${yyyy}`];
+  }
+  document.getElementById("date").textContent =
+    dateFormats(new Date()).join("\n");
+
+
+Expected result and checks. For new Date(2026,9,21), the four lines are 10-21-2026,
+10/21/2026, 21-10-2026, 21/10/2026. At runtime the page uses the computer's current local date.
+
+
+TD4 - Exercise 5: employee and percentage raise
+Task. Create employee with id, name, salary, increaseSalary(percent), getDetails(), and console
+output.
+
+Method and explanation. A raise of p percent adds salary*p/100. The method uses this so it
+updates the receiver object. Log the properties as requested, then show the details before and after
+a raise. The validation rejects invalid or negative raises for this exercise.
+
+JavaScript
+
+
+  const employee = {
+    id:1, name:"Ali", salary:1500,
+    increaseSalary(percent) {
+       if (!Number.isFinite(percent) || percent < 0) {
+         throw new RangeError("Raise must be a nonnegative number");
+       }
+       this.salary += this.salary * percent / 100;
+    },
+    getDetails() {
+       return `ID: ${this.id}, Name: ${this.name}, Salary: ${this.salary}`;
+
+
+
+CCNE | Mohammed Rammal                                                                            52
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+     }
+  };
+  console.log(employee.id,employee.name,employee.salary);
+  console.log(employee.getDetails());
+  employee.increaseSalary(10);
+  console.log(employee.getDetails());
+
+
+Expected result and checks. Initial details: ID: 1, Name: Ali, Salary: 1500. After 10%: Salary:
+1650. A second 10% raise gives 1815 because it applies to the updated salary. View the console;
+this exercise explicitly requests console output.
+
+
+TD4 - Exercise 6: several student objects
+Task. Create multiple students with id/name/grade/major and updateGrade, getDetails, isPassed
+and promote methods.
+
+Method and explanation. A constructor creates distinct objects. A shared helper checks the
+grade range. The supplied if(this.isPassed) tests the function object and is always truthy. Even
+if(this.isPassed()) would be wrong here because both Passed and Failed are nonempty strings;
+compare the returned string explicitly.
+
+BODY
+
+
+  <pre id="students"></pre>
+
+
+JavaScript
+
+
+  function validGrade(grade) {
+     return Number.isFinite(grade) && grade >= 0 && grade <= 100;
+  }
+  function Student(id,name,grade,major) {
+     if (!validGrade(grade)) throw new RangeError("Grade must be 0-100");
+     this.id=id; this.name=name; this.grade=grade; this.major=major;
+     this.updateGrade = function(newGrade) {
+        if (!validGrade(newGrade)) throw new RangeError("Grade must be 0-100");
+        this.grade = newGrade;
+     };
+     this.getDetails = function() {
+        return `ID: ${this.id}, Name: ${this.name}, Grade: ${this.grade}, Major: ${this.major}`;
+     };
+     this.isPassed = function() {
+        return this.grade >= 50 ? "Passed" : "Failed";
+     };
+     this.promote = function() {
+        return this.isPassed() === "Passed"
+          ? `Student ${this.name} is promoted to next year`
+          : `Student ${this.name} needs to repeat the year`;
+     };
+  }
+  const students = [
+     new Student(101,"Ali",85,"Computer Science"),
+     new Student(102,"Riham",49,"CCNE"),
+     new Student(103,"Manuel",50,"CCNE")
+  ];
+  const lines = [];
+  for (const s of students) {
+     lines.push(s.getDetails(),s.isPassed(),s.promote(),"");
+  }
+
+
+
+
+CCNE | Mohammed Rammal                                                                             53
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+  students[1].updateGrade(70);
+  lines.push("After update: " + students[1].getDetails());
+  lines.push(students[1].promote());
+  for (const line of lines) console.log(line);
+  document.getElementById("students").textContent = lines.join("\n");
+
+
+Expected result and checks. Ali passes, Riham initially fails, and Manuel passes at exactly 50.
+After updating Riham to 70, her promotion result changes. -1 and 101 are invalid grades. Returning
+the promotion message makes it reusable; the loop prints and displays it.
+
+
+TD4 - Exercise 7: reverse digits from a prompt
+Task. Prompt for an integer and show its reversed digits in an alert.
+
+Method and explanation. Handle Cancel before calling string methods. Validate an optional
+leading minus and at least one digit. Reverse only the digits, preserving a negative sign at the front.
+A string result preserves reversed leading zeros, making the digit operation explicit.
+
+BODY
+
+
+  <button type="button" id="reverse">Reverse</button>
+
+
+JavaScript
+
+
+  function reverseDigits(text) {
+    const value = text.trim();
+    if (!/^-?\d+$/.test(value)) throw new Error("Enter an integer");
+    const negative = value.startsWith("-");
+    const digits = negative ? value.slice(1) : value;
+    return (negative ? "-" : "") + digits.split("").reverse().join("");
+  }
+  function reverseNumber() {
+    const text = prompt("Enter an integer:");
+    if (text === null) return;
+    try { alert("Reversed digits: " + reverseDigits(text)); }
+    catch (error) { alert(error.message); }
+  }
+  document.getElementById("reverse").addEventListener("click",reverseNumber);
+
+
+Expected result and checks. 12345 becomes 54321; -123 becomes -321; 1200 becomes 0021 as
+a digit string. If the question requires a numeric result, Number("0021") is 21. Decimal input and
+empty input are rejected.
+
+
+TD4 - Exercise 8: multiplication and division form
+Task. Read two numbers from fields and provide multiplication/division buttons with page output.
+
+Method and explanation. Read each string, reject blanks, convert using Number and verify it is
+finite. Multiplication and division may coerce strings implicitly, but explicit conversion makes invalid
+input predictable. Division by zero is rejected rather than displaying Infinity.
+
+BODY
+
+
+
+
+CCNE | Mohammed Rammal                                                                                54
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+  <label for="n1">Number 1</label><input id="n1" type="text"><br>
+  <label for="n2">Number 2</label><input id="n2" type="text"><br>
+  <button id="multiply" type="button">Multiply</button>
+  <button id="divide" type="button">Divide</button>
+  <p id="result"></p>
+
+
+JavaScript
+
+
+  function readNumber(id) {
+    const text = document.getElementById(id).value.trim();
+    const number = Number(text);
+    if (text === "" || !Number.isFinite(number)) {
+      throw new Error("Enter two valid numbers");
+    }
+    return number;
+  }
+  function calculate(operation) {
+    const output = document.getElementById("result");
+    try {
+      const a=readNumber("n1"), b=readNumber("n2");
+      if (operation === "divide" && b === 0) {
+        throw new Error("Cannot divide by zero");
+      }
+      const value = operation === "multiply" ? a*b : a/b;
+      if (!Number.isFinite(value)) throw new Error("Result is too large");
+      output.textContent = "Result = " + value;
+    } catch (error) { output.textContent = error.message; }
+  }
+  document.getElementById("multiply").addEventListener("click",
+    () => calculate("multiply"));
+  document.getElementById("divide").addEventListener("click",
+    () => calculate("divide"));
+
+
+Expected result and checks. 12 and 3 produce 36 and 4. 5 and 2 produce 10 and 2.5. Blank
+input, abc and division by 0 produce messages.
+
+
+TD4 - Exercise 9: alpha_order
+Task. Sort the characters entered in a field, then display Sorted Message: in bold blue text.
+
+Method and explanation. The requested basic approach is split, sort, join. By default sort
+compares UTF-16 string values, so uppercase letters and spaces have their own ordering. This is
+character sorting, not sorting words. Use textContent to display user input safely.
+
+BODY
+
+  <label for="txt">Message</label><input id="txt">
+  <button id="sort" type="button">Sort</button>
+  <p id="output"></p>
+
+
+CSS
+
+
+  #output { color:blue; font-weight:bold; }
+
+
+
+
+CCNE | Mohammed Rammal                                                                            55
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+JavaScript
+
+
+  function alpha_order() {
+    const message = document.getElementById("txt").value;
+    const sorted = message.split("").sort().join("");
+    document.getElementById("output").textContent = "Sorted Message: " + sorted;
+  }
+  document.getElementById("sort").addEventListener("click",alpha_order);
+
+
+Expected result and checks. web becomes bew; cba becomes abc. Spaces are retained. For
+language-aware sorting, an optional variant is
+[...message].sort((a,b)=>a.localeCompare(b)).join(""); its result depends on locale and options.
+
+
+TD5 - Exercise 1: sign-up with immediate validation
+Task. Validate alphabetic first/last names, a password of 8-15 characters, matching confirmation,
+and errors beside each field.
+
+Method and explanation. The sheet specifies password length but does not list required
+character categories. This solution enforces the stated 8-15 length without inventing extra
+restrictions. The name pattern uses ASCII letters as the classroom rule; real names may need
+spaces, accents or other scripts. Every input validates immediately, and submission checks all fields
+again. novalidate lets the custom messages handle the local demo consistently.
+
+BODY
+
+
+  <form id="signup" novalidate>
+    <h1>Sign Up</h1>
+    <label for="first">First name</label>
+    <input id="first" name="first" aria-describedby="firstError" required>
+    <span class="error" id="firstError" aria-live="polite"></span>
+    <label for="last">Last name</label>
+    <input id="last" name="last" aria-describedby="lastError" required>
+    <span class="error" id="lastError" aria-live="polite"></span>
+    <label for="password">Create password</label>
+    <input id="password" name="password" type="password"
+      aria-describedby="passwordError" required>
+    <span class="error" id="passwordError" aria-live="polite"></span>
+    <label for="confirm">Confirm password</label>
+    <input id="confirm" name="confirm" type="password"
+      aria-describedby="confirmError" required>
+    <span class="error" id="confirmError" aria-live="polite"></span>
+    <button type="submit">Sign Up</button>
+  </form>
+  <p id="status" role="status"></p>
+
+
+CSS
+
+
+  body { font-family:Arial,sans-serif; background:#f4f6f8; }
+  form { max-width:420px; margin:25px auto; padding:24px;
+    background:white; border:1px solid #ccd; border-radius:8px; }
+  label { display:block; margin-top:12px; }
+  input { padding:8px; box-sizing:border-box; width:100%; }
+  .error { display:block; color:#b00020; min-height:1.3em; font-size:.9rem; }
+  [aria-invalid="true"] { border:2px solid #b00020; }
+  button { padding:10px 20px; margin-top:12px; background:#075c9c;
+    color:white; border:0; border-radius:4px; }
+  #status { text-align:center; }
+
+
+
+CCNE | Mohammed Rammal                                                                              56
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+JavaScript
+
+  const ids = ["first","last","password","confirm"];
+  function signupError(id,value,password) {
+    if (id === "first" || id === "last") {
+      const name = value.trim();
+      if (name === "") return "Name is required.";
+      if (!/^[A-Za-z]+$/.test(name)) return "Use alphabetic letters only.";
+    } else if (id === "password") {
+      if (value.length < 8 || value.length > 15) return "Use 8-15 characters.";
+    } else {
+      if (value === "") return "Confirm your password.";
+      if (value !== password) return "Passwords do not match.";
+    }
+    return "";
+  }
+  function validate(id) {
+    const input = document.getElementById(id);
+    const message = signupError(id,input.value,
+      document.getElementById("password").value);
+    document.getElementById(id+"Error").textContent = message;
+    input.setAttribute("aria-invalid",String(message !== ""));
+    return message === "";
+  }
+  for (const id of ids) {
+    document.getElementById(id).addEventListener("input", () => {
+      validate(id);
+      document.getElementById("status").textContent = "";
+      if (id === "password" && document.getElementById("confirm").value !== "") {
+        validate("confirm");
+      }
+    });
+  }
+  document.getElementById("signup").addEventListener("submit",event => {
+    event.preventDefault();
+    const checks = ids.map(id => validate(id));
+    document.getElementById("status").textContent = checks.every(Boolean)
+      ? "Valid local demonstration. No account was created."
+      : "Please correct the marked fields.";
+  });
+
+
+Expected result and checks. Ali / Rammal / abcdefgh / abcdefgh is accepted by the stated length
+rule. Ali2 fails the name rule. Seven- and sixteen-character passwords fail; eight and fifteen pass.
+Changing the first password rechecks confirmation. No credentials are transmitted.
+
+
+TD5 - Exercise 2: login validation
+Task. Create a clear login form with required email/password fields, a regex email check and
+immediate error messages below each input.
+
+Method and explanation. The password only needs to be nonempty in this exercise; do not
+silently apply TD5 Exercise 1's password-length rule to it. Field-specific error spans support
+real-time feedback. A submit check catches untouched blank controls. This demonstrates validation,
+not authentication.
+
+BODY
+
+
+
+
+CCNE | Mohammed Rammal                                                                            57
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+  <form id="login" novalidate>
+    <h1>Login</h1>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email"
+      aria-describedby="emailError" required>
+    <span class="error" id="emailError" aria-live="polite"></span>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password"
+      aria-describedby="passwordError" required>
+    <span class="error" id="passwordError" aria-live="polite"></span>
+    <button type="submit">Log in</button>
+  </form>
+  <p id="status" role="status"></p>
+
+
+CSS
+
+  body { font-family:Arial,sans-serif; background:#f4f6f8; }
+  form { max-width:420px; margin:25px auto; padding:24px;
+    background:white; border:1px solid #ccd; border-radius:8px; }
+  label { display:block; margin-top:12px; }
+  input { padding:8px; box-sizing:border-box; width:100%; }
+  .error { display:block; color:#b00020; min-height:1.3em; font-size:.9rem; }
+  [aria-invalid="true"] { border:2px solid #b00020; }
+  button { padding:10px 20px; margin-top:12px; background:#075c9c;
+    color:white; border:0; border-radius:4px; }
+  #status { text-align:center; }
+
+
+JavaScript
+
+
+  function loginError(id,value) {
+    if (id === "email") {
+      const email = value.trim();
+      if (email === "") return "Email is required.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return "Enter a valid email address.";
+      }
+    } else if (value === "") return "Password is required.";
+    return "";
+  }
+  function validateLogin(id) {
+    const field = document.getElementById(id);
+    const error = loginError(id,field.value);
+    document.getElementById(id+"Error").textContent = error;
+    field.setAttribute("aria-invalid",String(error !== ""));
+    return error === "";
+  }
+  for (const id of ["email","password"]) {
+    document.getElementById(id).addEventListener("input", () => {
+      validateLogin(id);
+      document.getElementById("status").textContent = "";
+    });
+  }
+  document.getElementById("login").addEventListener("submit",event => {
+    event.preventDefault();
+    const checks = ["email","password"].map(validateLogin);
+    document.getElementById("status").textContent = checks.every(Boolean)
+      ? "Format accepted for this demo; authentication was not performed."
+      : "Please correct the marked fields.";
+  });
+
+
+
+
+CCNE | Mohammed Rammal                                                          58
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+Expected result and checks. example@domain.com with a nonempty password passes. Empty
+email, name@domain and names containing whitespace fail the classroom email check. A real login
+requires server verification.
+
+
+TD5 - Exercise 3: welcome a username
+Task. Create a welcome message when Submit is pressed, but require a username longer than
+three characters.
+
+Method and explanation. The wording larger than 3 means at least 4, although the screenshot's
+3+ label is ambiguous. This solution follows the written requirement. trim removes accidental outer
+spaces; the handler replaces previous output rather than appending repeated messages.
+
+BODY
+
+
+  <form id="welcome">
+    <label for="username">What is your name?</label>
+    <input id="username" aria-describedby="message">
+    <button type="submit">Submit</button>
+  </form>
+  <p id="message" aria-live="polite"></p>
+
+
+CSS
+
+
+  [aria-invalid="true"] { border:2px solid red; }
+
+
+JavaScript
+
+
+  document.getElementById("welcome").addEventListener("submit",event => {
+    event.preventDefault();
+    const input = document.getElementById("username");
+    const name = input.value.trim();
+    const valid = name.length > 3;
+    input.setAttribute("aria-invalid",String(!valid));
+    document.getElementById("message").textContent = valid
+      ? `Welcome to the site ${name}`
+      : "Name length must be greater than 3 characters.";
+  });
+
+
+Expected result and checks. Ali (3 characters) is rejected; Elys (4) is accepted and displays
+Welcome to the site Elys. Enter and clicking Submit both trigger the form listener.
+
+
+TD5 - Exercise 4: VAT and invoice calculators
+Task. The image-only exercise contains two tasks: calculate VAT and price including VAT from a net
+price and rate; then read customer/product/quantity/unit price and display an invoice at a constant
+VAT rate.
+
+Method and explanation. HT or duty-free price means net price before tax. TVA/VAT is the tax
+amount; TTC means price including tax. For net N and rate r, tax=N*r and gross=N+tax. The
+sample uses 0.11, meaning 11%, not 0.11%. That value is an exercise assumption, not a statement
+about current tax law. Money is represented in integer cents and rounded to the nearest cent at the
+tax step.
+
+
+
+
+CCNE | Mohammed Rammal                                                                           59
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+BODY
+
+
+  <section>
+  <h2>VAT / TVA</h2>
+  <label for="net">Net price</label><input id="net" inputmode="decimal">
+  <label for="rate">VAT rate (0.11 = 11%)</label>
+  <input id="rate" value="0.11" inputmode="decimal">
+  <button id="vatButton" type="button">Calculate VAT</button>
+  <p id="vatResult"></p>
+  </section>
+  <section>
+  <h2>Invoice / Facture</h2>
+  <label for="customer">Customer name</label><input id="customer">
+  <label for="product">Product</label><input id="product">
+  <label for="quantity">Quantity</label><input id="quantity" inputmode="numeric">
+  <label for="unit">Unit price</label><input id="unit" inputmode="decimal">
+  <button id="invoiceButton" type="button">Calculate invoice</button>
+  <pre id="invoiceResult"></pre>
+  </section>
+
+
+CSS
+
+
+  body { font-family:Arial,sans-serif; }
+  section { border:1px solid #777; padding:16px; margin:16px; max-width:500px; }
+  label { display:block; margin-top:8px; }
+  button { display:block; margin-top:12px; }
+  pre { white-space:pre-wrap; }
+
+
+JavaScript
+
+
+  function amountToCents(text) {
+    const value = text.trim();
+    if (!/^\d+(?:\.\d{1,2})?$/.test(value)) {
+      throw new Error("Use a nonnegative price with up to 2 decimals.");
+    }
+    const parts = value.split(".");
+    const cents = Number(parts[0])*100 + Number((parts[1] || "").padEnd(2,"0"));
+    if (!Number.isSafeInteger(cents)) throw new Error("Price is too large.");
+    return cents;
+  }
+  function totals(netCents,rate) {
+    if (!Number.isSafeInteger(netCents) || netCents < 0 ||
+        !Number.isFinite(rate) || rate < 0) throw new Error("Invalid totals input.");
+    const tax = Math.round(netCents*rate);
+    const gross = netCents+tax;
+    if (!Number.isSafeInteger(tax) || !Number.isSafeInteger(gross)) {
+      throw new Error("Total is too large.");
+    }
+    return {net:netCents,tax,gross};
+  }
+  const money = cents => (cents/100).toFixed(2);
+  const field = id => document.getElementById(id).value;
+  document.getElementById("vatButton").addEventListener("click", () => {
+    const out = document.getElementById("vatResult");
+    try {
+      const raw = field("rate").trim();
+      const rate = Number(raw);
+      if (raw === "" || !Number.isFinite(rate) || rate < 0) {
+        throw new Error("Enter a nonnegative decimal VAT rate.");
+      }
+
+
+
+
+CCNE | Mohammed Rammal                                                                  60
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+      const t = totals(amountToCents(field("net")),rate);
+      out.textContent = `VAT: ${money(t.tax)}; price incl. VAT: ${money(t.gross)}`;
+    } catch(error) { out.textContent = error.message; }
+  });
+  document.getElementById("invoiceButton").addEventListener("click", () => {
+    const out = document.getElementById("invoiceResult");
+    try {
+      const customer=field("customer").trim(), product=field("product").trim();
+      const rawQty = field("quantity").trim();
+      const quantity = Number(rawQty);
+      if (!customer || !product || !/^\d+$/.test(rawQty) ||
+          !Number.isSafeInteger(quantity) || quantity <= 0) {
+        throw new Error("Enter names and a positive whole quantity.");
+      }
+      const unit = amountToCents(field("unit"));
+      const t = totals(unit*quantity,0.11);
+      out.textContent = [
+        `Customer: ${customer}`,`Product: ${product}`,
+        `Quantity: ${quantity}`,`Unit price: ${money(unit)}`,
+        `Net: ${money(t.net)}`,`VAT (11%): ${money(t.tax)}`,
+        `Price incl. VAT: ${money(t.gross)}`
+      ].join("\n");
+    } catch(error) { out.textContent = error.message; }
+  });
+
+
+Expected result and checks. For net 100.00 and rate 0.11: VAT=11.00, gross=111.00. For 3
+products at 12.50: net=37.50, tax=4.13 and gross=41.63 under nearest-cent rounding. A fractional
+quantity, blank rate or malformed price is rejected. The rate 11 would mean 1100%, so use 0.11 for
+this exercise.
+
+
+TD5 - Exercise 5: student blocks with alternating styles
+Task. Create three student objects, each with name/age/major and info(), then use DOM methods
+to create alternating styled blocks inside #output.
+
+Method and explanation. The requirements call the applied classes newdiv1/newdiv2 but later
+describe object1/object2. Treat these as two naming variants for the same styles; this answer
+consistently uses newdiv1/newdiv2. Indexes start at 0, so the first and third blocks use the
+even-index style.
+
+BODY
+
+
+  <div id="output"></div>
+
+
+CSS
+
+  .newdiv1 { color:red; background:aquamarine; font-style:italic;
+    text-decoration:underline; padding:12px; margin:8px; }
+  .newdiv2 { color:blue; background:yellow; font-style:italic;
+    font-weight:bold; padding:12px; margin:8px; }
+
+
+JavaScript
+
+
+  function makeStudent(name,age,major) {
+    return {
+      name,age,major,
+
+
+
+
+CCNE | Mohammed Rammal                                                                          61
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+      info() { return `${this.name} is ${this.age} years old and studies ${this.major}.`; }
+    };
+  }
+  const student = [
+     makeStudent("Bob",20,"CCNE"),
+     makeStudent("Ali",21,"Computer Science"),
+     makeStudent("Riham",20,"CCNE")
+  ];
+  const output = document.getElementById("output");
+  for (let i=0; i<student.length; i++) {
+     const block = document.createElement("div");
+     block.className = i % 2 === 0 ? "newdiv1" : "newdiv2";
+     const paragraph = document.createElement("p");
+     paragraph.textContent = student[i].info();
+     block.appendChild(paragraph);
+     output.appendChild(block);
+  }
+
+
+Expected result and checks. Bob: red/aquamarine/italic/underlined. Ali: blue/yellow/italic/bold.
+Riham: same style as Bob. The DOM contains three new div elements, each with one p child.
+
+
+
+
+CCNE | Mohammed Rammal                                                                             62
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+14. Explained summary applications
+The supplied summary contains more than condensed notes. These additional applications combine
+earlier topics; both calendar versions are covered by one corrected implementation, while the two
+different animation tasks are treated separately.
+
+
+Summary example A: dynamic month calendar
+Task. Explain and correct Calendar(L).pdf and Calendar(L)_2.pdf: select a month/year and populate
+a 6-by-7 calendar.
+
+Method and explanation. Both files demonstrate the same algorithm. firstDay is the weekday
+offset of day 1; length is the month length. Cell i displays i-firstDay+1 only when i lies from firstDay
+through firstDay+length-1. Six rows cover the largest possible offset plus 31 days (6+31=37 cells).
+The older file uses document.write and an unclosed form; the second improves construction but still
+computes length from elapsed local-time hours, which is sensitive to daylight-saving changes. Use
+calendar components instead.
+
+BODY
+
+
+  <label for="month">Month (1-12)</label>
+  <input id="month" type="number" min="1" max="12">
+  <label for="year">Year (1-9999)</label>
+  <input id="year" type="number" min="1" max="9999">
+  <button type="button" id="update">Update Calendar</button>
+  <p id="error"></p>
+  <table>
+    <caption id="caption"></caption>
+    <thead><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th>
+      <th>Thu</th><th>Fri</th><th>Sat</th></tr></thead>
+    <tbody id="calendar"></tbody>
+  </table>
+
+
+CSS
+
+  table { border-collapse:collapse; margin-top:15px; }
+  th,td { border:1px solid #777; padding:8px; text-align:center; }
+  caption { padding:8px; font-weight:bold; }
+  #error { color:#b00020; }
+
+
+JavaScript
+
+
+  function calendarDate(year,monthIndex,day) {
+    const d = new Date(0);
+    d.setFullYear(year,monthIndex,day);
+    d.setHours(12,0,0,0);
+    return d;
+  }
+  function calendarCells(year,monthIndex) {
+    const firstDay = calendarDate(year,monthIndex,1).getDay();
+    const length = calendarDate(year,monthIndex+1,0).getDate();
+    const cells = [];
+    for (let i=0; i<42; i++) {
+      const day = i-firstDay+1;
+      cells.push(day >= 1 && day <= length ? day : "");
+    }
+
+
+
+CCNE | Mohammed Rammal                                                                                63
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+    return cells;
+  }
+  function renderCalendar() {
+    const year = Number(document.getElementById("year").value);
+    const month = Number(document.getElementById("month").value);
+    const error = document.getElementById("error");
+    if (!Number.isInteger(year) || year<1 || year>9999 ||
+        !Number.isInteger(month) || month<1 || month>12) {
+      error.textContent = "Choose an integer year 1-9999 and month 1-12.";
+      return;
+    }
+    error.textContent = "";
+    const names=["January","February","March","April","May","June",
+      "July","August","September","October","November","December"];
+    document.getElementById("caption").textContent = `${names[month-1]} ${year}`;
+    const body = document.getElementById("calendar");
+    body.replaceChildren();
+    const cells = calendarCells(year,month-1);
+    for (let row=0; row<6; row++) {
+      const tr=document.createElement("tr");
+      for (let col=0; col<7; col++) {
+        const td=document.createElement("td");
+        td.textContent=cells[row*7+col];
+        tr.appendChild(td);
+      }
+      body.appendChild(tr);
+    }
+  }
+  const today = new Date();
+  document.getElementById("year").value = today.getFullYear();
+  document.getElementById("month").value = today.getMonth()+1;
+  document.getElementById("update").addEventListener("click",renderCalendar);
+  renderCalendar();
+
+
+Expected result and checks. April 2023: six initial blanks, then day 1 under Saturday. February
+2024: 29 days. February 1900: 28; February 2000: 29. For April 2023, i=5 is blank, i=6 is day 1,
+i=35 is day 30 and i=36 is blank. Clearing old rows prevents duplicate calendars on repeated clicks.
+
+
+Summary example B: shopping cart / bill
+Task. Explain Bill(L).pdf and implement adding product rows with price, quantity, line total and
+running grand total.
+
+Method and explanation. Each click follows read, validate, calculate, create nodes, append row,
+update total, reset inputs. The source parses prefixes with parseFloat/parseInt, which may accept
+12abc or truncate a fractional quantity. This version requires a complete price format and positive
+whole quantity. It stores cents numerically rather than summing rounded display strings. The total
+is the sum of quantity times unit price; no VAT is added in this separate summary example.
+
+BODY
+
+
+  <label for="product">Product name</label><input id="product">
+  <label for="price">Price ($)</label><input id="price" inputmode="decimal">
+  <label for="quantity">Quantity</label><input id="quantity" value="1">
+  <button type="button" id="add">Add Item</button>
+  <p id="error" role="status"></p>
+  <table>
+    <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th></tr></thead>
+
+
+
+
+CCNE | Mohammed Rammal                                                                             64
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+    <tbody id="rows"></tbody>
+  </table>
+  <p>Total: $<span id="total">0.00</span></p>
+
+
+CSS
+
+  body { font-family:Arial,sans-serif; margin:24px; }
+  label { display:block; margin-top:10px; }
+  table { width:100%; border-collapse:collapse; margin-top:20px; }
+  th,td { border:1px solid #ccc; padding:10px; text-align:center; }
+  th { background:#378943; color:white; }
+  #error { color:#b00020; }
+
+
+JavaScript
+
+
+  let totalCents = 0;
+  function priceCents(text) {
+    const s=text.trim();
+    if (!/^\d+(?:\.\d{1,2})?$/.test(s)) throw new Error("Invalid price.");
+    const [whole,decimal=""] = s.split(".");
+    const cents=Number(whole)*100+Number(decimal.padEnd(2,"0"));
+    if (!Number.isSafeInteger(cents) || cents<=0) {
+      throw new Error("Price must be positive and within range.");
+    }
+    return cents;
+  }
+  function cartLine(price,quantity) {
+    const line=price*quantity;
+    if (!Number.isSafeInteger(quantity) || quantity<=0 ||
+        !Number.isSafeInteger(line) || line<=0) throw new Error("Invalid quantity or total.");
+    return line;
+  }
+  function addItem() {
+    const error=document.getElementById("error");
+    try {
+      const name=document.getElementById("product").value.trim();
+      const raw=document.getElementById("quantity").value.trim();
+      if (!name || !/^\d+$/.test(raw)) throw new Error("Enter a product and whole quantity.");
+      const quantity=Number(raw);
+      const price=priceCents(document.getElementById("price").value);
+      const line=cartLine(price,quantity);
+      if (!Number.isSafeInteger(totalCents+line)) throw new Error("Cart is too large.");
+      const row=document.createElement("tr");
+      for (const value of [name,(price/100).toFixed(2),quantity,(line/100).toFixed(2)]) {
+        const cell=document.createElement("td");
+        cell.textContent=value;
+        row.appendChild(cell);
+      }
+      document.getElementById("rows").appendChild(row);
+      totalCents+=line;
+      document.getElementById("total").textContent=(totalCents/100).toFixed(2);
+      document.getElementById("product").value="";
+      document.getElementById("price").value="";
+      document.getElementById("quantity").value="1";
+      error.textContent="";
+    } catch(e) { error.textContent=e.message; }
+  }
+  document.getElementById("add").addEventListener("click",addItem);
+
+
+
+
+CCNE | Mohammed Rammal                                                                           65
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+Expected result and checks. Add Soil at 2.50 with quantity 3: line=7.50. Add Pot at 4.00 with
+quantity 2: line=8.00. Grand total=15.50. Blank names, quantity 0/2.5 and price 2abc are rejected
+without appending a row or changing the total.
+
+
+Summary example C: extended form validation
+Task. Correct and explain the longer form-validation example with personal information, selections,
+conditional vaccine selection and acceptance.
+
+Method and explanation. This is an old programming sample, not current health guidance. The
+original adds messages without setting valid=0 for several selects/radios, then calls undefined
+formulaire.submit(). Accumulate an error array instead. Attach one submit handler to the real form
+and prevent default navigation in the local demo. The form asks whether vaccination occurred; only
+a Yes answer requires a vaccine selection. The PCR question and acceptance checkbox are also
+checked, since they are present in the sample but not validated there.
+
+BODY
+
+
+  <form id="extended" novalidate>
+  <h1>Extended validation exercise</h1>
+  <fieldset><legend>Personal information</legend>
+  <label for="fn">First name</label><input id="fn" name="first">
+  <label for="fan">Father name</label><input id="fan" name="father">
+  <label for="ln">Family name</label><input id="ln" name="family">
+  <label for="birth">Birth date</label><input type="date" id="birth" name="birth">
+  <label for="nat">Nationality</label>
+  <select id="nat" name="nationality"><option value="">Choose...</option>
+    <option>Lebanese</option><option>Syrian</option><option>Other</option></select>
+  <label for="phone">Phone (8 digits for this exercise)</label>
+  <input id="phone" name="phone" type="tel">
+  <label for="mail">Email</label><input id="mail" name="email" type="email">
+  <label for="from">Coming from</label>
+  <select id="from" name="from"><option value="">Choose...</option>
+    <option>France</option><option>United Kingdom</option><option>Other</option></select>
+  <label for="arrival">Arrival date</label><input id="arrival" name="arrival" type="date">
+  <label for="flight">Flight</label>
+  <select id="flight" name="flight"><option value="">Choose...</option>
+    <option>MEA</option><option>Air France</option><option>Other</option></select>
+  <p>Gender:</p>
+  <label><input type="radio" name="gender" value="male">Male</label>
+  <label><input type="radio" name="gender" value="female">Female</label>
+  </fieldset>
+  <fieldset><legend>Conditional selection exercise</legend>
+  <p>Did you receive a vaccine?</p>
+  <label><input type="radio" name="vaccinated" value="yes">Yes</label>
+  <label><input type="radio" name="vaccinated" value="no">No</label>
+  <label for="vaccine">Vaccine</label>
+  <select id="vaccine" name="vaccine"><option value="">Choose...</option>
+    <option>Pfizer</option><option>AstraZeneca</option><option>Moderna</option></select>
+  <p>Have you undergone a PCR test?</p>
+  <label><input type="radio" name="pcr" value="yes">Yes</label>
+  <label><input type="radio" name="pcr" value="no">No</label>
+  </fieldset>
+  <label><input id="accept" type="checkbox" name="accept">I have read and accept</label>
+  <button type="submit">Submit</button><button type="reset">Reset</button>
+  </form>
+  <pre id="errors" role="status"></pre>
+
+
+
+
+CCNE | Mohammed Rammal                                                                           66
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+CSS
+
+  body { font-family:Arial,sans-serif; }
+  form { max-width:600px; margin:auto; }
+  fieldset { margin:12px 0; padding:15px; }
+  label { display:block; margin-top:8px; }
+  #errors { color:#b00020; white-space:pre-wrap; }
+
+
+JavaScript
+
+
+  function extendedErrors(data) {
+    const errors=[];
+    const name=/^[A-Za-z '\-]{3,20}$/;
+    for (const key of ["first","father","family"]) {
+      const value=data[key].trim();
+      if (!name.test(value) || !/[A-Za-z]/.test(value)) {
+        errors.push(`${key}: use 3-20 letters, spaces, apostrophes or hyphens.`);
+      }
+    }
+    if (!data.birth) errors.push("Enter your birth date.");
+    if (!data.nationality) errors.push("Select nationality.");
+    if (!/^\d{8}$/.test(data.phone.trim())) errors.push("Phone must contain 8 digits.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) errors.push("Invalid email.");
+    if (!data.from) errors.push("Select the departure country.");
+    if (!data.arrival) errors.push("Enter arrival date.");
+    if (!data.flight) errors.push("Select a flight.");
+    if (!data.gender) errors.push("Select gender.");
+    if (!data.vaccinated) errors.push("Answer the vaccine question.");
+    if (data.vaccinated === "yes" && !data.vaccine) errors.push("Select a vaccine.");
+    if (!data.pcr) errors.push("Answer the PCR question.");
+    if (!data.accept) errors.push("Accept the undertaking.");
+    return errors;
+  }
+  const form=document.getElementById("extended");
+  form.addEventListener("submit",event => {
+    event.preventDefault();
+    const data=Object.fromEntries(new FormData(form));
+    for (const key of ["first","father","family","birth","nationality",
+      "phone","email","from","arrival","flight","gender","vaccinated","vaccine","pcr"]) {
+      data[key] = data[key] || "";
+    }
+    const errors=extendedErrors(data);
+    document.getElementById("errors").textContent = errors.length
+      ? errors.join("\n") : "All exercise checks passed. Nothing was sent.";
+  });
+  form.addEventListener("reset", () => {
+    document.getElementById("errors").textContent="";
+  });
+
+
+Expected result and checks. Any missing required selection now prevents acceptance.
+Vaccinated=No with no vaccine is allowed; Vaccinated=Yes with no vaccine is rejected. An
+eight-digit phone is a classroom format requirement only. Date fields are checked for presence
+here; additional chronological rules would need explicit requirements.
+
+
+
+
+CCNE | Mohammed Rammal                                                                           67
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+Summary example D: four-segment animation, three cycles
+Task. Correct Animation(L).pdf: move from (20,20) to (420,20), then (20,420), then (420,420), then
+(20,20), repeating three times.
+
+Method and explanation. This is a state machine with four target points. On each tick move
+toward the active target without overshooting, update the screen, then switch target only after both
+coordinates reach it. Completing segment 3 increments cycles. The source uses independent if
+statements, allowing more than one segment to run in one tick, and relies on exact equality with a
+fixed step. Clamping each step and using one target per tick avoids both problems.
+
+BODY
+
+
+  <div id="stage"><div id="box"></div></div>
+  <p id="status"></p>
+
+
+CSS
+
+
+  #stage { position:relative; width:590px; height:590px; border:1px solid #888; }
+  #box { position:absolute; width:150px; height:150px; left:20px; top:20px;
+    border:2px solid black; background:aquamarine; }
+
+
+JavaScript
+
+
+  const targets=[[420,20],[20,420],[420,420],[20,20]];
+  let x=20,y=20,segment=0,cycles=0;
+  const step=2;
+  function toward(value,target) {
+    return value < target ? Math.min(value+step,target)
+      : Math.max(value-step,target);
+  }
+  const box=document.getElementById("box");
+  const timer=setInterval(() => {
+    const [tx,ty]=targets[segment];
+    x=toward(x,tx); y=toward(y,ty);
+    box.style.left=x+"px";
+    box.style.top=y+"px";
+    if (x===tx && y===ty) {
+      segment++;
+      if (segment===targets.length) {
+         segment=0; cycles++;
+         if (cycles===3) clearInterval(timer);
+      }
+    }
+    document.getElementById("status").textContent=`Completed cycles: ${cycles}`;
+  },10);
+
+
+Expected result and checks. Each segment changes its varying coordinate(s) by 400px in 200
+ticks. One cycle takes 800 requested ticks; three take 2400 (nominally 24 seconds, subject to timer
+scheduling). It ends at (20,20). Segment 1 moves diagonally down-left; segment 3 moves diagonally
+up-left.
+
+
+
+
+CCNE | Mohammed Rammal                                                                            68
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+Summary example E: walking image, reversal and centre pause
+Task. Explain and correct Animation_2(L).pdf: move an image across the viewport, reverse at
+boundaries and optionally dance at the centre.
+
+Method and explanation. The source checks the supposed middle condition inside the edge
+condition and uses the same walking filename for both states. It also reads viewport width only
+once. This version detects crossing the centre during movement, uses distinct walk/dance assets,
+pauses once per pass, and recomputes the boundary each tick. Replace the filenames with actual
+images of consistent dimensions; neither asset was supplied.
+
+BODY
+
+
+  <img id="cat" src="cat-walk.gif" alt="Walking cat" width="150" height="150">
+
+
+CSS
+
+
+  body { margin:0; overflow:hidden; }
+  #cat { position:absolute; left:0; top:50%; transform:translateY(-50%); }
+
+
+JavaScript
+
+
+  const cat=document.getElementById("cat");
+  let x=0,direction=1,paused=false,danced=false;
+  function moveCat() {
+    if (paused) return;
+    const max=Math.max(0,window.innerWidth-cat.offsetWidth);
+    if (max===0) { x=0; cat.style.left="0px"; return; }
+    x=Math.min(Math.max(0,x),max);
+    const old=x;
+    x=Math.min(max,Math.max(0,x+10*direction));
+    cat.style.left=x+"px";
+    const centre=max/2;
+    const crossed=direction===1
+      ? old<centre && x>=centre : old>centre && x<=centre;
+    if (crossed && !danced) {
+      danced=true; paused=true; cat.src="cat-dance.gif";
+      setTimeout(() => {
+        cat.src="cat-walk.gif"; paused=false;
+      },10000);
+      return;
+    }
+    if (x===max) { direction=-1; danced=false; }
+    else if (x===0) { direction=1; danced=false; }
+  }
+  const walkTimer=setInterval(moveCat,50);
+  // clearInterval(walkTimer) stops movement when needed.
+
+
+Expected result and checks. With a viewport 800px wide and a 150px image, max=650 and the
+centre left-coordinate is 325. Rightward movement crosses the centre between x=320 and x=330,
+pauses for ten seconds, then continues. At x=650 it reverses. Use different source files to make the
+dance visible.
+
+
+
+
+CCNE | Mohammed Rammal                                                                             69
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+15. Revision toolkit and source
+corrections
+15.1 Regular-expression sheet, explained
+These patterns come from Regex.pdf, with qualifications where a pattern permits more than its
+label suggests. In JavaScript write each between / delimiters, for example /^\d{8}$/.test(value).
+Anchors ensure the whole value fits the pattern.
+
+ Requirement                    Pattern                                       What it actually checks
+
+ Uppercase-starting name,       ^[A-Z][A-Za-z ]{2,}$                          First character uppercase; at least two
+ minimum 3                                                                    more ASCII letters/spaces. No
+                                                                              maximum. It can admit trailing spaces.
+
+ Username, 4-16                 ^[A-Za-z0-9]{4,16}$                           No underscore, hyphen or spaces.
+ letters/digits
+
+ Email, source-sheet            ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z       Practical restricted format; not every
+ version                        a-z]{2,}$                                     possible valid email.
+
+ Phone, 8 digits                ^\d{8}$                                       Exactly eight digits, preserving any
+                                                                              leading zero in a string.
+
+ Optional +961 or 961           ^(?:\+961|961)?\d{8}$                         Optional specified prefix then eight
+ prefix                                                                       digits; no spaces. A course-format
+                                                                              pattern, not full numbering validation.
+
+ Password, allowed              ^[A-Za-z\d]{8,}$                              Allows only these characters; does not
+ letters/digits, 8+                                                           require both a letter and a digit.
+
+ Password with                  ^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)[A-Za-z\d]{    Requires each category; allows no
+ upper/lower/digit              8,}$                                          symbols; minimum 8 and no maximum.
+
+ Digits only                    ^\d+$                                         One or more digits, including leading
+                                                                              zeros.
+
+ Optional-minus integer         ^-?\d+$                                       Accepts 0, 12, -12; not +12 or decimals.
+
+ Decimal, optional minus        ^-?\d+(\.\d+)?$                               Accepts 12 or -12.5; rejects .5, 12., and
+                                                                              exponent notation.
+
+
+A lookahead such as (?=.*[A-Z]) asserts that an uppercase letter occurs somewhere without
+consuming it as the main match. To enforce the sign-up exercise's 8-15 maximum as well, use the
+requested length check or adjust the final quantifier to {8,15}. Do not assume a pattern's label
+guarantees security or handles every human name.
+
+
+15.2 Important repairs to the supplied examples
+The corrections below matter because memorizing an invalid snippet makes later exercises much
+harder.
+
+ Source issue                                      Correct understanding
+
+ </br>, </head.>, missing quotes or                Use valid tags, ordinary straight quotes and properly nested
+ unmatched tags                                    elements.
+
+ External CSS links without rel or linked to       Use <link rel="stylesheet" href="the-actual-file.css">.
+ the wrong filename
+
+
+
+CCNE | Mohammed Rammal                                                                                                    70
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+ Source issue                                     Correct understanding
+
+ Raw @import in head                              Put @import at the beginning of CSS inside style or an external
+                                                  stylesheet.
+
+ Internal styles always beat external styles      Specificity and source order decide within the stated cascade
+                                                  context; placement alone gives no such ranking. [S3]
+
+ POST called secure by itself                     POST changes where the data goes in the request; HTTPS provides
+                                                  transport encryption.
+
+ Absolute always means screen coordinates         Normally relative to its containing block; a positioned ancestor is
+                                                  the usual reference.
+
+ marker-offset or marker:offset for list          Use supported margins/padding and ::marker styling.
+ spacing
+
+ text-shadow:20px                                 Supply at least horizontal and vertical offsets.
+
+ <= mistyped =< and >= mistyped =>                Use <= and >=; => is arrow-function syntax.
+
+ while/do...while described as necessarily        They stop when their condition becomes false; do...while runs at
+ infinite                                         least once.
+
+ Arrays restricted to one element type            JavaScript arrays may contain mixed values.
+
+ copyWithin/fill default end described as         End is exclusive and defaults to length. [S2]
+ length-1
+
+ getFullYears(), setDay()                         Use getFullYear(); compute changes with supported date setters.
+
+ Repeating interval created inside clock tick     Create one interval outside the repeating function.
+
+ if(this.isPassed)                                Call the method and compare its returned value, or directly test the
+                                                  grade.
+
+ Both Passed and Failed used directly as          Both are nonempty strings and therefore truthy.
+ Boolean tests
+
+ prompt(...).split(...) without Cancel handling   Check for null first.
+
+ Boolean b=new Boolean(value)                     Invalid JavaScript declaration; use const b=Boolean(value) for
+                                                  conversion.
+
+ <html> called the DOM's top node                 The Document node contains the document element html.
+
+ User text assigned to innerHTML                  Use textContent when you intend plain text.
+
+ Form error messages without an invalid           Collect errors or update the validity flag in every failing branch.
+ result
+
+ Calendar heading Tue written Kill; some          Correct the weekday and keep exactly seven logical weekday
+ rows have 8 cells                                columns.
+
+ Cat's centre check placed in edge-only code      Detect crossing the midpoint on each movement tick.
+
+
+
+
+15.3 A short exam reference
+For HTML, choose structure before styling: headings, sections, lists, tables and forms. Know href
+versus src, id versus class, name versus id, row versus column spanning, and the difference
+between form controls that select one option and those that select several.
+
+For CSS, identify the selector first, then state the property effect. Trace the cascade before guessing
+a colour. Calculate box dimensions from the chosen box-sizing model. Distinguish inside spacing
+
+
+CCNE | Mohammed Rammal                                                                                                   71
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+from outside spacing; distinguish display:none from visibility:hidden; locate the containing block
+before predicting absolute positioning.
+
+For JavaScript, write down input types before calculating. Convert strings intentionally. Initialize
+counters and totals. Use array bounds 0 through length-1. Distinguish mutating methods from
+methods that return new values. Functions that return a result are easier to test than functions tied
+directly to an alert.
+
+For DOM tasks, use this order: find the element, read/validate input, compute, then render. For
+newly created content, create the parent, create the child, set text/class, append the child to the
+parent, and append the parent to the output. For forms, handle submit rather than only the button's
+click.
+
+
+15.4 Common predict-the-output questions
+
+  const a=[1,2,3];
+  const b=a;
+  b.push(4);
+  console.log(a.length); // 4: both bindings refer to the same array
+
+  console.log("10"+2);        // "102"
+  console.log(Number("10")+2); // 12
+  console.log(Boolean("Failed")); // true
+  console.log([2,10,1].sort().join(",")); // "1,10,2"
+  console.log([2,10,1].sort((a,b)=>a-b).join(",")); // "1,2,10"
+  console.log("abc".indexOf("a")); // 0, which is a successful match
+  console.log("abc".indexOf("x")); // -1
+  console.log(new Date(2024,2,0).getDate()); // 29
+
+
+For the first example, const prevents assigning a new array to a, but it does not prevent mutation of
+that array. For the sorting examples, the comparator requests numeric ordering instead of
+comparing string forms.
+
+
+15.5 Practice without looking at the solutions
+1. Make a profile page with a heading, a nested list and a contact bookmark. Then explain why a
+child list belongs inside li.
+2. Draw a three-column table where the first cell spans two rows. Count how many cells you must
+write in the second row.
+3. Predict the text colour when p, .note and #special all match. Repeat after adding an ordinary
+inline style, then a stylesheet !important declaration.
+4. Write a function returning the sum of even array values without changing the array. Test
+[1,2,3,4], [], and [-2,5,6]. Answers: 6,0,4.
+5. Read two fields and display their sum. Test blank input and 0 separately so a valid zero is not
+rejected by a careless !number test.
+6. Create one new paragraph for every student who passes. Use the grade to filter and
+createElement/textContent/appendChild to render.
+7. Adapt the calendar to start with Monday. Convert Sunday-based weekday d into (d+6)%7 before
+calculating the offset.
+8. Stop an animation after two complete return trips. Decide exactly where the trip counter
+increments before writing the timer.
+
+
+
+
+CCNE | Mohammed Rammal                                                                               72
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+
+16. Coverage and references
+16.1 Course coverage map
+All 11 uploaded lecture PDFs were used. Repeated introductory slides are consolidated rather than
+copied repeatedly. This map lets you match this guide to the original files.
+
+ Uploaded lecture                Pages          Covered here
+
+ WEB - Lecture 1                 30             Chapter 1; document foundations in Chapter 2
+
+ WEB - Lecture 2                 36             Chapter 2; links, lists and text formatting
+
+ WEB - Lecture 3                 24             Chapter 3; tables, images, maps and comments
+
+ WEB - Lecture 4                 28             Chapter 4; media, layout, frames, forms and meta
+
+ WEB - Lecture 5                 28             Chapter 5; CSS rules, selectors, inclusion, cascade, units,
+                                                colours and typography
+
+ WEB - Lecture 6                 21             Chapter 6; lists, borders, box spacing, dimensions,
+                                                overflow, visibility and positioning
+
+ WEB - Lecture 7                 30             Chapter 7; states, pseudo-elements, at-rules, filters, float,
+                                                display, grid/flex and animation
+
+ WEB - Lecture 8                 43             Chapter 8; DHTML, JavaScript fundamentals, control flow,
+                                                functions and arrays
+
+ WEB - Lecture 9                 16             Chapter 9; objects, strings, dates, numbers and Boolean
+                                                values
+
+ WEB - Lecture 10                14             Chapter 10; window, history, navigator, screen and
+                                                console
+
+ WEB - Lecture 11                33             Chapter 11; selection, content, nodes, attributes, traversal
+                                                and events
+
+
+One HTML point useful across the chapters is comments: <!-- comment --> adds an author note not
+shown as page content. Comments remain visible in source and developer tools, so they are not a
+place for secrets. A comment cannot be placed inside an opening tag to disable one attribute.
+Traversal complements selection: parentNode includes any node parent; children gives element
+children; childNodes includes text nodes; firstElementChild and nextElementSibling skip text nodes.
+For example, an element's nextSibling may be whitespace while nextElementSibling is the next
+actual element. This fills out the traversal list that is cut off in the Lecture 11 slide.
+
+
+
+
+CCNE | Mohammed Rammal                                                                                          73
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+16.2 Exercise coverage map
+ Supplied sheet                     Exercises        Location
+                                    solved
+
+ TD1 - WEB Development, plus        1-5              Chapter 12, TD1
+ correction
+
+ TD2 - WEB Development-correctio    1-3              Chapter 12, TD2
+ n
+
+ TD3 - WEB Development              1-6              Chapter 12, TD3
+
+ Web Development TD-JavaScript      1-5              Chapter 13, JavaScript basics
+ basics
+
+ TD4 - WEB Development-javascript   1-9              Chapter 13, TD4
+
+ TD5 - WEB Development              1-5, including   Chapter 13, TD5
+                                    image-only Ex4
+
+
+The supplied TD HTML/CSS samples were checked against the written questions. The PDF solutions
+correct inconsistent stylesheet paths, duplicate IDs, invalid markup and logic errors instead of
+reproducing them. A screenshot gives a visual target; the solutions preserve the relevant content
+and layout without depending on the lecturer's Windows directory.
+
+
+16.3 Summary coverage
+Chapter summaries 2,3,4,5,6,7,10 and 11 are integrated into the corresponding course
+explanations. The HTML tag chart in web-resume+sessions.PDF is reflected in the HTML reference
+and legacy notes below. Regex.pdf is covered in Chapters 11 and 15. Both Calendar files, Bill,
+Form_Validation, Animation and Animation_2 are explained in Chapter 14. These are all 16 files in
+the supplied summary archive.
+
+Legacy chart entries require context: font, center, big, tt and strike are obsolete; use CSS,
+code/samp where semantically appropriate, and del/s for the relevant meaning. marquee and
+bgsound should not be used for new pages; CSS animation and audio supply the modern
+alternatives. embed still exists for external embedded content but is not the preferred replacement
+for native audio/video. Old plugin/autostart examples do not describe a portable media
+implementation. The menu element can represent a list of commands, but ordinary navigation links
+are normally a nav with a list. The old form action="mailto:..." depends on a mail client and is not a
+reliable form-processing service. Cache behaviour is normally controlled through HTTP headers, not
+by assuming an old meta Pragma line controls all caches. robots/description/author metadata
+describe the page; they do not style it.
+
+
+16.4 Primary standards used for selected corrections
+The uploaded teaching materials are the main basis for this study guide. These primary standards
+were additionally checked for specific corrections; the explanations and example solutions are
+newly written.
+
+[S1] WHATWG HTML Living Standard: https://html.spec.whatwg.org/multipage/ . Used to check
+modern document syntax and distinguish current elements from obsolete features. For historical
+source examples, recognize legacy markup but write current HTML in your solutions.
+
+[S2] ECMAScript specification, indexed collections:
+https://tc39.es/ecma262/multipage/indexed-collections.html . Used to verify that copyWithin and fill
+
+
+CCNE | Mohammed Rammal                                                                              74
+WEB DEVELOPMENT / COURSE + SOLUTIONS
+
+
+
+treat the end index as exclusive and default it to array length; mutation and return behaviour are
+distinguished in the array explanations.
+
+[S3] W3C CSS Cascading and Inheritance, Level 5: https://www.w3.org/TR/css-cascade-5/ . Used to
+correct the blanket internal-versus-external stylesheet ranking. Cascade context matters before
+specificity and order; !important is not a separate @rule.
+
+[S4] WHATWG DOM Standard: https://dom.spec.whatwg.org/ . Used to check the document/node
+model and event propagation distinctions, including capturing, the target and bubbling.
+
+Reference check date: 21 October 2026. The live computer's date, locale and viewport can change
+some displayed example results; fixed-date examples are clearly identified.
+
+
+
+
+CCNE | Mohammed Rammal                                                                               75
+

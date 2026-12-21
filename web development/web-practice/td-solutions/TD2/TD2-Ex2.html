@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Table Exercise</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #333; padding: 6px 10px; }
+  </style>
+</head>
+<body>
+  <table border="1" width="90%" align="center">
+    <thead>
+      <tr>
+        <th>Title1</th>
+        <th>Title2</th>
+        <th>Title3</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Single Cell</td>
+        <td>Single Cell</td>
+        <td>Single Cell</td>
+      </tr>
+      <tr>
+        <td colspan="2" align="right">Two Columns Assembled</td>
+        <td>Single Cell</td>
+      </tr>
+      <tr>
+        <td>Single Cell</td>
+        <td>Single Cell</td>
+        <td rowspan="2" style="vertical-align: bottom;">Two Lines Assembled</td>
+      </tr>
+      <tr>
+        <td>Single Cell</td>
+        <td>Single Cell</td>
+      </tr>
+      <tr>
+        <td>Single Cell</td>
+        <td colspan="2" rowspan="2" align="center" style="vertical-align: top;">Aligned Bottom</td>
+      </tr>
+      <tr>
+        <td>Single Cell</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p><strong>One cell less / one cell more:</strong> with one cell less, the missing cell leaves a gap, so the columns no longer line up. With one cell more, an extra column is added to that row and the table becomes uneven. Here the last row needs only <strong>one</strong> cell because the second cell from the row above spans two columns and two rows.</p>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>My Styled Web Page</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        width: 90%;
+        margin: 20px auto;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+      }
+      header {
+        background: #ffcc00;
+        text-align: center;
+        padding: 20px;
+      }
+      header h1 {
+        margin: 0;
+      }
+      .intro {
+        font-style: italic;
+        color: #0066cc;
+        color: green;
+      }
+      p {
+        line-height: 1.6;
+        margin: 10px 0;
+        color: #333;
+        color: #888;
+      }
+
+      .table-section {
+        margin-top: 30px;
+      }
+      .book-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .book-table th,
+      .book-table td {
+        border: 1px solid #888;
+        padding: 10px;
+        text-align: left;
+      }
+      .book-table th {
+        background: #4caf50;
+        color: white;
+      }
+      .book-table tbody tr:first-child {
+        font-weight: bold;
+      }
+      .book-table tbody tr:nth-child(even) {
+        background: #f0f0f0;
+      }
+      .book-table tbody tr:hover {
+        background: #c031b4;
+      }
+
+      footer {
+        background: #777070;
+        color: rgb(156, 66, 66);
+        color: blue;
+        text-align: center;
+        padding: 16px;
+        margin-top: 30px;
+      }
+      footer a {
+        color: #0a0a08;
+        text-decoration: none;
+      }
+      footer a:hover {
+        color: white;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>My Styled Web Page</h1>
+      </header>
+
+      <div class="content">
+        <p class="intro">
+          This page is a simple example of a container with headings, paragraphs
+          and a table.
+        </p>
+        <p>
+          All the styles are written in the head of the page, so you can change
+          the whole design from one place.
+        </p>
+      </div>
+
+      <div class="table-section">
+        <h2>My Favorite Books</h2>
+        <table class="book-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Author</th>
+              <th>Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>The Hobbit</td>
+              <td>J. R. R. Tolkien</td>
+              <td>1937</td>
+            </tr>
+            <tr>
+              <td>1984</td>
+              <td>George Orwell</td>
+              <td>1949</td>
+            </tr>
+            <tr>
+              <td>The Little Prince</td>
+              <td>Antoine de Saint-Exupéry</td>
+              <td>1943</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer>
+        <p>
+          Contact: <a href="mailto:contact@example.com">contact@example.com</a>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

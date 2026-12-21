@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Kimps Bart's CV</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f0f0f0; }
+    #container {
+      display: grid;
+      grid-template-columns: 150px 1fr 300px;
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "sidebar header image"
+        "sidebar main image";
+    }
+    #sidebar { grid-area: sidebar; background: #d3d3d3; padding: 10px; }
+    #sidebar ul { list-style: none; padding: 0; }
+    #sidebar li { margin-bottom: 10px; }
+    #sidebar a { color: blue; text-decoration: none; }
+    #sidebar a:hover { text-decoration: underline; }
+
+    header { grid-area: header; background: green; color: white; text-align: center; padding: 10px; box-shadow: 0 4px 4px rgba(0,0,0,0.3); }
+    header h1 { margin: 0; font-size: 24px; text-shadow: 1px 1px 2px black; }
+    header h2 { margin: 5px 0 0; font-size: 16px; color: #ffeb3b; text-shadow: 1px 1px 1px black; }
+
+    .main { grid-area: main; padding: 10px; display: flex; gap: 10px; }
+    .main section { flex: 1; padding: 10px; border-radius: 5px; color: white; }
+    #experience { background: #d4a000; color: black; }
+    #competences { background: #c62828; }
+    #formation { background: #1565c0; }
+
+    #image-section { grid-area: image; max-width: 100%; height: auto; padding: 20px; justify-self: center; }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <div id="sidebar">
+      <ul>
+        <li><a href="#experience">Achievements</a></li>
+        <li><a href="#formation">Event(s)</a></li>
+      </ul>
+    </div>
+
+    <header>
+      <h1>Kimps Bart's CV</h1>
+      <h2>I am a secondary school computer science teacher</h2>
+    </header>
+
+    <img id="image-section" src="../assets/html.svg" alt="Decorative image" />
+
+    <div class="main">
+      <section id="experience">
+        <h3>My experience:</h3>
+        <ul>
+          <li>From 2003 to 2008: Teacher 1st bachelor's degree in computer science</li>
+          <li>From 2003 to 2016: Prison education</li>
+          <li>From 2008 to 2016: IFAPME education</li>
+          <li>From 2016 to 2017: Secondary education</li>
+        </ul>
+      </section>
+      <section id="competences">
+        <h3>My skills:</h3>
+        <ul>
+          <li>Microsoft Access</li>
+          <li>Microsoft Excel</li>
+          <li>Microsoft Word</li>
+          <li>Microsoft PowerPoint</li>
+          <li>VBA</li>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+        </ul>
+      </section>
+      <section id="formation">
+        <h3>My training:</h3>
+        <ol>
+          <li>I am self-taught.</li>
+          <li>I learn a lot on the OpenClassRoom site.</li>
+          <li>A great site.</li>
+        </ol>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

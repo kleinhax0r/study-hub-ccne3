@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>My Web Page</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #fafafa;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* header + ID selector */
+      header {
+        background-color: #ffeb3b;
+        text-align: center;
+        padding: 20px;
+        color: #333;
+      }
+      #main-title {
+        margin: 0;
+      }
+
+      /* class selector + paragraphs */
+      .section-title {
+        color: #0066cc;
+        border-bottom: 2px solid #0066cc;
+        padding-bottom: 5px;
+      }
+      p {
+        color: #444;
+        line-height: 1.6;
+        margin: 10px 20px;
+      }
+      section p.intro {
+        font-style: italic;
+        color: #333;
+      }
+
+      /* hobbies list */
+      .hobby-list {
+        background-color: #45b4c3;
+        width: 200px;
+        padding: 10px;
+        border-radius: 10px;
+      }
+      .hobby-list li:first-child {
+        font-weight: bold;
+        color: #004d40;
+      }
+      .hobby-list li:last-child {
+        color: #b71c1c;
+      }
+
+      /* image */
+      .photo {
+        display: block;
+        margin: 10px auto;
+        width: 120px;
+        border: 3px solid #2563eb;
+        border-radius: 12px;
+        transition:
+          transform 0.2s,
+          border-color 0.2s;
+      }
+      .photo:hover {
+        transform: scale(1.15);
+        border-color: #e11d48;
+      }
+
+      /* footer */
+      footer {
+        background-color: #222;
+        color: white;
+        text-align: center;
+        padding: 16px;
+        margin-top: 30px;
+      }
+      footer a {
+        color: #ffeb3b;
+        text-decoration: none;
+      }
+      footer a:hover {
+        color: white;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 id="main-title">Welcome to My Web Page</h1>
+    </header>
+
+    <section>
+      <h2 class="section-title">About Me</h2>
+      <p class="intro">
+        Hello, my name is <strong>Mohammed</strong> and I am learning web
+        development.
+      </p>
+      <p>
+        I enjoy building small projects and understanding how each line of code
+        changes the page.
+      </p>
+    </section>
+
+    <section>
+      <h2 class="section-title">My Hobbies</h2>
+      <ul class="hobby-list">
+        <li>Reading</li>
+        <li>Gaming</li>
+        <li>Football</li>
+        <li>Cooking</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="section-title">My Favorite Image</h2>
+      <img class="photo" src="../assets/css.svg" alt="CSS logo" />
+    </section>
+
+    <footer>
+      <p>
+        Contact me:
+        <a href="mailto:mohammed@example.com">mohammed@example.com</a>
+      </p>
+    </footer>
+  </body>
+</html>

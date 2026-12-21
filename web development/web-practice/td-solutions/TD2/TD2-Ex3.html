@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+        padding: 24px;
+      }
+      form {
+        max-width: 640px;
+        margin: 0 auto;
+        background: white;
+        padding: 24px;
+        border-radius: 10px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      caption {
+        font-size: 24px;
+        font-weight: bold;
+        color: #2563eb;
+        margin-bottom: 16px;
+      }
+      th,
+      td {
+        border: 1px solid #cbd5e1;
+        padding: 10px;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        width: 160px;
+        background: #eef2ff;
+      }
+      input[type="text"],
+      input[type="email"],
+      input[type="password"],
+      select,
+      textarea {
+        font: inherit;
+        padding: 8px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      textarea {
+        height: 80px;
+      }
+      input[type="submit"],
+      input[type="reset"] {
+        padding: 10px 18px;
+        border: 0;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      input[type="submit"] {
+        background: #2563eb;
+        color: white;
+      }
+      input[type="reset"] {
+        background: #e2e8f0;
+      }
+    </style>
+  </head>
+  <body>
+    <form action="#" method="post">
+      <table>
+        <caption>
+          Registration Form
+        </caption>
+        <tr>
+          <th><label for="fullname">Full name</label></th>
+          <td><input id="fullname" name="fullname" type="text" required /></td>
+        </tr>
+        <tr>
+          <th><label for="email">Email</label></th>
+          <td><input id="email" name="email" type="email" required /></td>
+        </tr>
+        <tr>
+          <th><label for="password">Password</label></th>
+          <td>
+            <input id="password" name="password" type="password" required />
+          </td>
+        </tr>
+        <tr>
+          <th>Gender</th>
+          <td>
+            <label
+              ><input type="radio" name="gender" value="female" /> Female</label
+            >
+            <label
+              ><input type="radio" name="gender" value="male" /> Male</label
+            >
+          </td>
+        </tr>
+        <tr>
+          <th><label for="country">Country</label></th>
+          <td>
+            <select id="country" name="country">
+              <option value="">Choose a country</option>
+              <option value="lebanon">Lebanon</option>
+              <option value="france">France</option>
+              <option value="other">Other</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <th>Interests</th>
+          <td>
+            <label
+              ><input type="checkbox" name="interests[]" value="sport" />
+              Sport</label
+            >
+            <label
+              ><input type="checkbox" name="interests[]" value="music" />
+              Music</label
+            >
+            <label
+              ><input type="checkbox" name="interests[]" value="reading" />
+              Reading</label
+            >
+          </td>
+        </tr>
+        <tr>
+          <th><label for="message">Message</label></th>
+          <td><textarea id="message" name="message"></textarea></td>
+        </tr>
+        <tr>
+          <td colspan="2" style="text-align: center">
+            <input type="submit" value="Register" />
+            <input type="reset" value="Clear" />
+          </td>
+        </tr>
+      </table>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Study Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --bg:#0a101c; --card:#121b2e; --line:#2c3f63; --text:#eef4ff; --muted:#9bb0d0;
+    --accent:#45d6d8; --gold:#ffd166;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;padding:1.5rem 1.1rem 3rem;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:radial-gradient(90% 60% at 20% 0%,#10243a,#070d17 70%);
+    color:var(--text);
+  }
+  .wrap{max-width:960px;margin:0 auto}
+  header{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:1.2rem}
+  h1{margin:0;font-size:clamp(1.7rem,5vw,2.4rem)}
+  .sub{color:var(--muted);margin:.2rem 0 0;font-size:.95rem}
+  .tools{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem}
+  input[type=search]{
+    flex:1;min-width:180px;background:#0e1729;border:1px solid var(--line);
+    color:var(--text);border-radius:999px;padding:.65rem 1.1rem;font-size:1rem;outline:none;
+  }
+  input[type=search]:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(69,214,216,.2)}
+  .btn{
+    background:#182542;color:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:.6rem 1rem;cursor:pointer;font-size:.95rem;
+  }
+  .btn:hover{border-color:var(--accent)}
+  .crumb{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem;font-size:.95rem}
+  .crumb a{color:var(--accent);text-decoration:none;cursor:pointer}
+  .crumb span{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:.9rem}
+  .card{
+    display:flex;flex-direction:column;text-decoration:none;color:var(--text);
+    background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+    padding:1.1rem;min-height:118px;transition:.14s;cursor:pointer;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 0 24px rgba(69,214,216,.2)}
+  .ico{font-size:1.9rem;margin-bottom:.4rem;line-height:1}
+  .name{font-weight:700;font-size:1.05rem;word-break:break-word;line-height:1.25}
+  .meta{color:var(--muted);font-size:.83rem;margin-top:auto;padding-top:.45rem}
+  .list{display:grid;gap:.55rem}
+  .row{
+    display:flex;align-items:center;gap:.85rem;text-decoration:none;color:var(--text);
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem;
+    transition:.12s;
+  }
+  .row:hover{border-color:var(--accent);transform:translateX(3px)}
+  .row .ico{font-size:1.55rem;margin:0;width:2rem;text-align:center;flex:none}
+  .row .info{flex:1;min-width:0}
+  .row .fname{font-weight:650;word-break:break-word}
+  .row .fmeta{color:var(--muted);font-size:.82rem;margin-top:.15rem}
+  .badge{
+    font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;
+    background:#1e2f52;color:#bcd2ff;border-radius:999px;padding:.22rem .55rem;flex:none;
+  }
+  .err{background:#351622;border:1px solid #a33;border-radius:12px;padding:1rem;margin-top:1rem;color:#ffd7dc}
+  .note{color:var(--muted);font-size:.9rem;margin-top:1rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1 id="title">📚 Study Hub</h1>
+      <p class="sub" id="subtitle">All subjects, PDFs, sheets &amp; HTML tools</p>
+    </div>
+    <button class="btn" id="refresh">Refresh</button>
+  </header>
+
+  <div class="crumb" id="crumb"></div>
+
+  <div class="tools">
+    <input id="search" type="search" placeholder="Search subjects or files…">
+  </div>
+
+  <div id="content" class="grid"></div>
+  <div id="err" class="err" hidden></div>
+  <p class="note" id="note">Loading…</p>
+</div>
+
+<script>
+// Auto-detects owner + repo from the github.io URL.
+// Works for https://kleinhax0r.github.io/study/ or any repo name.
+const host = location.hostname;
+const partsUrl = location.pathname.split("/").filter(Boolean);
+const owner = host.endsWith(".github.io") ? host.split(".")[0] : "kleinhax0r";
+const repo = partsUrl[0] || "study";
+
+const API_ROOT = "https://api.github.com/repos/" + owner + "/" + repo + "/contents";
+
+let currentPath = "";
+let itemsCache = {};
+
+const content = document.getElementById("content");
+const errBox = document.getElementById("err");
+const note = document.getElementById("note");
+const search = document.getElementById("search");
+const crumb = document.getElementById("crumb");
+const titleEl = document.getElementById("title");
+const subEl = document.getElementById("subtitle");
+
+function encodePath(path){
+  return path.split("/").filter(Boolean).map(encodeURIComponent).join("/");
+}
+
+function fileUrl(itemPath){
+  return new URL("./" + encodePath(itemPath), location.href.split("#")[0]).href;
+}
+
+function iconFolder(name){
+  const n = name.toLowerCase();
+  if(n.includes("antenna")) return "📡";
+  if(n.includes("digital")) return "🔌";
+  if(n.includes("french")) return "🇫🇷";
+  if(n.includes("lab")) return "🧪";
+  if(n.includes("microwave")) return "📶";
+  if(n.includes("security") || n.includes("wlan")) return "🔐";
+  if(n.includes("network")) return "🌐";
+  if(n.includes("opto")) return "💡";
+  if(n.includes("transmission")) return "⚡";
+  if(n.includes("vhdl")) return "⚙️";
+  if(n.includes("web")) return "💻";
+  return "📁";
+}
+
+function iconFile(name){
+  const n = name.toLowerCase();
+  if(n.endsWith(".pdf")) return "📕";
+  if(/\.(xlsx|xls|csv|ods)$/.test(n)) return "📊";
+  if(/\.(html?|htm)$/.test(n)) return "🌐";
+  if(/\.(docx?|rtf|txt|md)$/.test(n)) return "📝";
+  if(/\.(pptx?|key)$/.test(n)) return "📽️";
+  if(/\.(png|jpe?g|webp|gif|svg)$/.test(n)) return "🖼️";
+  if(/\.(zip|rar|7z)$/.test(n)) return "📦";
+  return "📄";
+}
+
+function badgeFor(name, isDir){
+  if(isDir) return "folder";
+  const i = name.lastIndexOf(".");
+  if(i < 0) return "file";
+  const ext = name.slice(i + 1).toLowerCase();
+  return ext.length <= 5 ? ext : "file";
+}
+
+function prettyName(name){
+  return name.replace(/[-_]+/g, " ");
+}
+
+function sizeStr(b){
+  if(b == null) return "";
+  if(b < 1024) return b + " B";
+  if(b < 1024 * 1024) return (b / 1024).toFixed(1) + " KB";
+  return (b / 1024 / 1024).toFixed(1) + " MB";
+}
+
+function renderCrumb(){
+  crumb.innerHTML = "";
+  const home = document.createElement("a");
+  home.textContent = "🏠 Study Hub";
+  home.onclick = () => loadFolder("");
+  crumb.appendChild(home);
+
+  if(currentPath){
+    const segs = currentPath.split("/");
+    let built = "";
+    segs.forEach(seg => {
+      built = built ? built + "/" + seg : seg;
+      const sep = document.createElement("span");
+      sep.textContent = "/";
+      crumb.appendChild(sep);
+      const a = document.createElement("a");
+      a.textContent = seg;
+      a.onclick = () => loadFolder(built);
+      crumb.appendChild(a);
+    });
+  }
+}
+
+function draw(items){
+  const q = search.value.trim().toLowerCase();
+  const filtered = items.filter(x => x.name.toLowerCase().includes(q));
+
+  content.className = currentPath ? "list" : "grid";
+  content.innerHTML = "";
+
+  if(!filtered.length){
+    note.textContent = q ? "No matches." : "This folder is empty.";
+    return;
+  }
+  note.textContent = "";
+
+  filtered.forEach(item => {
+    const isDir = item.type === "dir";
+    const fullPath = currentPath ? currentPath + "/" + item.name : item.name;
+
+    if(isDir){
+      const a = document.createElement("a");
+      a.className = "card";
+      a.onclick = () => loadFolder(fullPath);
+      a.innerHTML = `
+        <div class="ico">${iconFolder(item.name)}</div>
+        <div class="name">${prettyName(item.name)}</div>
+        <div class="meta">Subject folder →</div>
+      `;
+      content.appendChild(a);
+    } else {
+      const a = document.createElement("a");
+      a.className = "row";
+      a.href = fileUrl(fullPath);
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.innerHTML = `
+        <span class="ico">${iconFile(item.name)}</span>
+        <div class="info">
+          <div class="fname">${prettyName(item.name.replace(/\.[^.]+$/, ""))}</div>
+          <div class="fmeta">${sizeStr(item.size)}</div>
+        </div>
+        <span class="badge">${badgeFor(item.name, false)}</span>
+      `;
+      content.appendChild(a);
+    }
+  });
+}
+
+async function loadFolder(path, force){
+  errBox.hidden = true;
+  currentPath = path;
+  search.value = "";
+  renderCrumb();
+
+  titleEl.textContent = path ? "📁 " + path.split("/").pop() : "📚 Study Hub";
+  subEl.textContent = path ? "Files inside this folder" : "All subjects, PDFs, sheets & HTML tools";
+
+  if(!force && itemsCache[path]){
+    draw(itemsCache[path]);
+    return;
+  }
+
+  note.textContent = "Loading…";
+  content.innerHTML = "";
+
+  try{
+    const url = API_ROOT + (path ? "/" + encodePath(path) : "");
+    const res = await fetch(url);
+    if(!res.ok) throw new Error("GitHub API " + res.status);
+    const data = await res.json();
+
+    const items = data
+      .filter(x => x.type === "dir" || x.type === "file")
+      .filter(x => x.name.toLowerCase() !== "index.html" && x.name.toLowerCase() !== "readme.md")
+      .sort((a,b) => {
+        if(a.type !== b.type) return a.type === "dir" ? -1 : 1;
+        return a.name.localeCompare(b.name);
+      });
+
+    itemsCache[path] = items;
+    draw(items);
+  } catch(e){
+    note.textContent = "";
+    errBox.hidden = false;
+    errBox.innerHTML = "Couldn’t load this folder.<br><small>" + e.message + "</small>";
+  }
+}
+
+search.addEventListener("input", () => {
+  if(itemsCache[currentPath]) draw(itemsCache[currentPath]);
+});
+
+document.getElementById("refresh").onclick = () => {
+  itemsCache = {};
+  loadFolder(currentPath, true);
+};
+
+loadFolder("");
+</script>
+</body>
+</html>

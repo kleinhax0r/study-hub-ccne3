@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Wimax Community Library — opening hours, events, and free membership for the Booktown neighbourhood."
+    />
+    <title>Wimax Community Library — Books, Events &amp; Free Membership</title>
+  </head>
+  <body>
+    <!-- Skip link: first focusable element, helps keyboard and screen-reader users -->
+    <a href="#main-content">Skip to content</a>
+
+    <header id="home">
+      <h1>Wimax Community Library</h1>
+      <p>
+        Books, board games, and a quiet corner — free for everyone in Booktown.
+      </p>
+
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#catalogue">Catalogue</a></li>
+          <li><a href="#events">Events</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- 1. ARTICLE: story, image, quote, inline semantics -->
+      <article id="about">
+        <h2>A library built by the neighbourhood</h2>
+
+        <p>
+          We opened our doors in <time datetime="2019-03-02">March 2019</time>,
+          after two years of fundraising, donated shelves, and a lot of very
+          heavy boxes. The building was a former post office; the reading room
+          still has the original wooden counter.
+        </p>
+
+        <p>
+          Every item is catalogued by
+          <abbr title="International Standard Book Number">ISBN</abbr>, and
+          membership is <mark>completely free</mark> for anyone who lives,
+          works, or studies in Booktown.
+        </p>
+
+        <figure>
+          <img
+            src="https://placehold.co/640x400/dfe8f5/1b2a41?text=Reading+Room"
+            alt="The reading room: long wooden tables under tall windows, with shelves of books along both walls."
+            width="640"
+            height="400"
+            loading="lazy"
+          />
+          <figcaption>
+            The reading room on a quiet Tuesday morning. Photo: Booktown
+            Archive.
+          </figcaption>
+        </figure>
+
+        <blockquote cite="https://example.com/booktown-interview">
+          <p>“A library is not a luxury but one of the necessities of life.”</p>
+        </blockquote>
+        <p>
+          — <cite>Henry Ward Beecher</cite>, quoted at our opening ceremony.
+        </p>
+      </article>
+
+      <!-- 2. SECTION: offers + nested list + definition list -->
+      <section id="catalogue">
+        <h2>What we offer</h2>
+
+        <ul>
+          <li>
+            Borrowing
+            <ul>
+              <li>Fiction and non-fiction books</li>
+              <li>Audiobooks and large-print editions</li>
+              <li>Board games and jigsaw puzzles</li>
+            </ul>
+          </li>
+          <li>Study spaces — desks, power sockets, and free Wi-Fi</li>
+          <li>Weekly events for children and adults</li>
+        </ul>
+
+        <h3>Library glossary</h3>
+        <dl>
+          <dt>Loan</dt>
+          <dd>A borrowed item, returned within three weeks.</dd>
+          <dt>Hold</dt>
+          <dd>A reservation placed on an item that is currently out.</dd>
+          <dt>Interlibrary loan</dt>
+          <dd>A book borrowed from another library on your behalf.</dd>
+        </dl>
+      </section>
+
+      <!-- 3. SECTION: table with caption, thead/tbody, scoped headers -->
+      <section id="hours">
+        <h2>Opening hours</h2>
+
+        <table border="1">
+          <caption>
+            Wimax Community Library opening hours, updated
+            <br />
+            <time datetime="2026-11-01">1 November 2026</time>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Day</th>
+              <th scope="col">Opens</th>
+              <th scope="col">Closes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Monday</th>
+              <td>09:00</td>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Tuesday</th>
+              <td>09:00</td>
+              <td>19:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Wednesday</th>
+              <td>09:00</td>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Thursday</th>
+              <td>09:00</td>
+              <td>19:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Friday</th>
+              <td>09:00</td>
+              <td>17:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Saturday</th>
+              <td>10:00</td>
+              <td>14:00</td>
+            </tr>
+            <tr>
+              <th scope="row">Sunday</th>
+              <td colspan="2">Closed</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 4. SECTION: details / summary disclosures -->
+      <section id="events">
+        <h2>Upcoming events</h2>
+
+        <details>
+          <summary>Story Time — Saturday, 21 November, 10:30</summary>
+          <p>
+            Picture books and songs for ages 2–5, in the children's corner. No
+            booking needed.
+          </p>
+        </details>
+
+        <details>
+          <summary>Book Clinic — Tuesday, 24 November, 18:00</summary>
+          <p>
+            Bring a book you couldn't finish and talk it through with other
+            readers. Tea provided.
+          </p>
+        </details>
+
+        <details>
+          <summary>Repair Café — Saturday, 28 November, 11:00</summary>
+          <p>
+            Volunteers fix small appliances and clothes. Free, first come first
+            served.
+          </p>
+        </details>
+      </section>
+
+      <!-- 5. SECTION: media, picture, progress/meter, inline SVG (bonus elements) -->
+      <section id="media">
+        <h2>Take a look around</h2>
+
+        <video
+          controls
+          width="480"
+          poster="https://placehold.co/480x270/1b2a41/ffffff?text=Library+Tour"
+        >
+          <!-- Media files are placeholders: swap in your own mp4/webm/vtt -->
+          <source src="media/library-tour.mp4" type="video/mp4" />
+          <source src="media/library-tour.webm" type="video/webm" />
+          <track
+            kind="captions"
+            src="media/library-tour.en.vtt"
+            srclang="en"
+            label="English"
+            default
+          />
+          Sorry, your browser can't play this video. You can
+          <a href="#contact">ask us for a guided tour</a> instead.
+        </video>
+
+        <h3>Our reading room</h3>
+        <picture>
+          <source
+            media="(min-width: 700px)"
+            srcset="
+              https://placehold.co/900x400/dfe8f5/1b2a41?text=Reading+Room+wide
+            "
+          />
+          <img
+            src="https://placehold.co/420x300/dfe8f5/1b2a41?text=Reading+Room"
+            alt="Wide view of the reading room, with shelves on both sides and a row of desks in the middle."
+            width="420"
+            height="300"
+            loading="lazy"
+          />
+        </picture>
+
+        <h3>Restocking progress</h3>
+        <p>
+          <label for="shelf">Shelves restocked this week</label>
+          <progress id="shelf" max="100" value="72">72%</progress>
+        </p>
+        <p>
+          <label for="noise">Quiet-room noise level</label>
+          <meter
+            id="noise"
+            min="0"
+            max="10"
+            low="3"
+            high="7"
+            optimum="1"
+            value="2"
+          >
+            2 out of 10
+          </meter>
+        </p>
+
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 120 60"
+          width="120"
+          height="60"
+          role="img"
+          aria-labelledby="book-icon-title"
+        >
+          <title id="book-icon-title">
+            An open book drawn with simple shapes
+          </title>
+          <rect
+            x="5"
+            y="10"
+            width="50"
+            height="40"
+            fill="#dfe8f5"
+            stroke="#1b2a41"
+            stroke-width="2"
+          />
+          <rect
+            x="65"
+            y="10"
+            width="50"
+            height="40"
+            fill="#dfe8f5"
+            stroke="#1b2a41"
+            stroke-width="2"
+          />
+          <line
+            x1="60"
+            y1="10"
+            x2="60"
+            y2="50"
+            stroke="#1b2a41"
+            stroke-width="2"
+          />
+        </svg>
+      </section>
+
+      <!-- 6. SECTION: membership form -->
+      <section id="contact">
+        <h2>Become a member</h2>
+        <p>
+          Membership is free and takes about two minutes. Bring proof of address
+          to your first visit.
+        </p>
+
+        <form action="#" method="post">
+          <fieldset>
+            <legend>Your details</legend>
+
+            <p>
+              <label for="name">Full name</label><br />
+              <input
+                type="text"
+                id="name"
+                name="name"
+                autocomplete="name"
+                placeholder="Ada Lovelace"
+                required
+              />
+            </p>
+
+            <p>
+              <label for="email">Email address</label><br />
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autocomplete="email"
+                placeholder="ada@example.com"
+                required
+              />
+            </p>
+
+            <p>
+              <label for="phone">Phone number</label><br />
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                autocomplete="tel"
+                placeholder="+1 555 0100"
+                pattern="[0-9+() -]{7,}"
+              />
+            </p>
+
+            <p>
+              <label for="birthday">Date of birth</label><br />
+              <input
+                type="date"
+                id="birthday"
+                name="birthday"
+                min="1900-01-01"
+                max="2026-12-31"
+              />
+            </p>
+
+            <p>
+              <label for="books">Books you'd like to borrow each month</label
+              ><br />
+              <input
+                type="number"
+                id="books"
+                name="books"
+                min="1"
+                max="20"
+                step="1"
+                value="4"
+              />
+            </p>
+
+            <p>
+              <label for="branch">Preferred branch</label><br />
+              <input
+                id="branch"
+                name="branch"
+                list="branch-list"
+                placeholder="Start typing a branch name"
+              />
+              <datalist id="branch-list">
+                <option value="Central Library (Shelf Street)"></option>
+                <option value="Eastside Branch"></option>
+                <option value="Mobile Library Van"></option>
+              </datalist>
+            </p>
+
+            <p>
+              <label for="genre">Favourite genre</label><br />
+              <select id="genre" name="genre">
+                <option value="">Choose one…</option>
+                <optgroup label="Fiction">
+                  <option value="mystery">Mystery</option>
+                  <option value="science-fiction">Science fiction</option>
+                  <option value="historical">Historical fiction</option>
+                </optgroup>
+                <optgroup label="Non-fiction">
+                  <option value="history">History</option>
+                  <option value="science">Popular science</option>
+                  <option value="biography">Biography</option>
+                </optgroup>
+              </select>
+            </p>
+
+            <fieldset>
+              <legend>How should we contact you?</legend>
+              <input
+                type="radio"
+                id="contact-email"
+                name="contact"
+                value="email"
+                checked
+              />
+              <label for="contact-email">Email</label>
+              <input
+                type="radio"
+                id="contact-phone"
+                name="contact"
+                value="phone"
+              />
+              <label for="contact-phone">Phone</label>
+            </fieldset>
+
+            <p>
+              <input
+                type="checkbox"
+                id="newsletter"
+                name="newsletter"
+                checked
+              />
+              <label for="newsletter">Send me the monthly newsletter</label>
+            </p>
+
+            <p>
+              <input type="checkbox" id="terms" name="terms" required />
+              <label for="terms"
+                >I agree to the library rules and loan periods</label
+              >
+            </p>
+
+            <p>
+              <label for="message">Anything we should know?</label><br />
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                cols="40"
+                placeholder="Access needs, reading interests, or a note for the librarian…"
+              ></textarea>
+            </p>
+
+            <button type="submit">Join the library</button>
+          </fieldset>
+        </form>
+
+        <!-- Closed by default; would be opened with JS in the real site -->
+        <dialog>
+          <h2>Membership confirmed</h2>
+          <p>
+            This is a demo dialog. It stays hidden until something opens it.
+          </p>
+        </dialog>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>Wimax Community Library</strong></p>
+      <address>
+        12 Shelf Street, Booktown<br />
+        <a href="mailto:hello@wimaxlibrary.example"
+          >hello@wimaxlibrary.example</a
+        ><br />
+        <a href="tel:+15550100">+1 555 0100</a>
+      </address>
+      <p>
+        <small
+          >&copy; 2026 Wimax Community Library. Built with HTML only.</small
+        >
+      </p>
+    </footer>
+  </body>
+</html>
