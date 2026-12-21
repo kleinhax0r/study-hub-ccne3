@@ -1,0 +1,209 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Lab Report</title><style>
+@page { size: A4; margin: 15mm 13mm; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1a1a1a; }
+h1 { font-size: 19pt; border-bottom: 2px solid #333; padding-bottom: 4px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; margin-top: 20px; border-bottom: 1px solid #bbb; padding-bottom: 2px; }
+h3 { font-size: 11.5pt; margin-top: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 14px; font-size: 9pt; page-break-inside: avoid; }
+th, td { border: 1px solid #888; padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: #ececec; }
+img { max-width: 100%; height: auto; display: block; margin: 6px auto 14px; border: 1px solid #bbb; page-break-inside: avoid; }
+code { background: #f2f2f2; padding: 0 3px; font-family: Consolas, monospace; font-size: 9.5pt; }
+hr { border: none; border-top: 1px solid #ccc; margin: 18px 0; }
+p { margin: 5px 0; }
+li { margin: 2px 0; }
+</style></head><body>
+<h1>Lab 1-2: Sharing Files and Folders over a Windows Workgroup Network</h1>
+<h2>Platform: Windows Server 2025</h2>
+<p><strong>Student:</strong> Mohammed Rammal<br><strong>Course / Module:</strong> Network Administration<br><strong>Date:</strong> 20 December 2026<br><strong>File server:</strong> HAX0R<br><strong>Share:</strong> <code>\\HAX0R\Accounts share</code></p>
+<hr>
+<h2>1. Aim</h2>
+<p>To configure a shared folder on a Windows Server 2025 machine that is a member of a<br>workgroup, secure it with NTFS permissions for different groups of users, and access the<br>share over the network using different accounts.</p>
+<h2>2. Scenario</h2>
+<p>The Accounts Receivable files must be available to:</p>
+<table><thead><tr><th>User / group</th><th>Required access</th></tr></thead><tbody>
+<tr><td>Accounting staff (group <strong>Accounting</strong>)</td><td>Read, edit, delete and create files</td></tr>
+<tr><td>Sales staff (group <strong>Sales</strong>)</td><td>Read files only</td></tr>
+<tr><td>Jane Smith (<strong>jsmith</strong>)</td><td>Full control, including changing permissions</td></tr>
+<tr><td>Everyone else</td><td>No access</td></tr>
+</tbody></table>
+<h2>3. Environment</h2>
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
+<tr><td>Server OS</td><td>Windows Server 2025 Datacenter Evaluation, build 26100</td></tr>
+<tr><td>Server name</td><td>HAX0R</td></tr>
+<tr><td>Workgroup</td><td>WORKGROUP</td></tr>
+<tr><td>Server IP</td><td>192.168.212.129 (DHCP)</td></tr>
+<tr><td>Client used for network access</td><td>HAX0R itself, connecting to <code>\\HAX0R</code> over SMB</td></tr>
+<tr><td>Folder shared</td><td>C:\Accounts share</td></tr>
+<tr><td>Hypervisor</td><td>VMware Workstation</td></tr>
+</tbody></table>
+<p><strong>Figure 1 – Server identity in Server Manager</strong></p>
+<img src="lab1-2-images/01-server-manager-local-server.png" alt="Server Manager Local Server">
+<p><strong>Figure 2 – Operating system information (<code>systeminfo</code>)</strong></p>
+<img src="lab1-2-images/02-systeminfo-identity.png" alt="systeminfo identity">
+<p><strong>Figure 3 – Workgroup and network configuration</strong></p>
+<img src="lab1-2-images/03-systeminfo-network.png" alt="systeminfo network">
+<p>The server is a *Standalone Server* in the <strong>WORKGROUP</strong>, with logon server <code>\\HAX0R</code><br>and a single Ethernet adapter (<code>Ethernet0</code>) using an address obtained by DHCP.</p>
+<hr>
+<h2>4. Procedure</h2>
+<h3>Part A – Creating local users and groups</h3>
+<p>Because there is no Active Directory domain, all users and groups were created as local<br>objects on HAX0R.</p>
+<ol>
+<li>Opened <strong>Computer Management</strong> (<code>compmgmt.msc</code>) → <strong>System Tools → Local Users and Groups</strong>.</li>
+<li>Created the users <code>acct1</code> (full name *accountant*), <code>sales1</code> and <code>jsmith</code> (full name *Jane Smith*).</li>
+<li>Created the local groups <strong>Accounting</strong> (member: <code>acct1</code>) and <strong>Sales</strong> (member: <code>sales1</code>).</li>
+</ol>
+<p><code>jsmith</code> was intentionally not added to either group so that her Full Control<br>permission is granted explicitly to her account.</p>
+<p><strong>Figure 4 – Creating the <code>acct1</code> user</strong></p>
+<img src="lab1-2-images/04-new-user-acct1.png" alt="New User acct1">
+<p><strong>Figure 5 – Local user accounts</strong></p>
+<img src="lab1-2-images/05-local-users.png" alt="Local users">
+<p><strong>Figure 6 – Local groups, including the custom Accounting and Sales groups</strong></p>
+<img src="lab1-2-images/06-local-groups.png" alt="Local groups">
+<h3>Part B – Setting NTFS permissions before sharing</h3>
+<ol>
+<li>Created the folder <code>C:\Accounts share</code> and added test files (<code>test2</code>, <code>testtest</code>).</li>
+</ol>
+<p><strong>Figure 7 – The folder to be shared</strong></p>
+<img src="lab1-2-images/07-folder-contents.png" alt="Folder contents">
+<ol>
+<li>Right-clicked the folder → <strong>Properties → Security</strong>. By default the permissions were</li>
+</ol>
+<p>inherited from <code>C:\</code> (SYSTEM, Administrators, Users, CREATOR OWNER).</p>
+<p><strong>Figure 8 – Default inherited permissions on the Security tab</strong></p>
+<img src="lab1-2-images/08-ntfs-inherited-security-tab.png" alt="Inherited security tab">
+<p><strong>Figure 9 – Advanced Security Settings, all entries inherited from C:\</strong></p>
+<img src="lab1-2-images/09-advanced-inherited.png" alt="Advanced inherited">
+<ol>
+<li>Clicked <strong>Disable inheritance → Convert inherited permissions into explicit permissions</strong>.</li>
+</ol>
+<p><strong>Figure 10 – Inheritance disabled; entries are now explicit</strong></p>
+<img src="lab1-2-images/10-advanced-inheritance-disabled.png" alt="Inheritance disabled">
+<ol>
+<li>Removed the inherited <strong>Users</strong> entry and added the required principals:</li>
+</ol>
+<table><thead><tr><th>Principal</th><th>Permission</th></tr></thead><tbody>
+<tr><td>Accounting (HAX0R\Accounting)</td><td>Modify</td></tr>
+<tr><td>Sales (HAX0R\Sales)</td><td>Read &amp; execute</td></tr>
+<tr><td>Jane Smith (HAX0R\jsmith)</td><td>Full Control</td></tr>
+<tr><td>CREATOR OWNER</td><td>Full Control (subfolders/files only)</td></tr>
+<tr><td>SYSTEM</td><td>Full Control</td></tr>
+</tbody></table>
+<p><strong>Figure 11 – Final NTFS permissions (Jane Smith selected, Full control allowed)</strong></p>
+<img src="lab1-2-images/11-ntfs-final-permissions.png" alt="NTFS final">
+<h3>Part C – Sharing the folder and setting share permissions</h3>
+<ol>
+<li>Opened the folder's <strong>Sharing</strong> tab – initially the folder was <strong>Not Shared</strong>.</li>
+</ol>
+<p><strong>Figure 12 – Sharing tab before sharing</strong></p>
+<img src="lab1-2-images/12-sharing-tab-before.png" alt="Sharing before">
+<ol>
+<li>Used <strong>Advanced Sharing</strong> → ticked <strong>Share this folder</strong> (share name <code>Accounts share</code>).</li>
+<li>Opened <strong>Permissions</strong>, removed <strong>Everyone</strong> and granted <strong>Authenticated Users – Full Control</strong>.</li>
+</ol>
+<p><strong>Figure 13 – Share permissions: Authenticated Users has Full Control</strong></p>
+<img src="lab1-2-images/13-share-permissions.png" alt="Share permissions">
+<p>Share permissions only act as a network-level gate; the precise per-user restrictions<br>are enforced by the NTFS permissions set in Part B.</p>
+<h3>Part D – Enabling network discovery and file sharing</h3>
+<p>The network profile was set to <strong>Private</strong>, and under <strong>Advanced sharing settings</strong><br>both <strong>Network discovery</strong> and <strong>File and printer sharing</strong> were turned on.</p>
+<p><strong>Figure 14 – Network discovery and file and printer sharing enabled</strong></p>
+<img src="lab1-2-images/14-network-discovery.png" alt="Network discovery">
+<h3>Part E – Accessing the share with different accounts</h3>
+<p>A network drive was mapped to <code>\\HAX0R\Accounts share</code> and Windows requested<br>credentials:</p>
+<p><strong>Figure 15 – Credential prompt when connecting to HAX0R</strong></p>
+<img src="lab1-2-images/15-credential-prompt.png" alt="Credential prompt">
+<table><thead><tr><th>Account</th><th>Figure</th></tr></thead><tbody>
+<tr><td>HAX0R\acct1</td><td>Figures 16–17</td></tr>
+<tr><td>HAX0R\sales1</td><td>Figures 18–19</td></tr>
+<tr><td>HAX0R\jsmith</td><td>Figures 20–21</td></tr>
+</tbody></table>
+<p><strong>Figure 16 – Connecting as HAX0R\acct1</strong></p>
+<img src="lab1-2-images/16-acct1-login.png" alt="acct1 login">
+<p><strong>Figure 17 – acct1 created the folder "made by acct1"</strong></p>
+<img src="lab1-2-images/17-acct1-create.png" alt="acct1 create">
+<p><strong>Figure 18 – Connecting as HAX0R\sales1</strong></p>
+<img src="lab1-2-images/18-sales1-login.png" alt="sales1 login">
+<p><strong>Figure 19 – sales1 was denied write access ("Destination Folder Access Denied")</strong></p>
+<img src="lab1-2-images/19-sales1-denied.png" alt="sales1 denied">
+<p><strong>Figure 20 – Connecting as HAX0R\jsmith</strong></p>
+<img src="lab1-2-images/20-jsmith-login.png" alt="jsmith login">
+<p><strong>Figure 21 – jsmith created the folder "created by jsmith"</strong></p>
+<img src="lab1-2-images/21-jsmith-create.png" alt="jsmith create">
+<hr>
+<h2>5. Results</h2>
+<table><thead><tr><th>Test</th><th>Account</th><th>Action</th><th>Expected</th><th>Observed</th></tr></thead><tbody>
+<tr><td>1</td><td>HAX0R\acct1</td><td>Create a folder in the share</td><td>Allowed</td><td><strong>PASS</strong> – "made by acct1" created</td></tr>
+<tr><td>2</td><td>HAX0R\sales1</td><td>Open and read files</td><td>Allowed</td><td><strong>PASS</strong> – files visible</td></tr>
+<tr><td>3</td><td>HAX0R\sales1</td><td>Create a folder</td><td>Denied</td><td><strong>PASS</strong> – "Destination Folder Access Denied"</td></tr>
+<tr><td>4</td><td>HAX0R\jsmith</td><td>Create a folder</td><td>Allowed</td><td><strong>PASS</strong> – "created by jsmith" created</td></tr>
+<tr><td>5</td><td>Any account</td><td>Connect to the share</td><td>Credentials required</td><td><strong>PASS</strong> – Windows Security prompt shown</td></tr>
+</tbody></table>
+<p>The results match the design: Accounting has Modify, Sales is limited to reading, and<br>Jane Smith has Full Control.</p>
+<hr>
+<h2>6. Discussion</h2>
+<ul>
+<li><strong>Two permission layers.</strong> Share permissions (network access only) and NTFS</li>
+</ul>
+<p>permissions (local and network access) both apply to a network connection. The<br>effective permission is the *most restrictive* combination of the two.</p>
+<ul>
+<li><strong>Inheritance.</strong> The folder initially inherited its ACL from <code>C:\</code>. Disabling</li>
+</ul>
+<p>inheritance and converting the entries to explicit permissions was necessary before<br>the custom permissions could be applied cleanly.</p>
+<ul>
+<li><strong>Workgroup authentication.</strong> Without a domain, the client must supply the</li>
+</ul>
+<p>credentials of an account that exists locally on the server, written as<br><code>SERVERNAME\username</code> (e.g. <code>HAX0R\acct1</code>).</p>
+<ul>
+<li><strong>Explicit permissions are additive.</strong> A user's access is the combination of</li>
+</ul>
+<p>permissions granted to the account and to every group it belongs to, unless an<br>explicit <strong>Deny</strong> is present – Deny always overrides Allow, so Deny should be avoided.</p>
+<ul>
+<li><strong>Credential caching.</strong> "Remember my credentials" was left unticked, so every new</li>
+</ul>
+<p>connection prompted for a password again. In practice, Windows reuses an existing<br>session to the same server, which can make a later user appear to inherit an earlier<br>user's rights if the old connection is not cleared (<code>net use * /delete /y</code>).</p>
+<ul>
+<li><strong>Least privilege.</strong> Only the manager received Full Control; staff only received what</li>
+</ul>
+<p>their role needs (Modify or Read &amp; execute).</p>
+<p><strong>Limitations observed</strong></p>
+<ul>
+<li>The local administrator account *Mohamed_Hax0r* still has Full Control on the folder.</li>
+</ul>
+<p>This is expected, since an administrator can always take ownership, but it means the<br>folder is never completely inaccessible to admins.</p>
+<ul>
+<li>The server address was obtained by DHCP. A static IP is recommended in a client/server</li>
+</ul>
+<p>lab so the UNC path stays valid.</p>
+<ul>
+<li>The network tests were performed from the server itself connecting to <code>\\HAX0R</code>, so no</li>
+</ul>
+<p>separate client machine was involved.</p>
+<hr>
+<h2>7. Conclusion</h2>
+<p>The <code>Accounts share</code> folder was successfully shared and secured on Windows Server 2025<br>in a workgroup environment. The tests confirmed that members of Accounting could modify<br>the share, members of Sales could only read it, and Jane Smith had full control, while<br>unauthenticated access was refused. The lab demonstrates that NTFS permissions provide<br>the fine-grained control and share permissions act as an outer limit, with the most<br>restrictive setting determining the final access.</p>
+<hr>
+<h2>Appendix – Figure index</h2>
+<table><thead><tr><th>Figure</th><th>File</th><th>Description</th></tr></thead><tbody>
+<tr><td>1</td><td>01-server-manager-local-server.png</td><td>Server Manager: HAX0R, WORKGROUP, Server 2025</td></tr>
+<tr><td>2</td><td>02-systeminfo-identity.png</td><td><code>systeminfo</code>: OS name and version</td></tr>
+<tr><td>3</td><td>03-systeminfo-network.png</td><td><code>systeminfo</code>: workgroup, logon server, IP</td></tr>
+<tr><td>4</td><td>04-new-user-acct1.png</td><td>New User dialog for acct1</td></tr>
+<tr><td>5</td><td>05-local-users.png</td><td>Local users list</td></tr>
+<tr><td>6</td><td>06-local-groups.png</td><td>Local groups incl. Accounting and Sales</td></tr>
+<tr><td>7</td><td>07-folder-contents.png</td><td>Contents of C:\Accounts share</td></tr>
+<tr><td>8</td><td>08-ntfs-inherited-security-tab.png</td><td>Security tab with inherited permissions</td></tr>
+<tr><td>9</td><td>09-advanced-inherited.png</td><td>Advanced dialog, entries inherited from C:\</td></tr>
+<tr><td>10</td><td>10-advanced-inheritance-disabled.png</td><td>Inheritance disabled</td></tr>
+<tr><td>11</td><td>11-ntfs-final-permissions.png</td><td>Final NTFS permissions</td></tr>
+<tr><td>12</td><td>12-sharing-tab-before.png</td><td>Sharing tab before sharing</td></tr>
+<tr><td>13</td><td>13-share-permissions.png</td><td>Share permissions (Authenticated Users)</td></tr>
+<tr><td>14</td><td>14-network-discovery.png</td><td>Discovery and file sharing enabled</td></tr>
+<tr><td>15</td><td>15-credential-prompt.png</td><td>Credential prompt for HAX0R</td></tr>
+<tr><td>16</td><td>16-acct1-login.png</td><td>Logon as acct1</td></tr>
+<tr><td>17</td><td>17-acct1-create.png</td><td>acct1 creates a folder</td></tr>
+<tr><td>18</td><td>18-sales1-login.png</td><td>Logon as sales1</td></tr>
+<tr><td>19</td><td>19-sales1-denied.png</td><td>sales1 denied write access</td></tr>
+<tr><td>20</td><td>20-jsmith-login.png</td><td>Logon as jsmith</td></tr>
+<tr><td>21</td><td>21-jsmith-create.png</td><td>jsmith creates a folder</td></tr>
+</tbody></table>
+</body></html>

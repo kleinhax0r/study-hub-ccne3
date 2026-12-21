@@ -1,0 +1,298 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Lab Report</title><style>
+@page { size: A4; margin: 15mm 13mm; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1a1a1a; }
+h1 { font-size: 19pt; border-bottom: 2px solid #333; padding-bottom: 4px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; margin-top: 20px; border-bottom: 1px solid #bbb; padding-bottom: 2px; }
+h3 { font-size: 11.5pt; margin-top: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 14px; font-size: 9pt; page-break-inside: avoid; }
+th, td { border: 1px solid #888; padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: #ececec; }
+img { max-width: 100%; height: auto; display: block; margin: 6px auto 14px; border: 1px solid #bbb; page-break-inside: avoid; }
+img[src*="logo"] { width: 110px; border: none; margin: 0 auto 10px; }
+pre { background: #f6f6f6; border: 1px solid #ccc; padding: 8px 10px; font-family: Consolas, monospace; font-size: 8.5pt; white-space: pre-wrap; page-break-inside: avoid; }
+code { background: #f2f2f2; padding: 0 3px; font-family: Consolas, monospace; font-size: 9.5pt; }
+hr { border: none; border-top: 1px solid #ccc; margin: 18px 0; }
+p { margin: 5px 0; }
+li { margin: 2px 0; }
+</style></head><body>
+<img src="lab4-images/00-university-logo.png" alt="University logo">
+<h1>Lab 4: Creating and Configuring FTP Sites</h1>
+<p><strong>Student:</strong> Mohammed Rammal<br><strong>Course / Module:</strong> Network Administration<br><strong>Date:</strong> 20 December 2026<br><strong>Server:</strong> HAX0R<br><strong>Platform:</strong> Windows Server 2025 Datacenter Evaluation – IIS 10</p>
+<hr>
+<h2>1. Aim</h2>
+<p>To install the FTP Server role in IIS, create and configure FTP sites, control access with authentication, authorization and NTFS permissions, open the required firewall ports, verify logging, stop and start a site, and demonstrate FTP User Isolation.</p>
+<h2>2. Background</h2>
+<p>The original lab was written for IIS 6 on Windows Server 2003. The concepts are unchanged, but the interface and the client tools are different.</p>
+<table><thead><tr><th>Original lab (IIS 6 / Server 2003)</th><th>This lab (IIS 10 / Server 2025)</th></tr></thead><tbody>
+<tr><td>Add/Remove Windows Components → IIS → FTP Services</td><td>Server Manager → Add roles and features → Web Server (IIS) → FTP Server</td></tr>
+<tr><td>Separate <strong>FTP Sites</strong> node</td><td>FTP sites are listed under <strong>Sites</strong></td></tr>
+<tr><td>FTP Site Creation Wizard</td><td><strong>Add FTP Site</strong> wizard (no isolation page)</td></tr>
+<tr><td>FTP User Isolation page inside the wizard</td><td><strong>FTP User Isolation</strong> icon on the site</td></tr>
+<tr><td>Internet Explorer <code>ftp://</code></td><td>IE is removed and modern browsers dropped FTP support – the command-line <code>ftp.exe</code> client was used</td></tr>
+<tr><td><code>msftpsvc</code> service</td><td><code>ftpsvc</code> service</td></tr>
+<tr><td><code>iisftp.vbs</code> scripts</td><td>PowerShell <code>WebAdministration</code> module (<code>New-WebFtpSite</code>)</td></tr>
+</tbody></table>
+<h2>3. Environment</h2>
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
+<tr><td>Server</td><td>HAX0R, Windows Server 2025 Datacenter Evaluation</td></tr>
+<tr><td>IP address</td><td>192.168.212.129</td></tr>
+<tr><td>Workgroup</td><td>WORKGROUP</td></tr>
+<tr><td>IIS version</td><td>Internet Information Services 10</td></tr>
+<tr><td>FTP sites</td><td>Human Resources (<code>*:21</code>, <code>C:\HR</code>), Help and Support (<code>*:2121</code>, <code>C:\Support</code>), Staff (<code>*:2122</code>, <code>C:\Staff</code>)</td></tr>
+<tr><td>FTP accounts used</td><td>anonymous, <code>HAX0R\labuser3</code>, <code>HAX0R\jsmith</code></td></tr>
+<tr><td>Hypervisor</td><td>VMware Workstation</td></tr>
+</tbody></table>
+<hr>
+<h2>4. Procedure</h2>
+<h3>Part A – Installing IIS and the FTP Server role</h3>
+<ol>
+<li>Server Manager → <strong>Add roles and features</strong>.</li>
+<li>Installation type: <strong>Role-based or feature-based installation</strong>.</li>
+<li>Destination server: <strong>hax0r</strong>.</li>
+<li>Server role: <strong>Web Server (IIS)</strong>.</li>
+<li>On the role services page: <strong>FTP Server</strong> (FTP Extensibility, FTP Service), <strong>IIS Management Console</strong>, plus the default web server features.</li>
+<li>Clicked <strong>Install</strong>; the wizard reported *Installation succeeded on hax0r*.</li>
+</ol>
+<p><strong>Figure 1 – Selecting the installation type</strong></p>
+<img src="lab4-images/01-installation-type.png" alt="Installation type">
+<p><strong>Figure 2 – Destination server hax0r (192.168.212.129)</strong></p>
+<img src="lab4-images/02-destination-server.png" alt="Destination server">
+<p><strong>Figure 3 – Selecting the Web Server (IIS) role</strong></p>
+<img src="lab4-images/03-server-roles-iis.png" alt="Server roles">
+<p><strong>Figure 4 – Confirming FTP Server, FTP Extensibility, FTP Service and IIS Management Console</strong></p>
+<img src="lab4-images/04-confirm-ftp-install.png" alt="Confirm install">
+<p><strong>Figure 5 – Installation succeeded</strong></p>
+<img src="lab4-images/05-installation-succeeded.png" alt="Installation succeeded">
+<h3>Part B – Opening IIS Manager</h3>
+<p>Server Manager → <strong>Tools</strong> → <strong>Internet Information Services (IIS) Manager</strong>. The IIS 10 Start page and the server home page (with the FTP feature icons) were reviewed.</p>
+<p><strong>Figure 6 – Server Manager Tools menu</strong></p>
+<img src="lab4-images/06-server-manager-tools.png" alt="Tools menu">
+<p><strong>Figure 7 – IIS Manager Start page (IIS 10)</strong></p>
+<img src="lab4-images/07-iis-manager-start.png" alt="IIS start">
+<p><strong>Figure 8 – HAX0R Home page with the FTP features</strong></p>
+<img src="lab4-images/08-iis-home.png" alt="IIS home">
+<h3>Part C – Creating the Human Resources FTP site (GUI)</h3>
+<ol>
+<li><strong>Sites</strong> → right-click → <strong>Add FTP Site</strong>.</li>
+<li>FTP site name <code>Human Resources</code>, physical path <code>C:\HR</code>.</li>
+<li>Binding <strong>All Unassigned</strong>, port <strong>21</strong>; SSL settings were reviewed (*Allow SSL* shown in Figure 10, then changed to <strong>No SSL</strong> in Figure 11).</li>
+<li>Authentication: <strong>Anonymous</strong> and <strong>Basic</strong>; Authorization: <strong>All users</strong>, <strong>Read</strong>.</li>
+</ol>
+<p><strong>Figure 9 – Add FTP Site: Human Resources → C:\HR</strong></p>
+<img src="lab4-images/09-add-ftp-site-hr.png" alt="Add FTP site">
+<p><strong>Figure 10 – Binding and SSL settings (Allow SSL)</strong></p>
+<img src="lab4-images/10-binding-allow-ssl.png" alt="Binding allow SSL">
+<p><strong>Figure 11 – Binding and SSL settings (No SSL)</strong></p>
+<img src="lab4-images/11-binding-no-ssl.png" alt="Binding no SSL">
+<p><strong>Figure 12 – Anonymous + Basic authentication, All users, Read</strong></p>
+<img src="lab4-images/12-auth-anonymous-read.png" alt="Auth and authorization">
+<h3>Part D – Testing anonymous access</h3>
+<p>From the command prompt:</p>
+<pre><code>ftp 192.168.212.129
+User: anonymous
+Password: (any e-mail address)</code></pre>
+<p>The server answered <code>331 Anonymous access allowed</code> and <code>230 User logged in</code>. Inside the session, <code>pwd</code> showed the FTP root (<code>/</code>) and <code>dir</code> an empty directory.</p>
+<p><strong>Figure 13 – Connecting to the FTP server</strong></p>
+<img src="lab4-images/13-ftp-connect.png" alt="FTP connect">
+<p><strong>Figure 14 – Anonymous login accepted</strong></p>
+<img src="lab4-images/14-anonymous-login.png" alt="Anonymous login">
+<p><strong>Figure 15 – <code>pwd</code>: the session starts at the FTP root</strong></p>
+<img src="lab4-images/15-ftp-pwd-root.png" alt="pwd">
+<p><strong>Figure 16 – <code>dir</code>: empty root directory</strong></p>
+<img src="lab4-images/16-ftp-dir-empty.png" alt="dir empty">
+<h3>Part E – Creating the second site with a script</h3>
+<p><code>iisftp.vbs</code> from the old lab no longer exists, so the site was created with PowerShell:</p>
+<pre><code>Import-Module WebAdministration
+New-Item C:\Support -ItemType Directory -Force
+New-WebFtpSite -Name &quot;Help and Support&quot; -PhysicalPath C:\Support -Port 2121</code></pre>
+<p>The new site was created with <strong>ID 3</strong> and binding <code>ftp *:2121</code>.</p>
+<p><strong>Figure 17 – Creating Help and Support with PowerShell</strong></p>
+<img src="lab4-images/17-powershell-new-ftpsite.png" alt="PowerShell new site">
+<p><strong>Figure 18 – Both FTP sites in IIS Manager</strong></p>
+<img src="lab4-images/18-sites-list.png" alt="Sites list">
+<h3>Part F – NTFS and IIS authorization</h3>
+<p>The NTFS permissions of <code>C:\Support</code> were reviewed. The folder inherited the default entries (CREATOR OWNER, SYSTEM, Administrators, Users) and <strong>IUSR – Read &amp; execute</strong> was added, because anonymous FTP sessions run as IUSR.</p>
+<p>In IIS Manager the site was configured with:</p>
+<ul>
+<li><strong>FTP Authorization Rules:</strong> Allow All Users – Read</li>
+<li><strong>FTP Authentication:</strong> Anonymous and Basic enabled</li>
+</ul>
+<p><strong>Figure 19 – C:\Support Security tab (default inherited entries)</strong></p>
+<img src="lab4-images/19-support-security.png" alt="Support security">
+<p><strong>Figure 20 – IUSR granted Read &amp; execute</strong></p>
+<img src="lab4-images/20-iusr-read.png" alt="IUSR read">
+<p><strong>Figure 21 – FTP Authorization Rules: All Users – Read</strong></p>
+<img src="lab4-images/21-ftp-auth-rules-read.png" alt="Authorization rules">
+<p><strong>Figure 22 – FTP Authentication: Anonymous and Basic enabled</strong></p>
+<img src="lab4-images/22-ftp-authentication.png" alt="FTP authentication">
+<h3>Part G – Firewall configuration</h3>
+<p>Because Windows Firewall blocks FTP by default:</p>
+<ol>
+<li>An inbound rule was created for the non-standard control port 2121.</li>
+<li><strong>FTP Firewall Support</strong> was configured with the passive data port range <code>55000-55020</code> and the external address <code>192.168.212.129</code>.</li>
+<li>The passive range was opened in the firewall.</li>
+</ol>
+<p><strong>Figure 23 – Firewall rule for TCP 2121</strong></p>
+<img src="lab4-images/23-firewall-2121.png" alt="Firewall 2121">
+<p><strong>Figure 24 – IIS Manager home page before the firewall settings</strong></p>
+<img src="lab4-images/24-iis-home-2.png" alt="IIS home 2">
+<p><strong>Figure 25 – FTP Firewall Support: data channel ports 55000-55020, external IP 192.168.212.129</strong></p>
+<img src="lab4-images/25-ftp-firewall-support.png" alt="FTP firewall support">
+<p><strong>Figure 26 – Firewall rule for the passive data range</strong></p>
+<img src="lab4-images/26-firewall-passive.png" alt="Firewall passive">
+<p><strong>Figure 27 – Sites overview (Default Web Site, Help and Support, Human Resources)</strong></p>
+<img src="lab4-images/27-sites-list-2.png" alt="Sites list 2">
+<h3>Part H – Client tests and troubleshooting</h3>
+<p>A test file was created (<code>echo HR file &gt; C:\HR\hr.txt</code>) and the FTP server was contacted again. Three problems were found and solved:</p>
+<table><thead><tr><th>Problem</th><th>Cause</th><th>Solution</th></tr></thead><tbody>
+<tr><td><code>ftp localhost 2121</code> printed the usage text</td><td><code>ftp.exe</code> does not accept a port on the command line</td><td>Use <code>ftp</code>, then <code>open localhost 2121</code></td></tr>
+<tr><td><code>530 ... The user's password must be changed before signing in</code></td><td>The account was created with *User must change password at next logon* in Lab 3</td><td><code>net user labuser3 /logonpasswordchg:no</code></td></tr>
+<tr><td><code>534 Policy requires SSL</code> (on the 2121 site)</td><td>FTP SSL Settings set to *Require*</td><td>Set to *Allow SSL connections*</td></tr>
+</tbody></table>
+<p><strong>Figure 28 – C:\HR\hr.txt created and anonymous login on the HR site</strong></p>
+<img src="lab4-images/28-hr-txt-anonymous.png" alt="HR txt anonymous">
+<p><strong>Figure 29 – The port must be given with <code>open</code>, not on the command line</strong></p>
+<img src="lab4-images/29-ftp-port-syntax-error.png" alt="Port syntax error">
+<p><strong>Figure 30 – Login refused: password must be changed</strong></p>
+<img src="lab4-images/30-password-must-change.png" alt="Password must change">
+<p><strong>Figure 31 – Successful login as HAX0R\labuser3 after clearing the flag</strong></p>
+<img src="lab4-images/31-labuser3-login-success.png" alt="Login success">
+<p><strong>Figure 32 – Listing the HR directory (hr.txt) as an authenticated user</strong></p>
+<img src="lab4-images/32-dir-hr-txt.png" alt="Dir HR">
+<h3>Part I – Correcting permissions for upload</h3>
+<p>Listing worked, but the authenticated user had only *Read &amp; execute* on <code>C:\Support</code> (inherited). The user was granted the needed NTFS permission and a write authorization rule was added in IIS.</p>
+<p><strong>Figure 33 – Lab User (HAX0R\labuser3): Read &amp; execute only</strong></p>
+<img src="lab4-images/33-labuser-read-only.png" alt="Lab user read">
+<p><strong>Figure 34 – FTP Authorization Rules: All Users Read; labuser3 Read, Write</strong></p>
+<img src="lab4-images/34-auth-rules-labuser3-rw.png" alt="Auth rules labuser3">
+<h3>Part J – Uploading as labuser3</h3>
+<p><strong>Figure 35 – <code>dir</code> on port 2121 as labuser3 (hello.txt)</strong></p>
+<img src="lab4-images/35-dir-hello-2121.png" alt="Dir hello">
+<p><strong>Figure 36 – hello.txt in Explorer opened in Notepad</strong></p>
+<img src="lab4-images/36-hello-txt-explorer.png" alt="Hello explorer">
+<p><strong>Figure 37 – <code>put C:\Support\hello.txt uploaded-by-labuser3.txt</code> and the listing after upload</strong></p>
+<img src="lab4-images/37-put-upload.png" alt="Put upload">
+<p><strong>Figure 38 – uploaded-by-labuser3.txt in Explorer, content verified in Notepad</strong></p>
+<img src="lab4-images/38-upload-explorer.png" alt="Upload explorer">
+<h3>Part K – FTP logging</h3>
+<p>The FTP Logging settings were reviewed (W3C Extended, <code>C:\inetpub\logs\LogFiles</code>, daily rollover) and the log file of the Help and Support site was opened: <code>FTPSVC3\u_ex261220.log</code>. It contains the requests, including the failed <code>USER HAX0R\labuser3</code> attempt with status 534.</p>
+<p><strong>Figure 39 – FTP Logging settings</strong></p>
+<img src="lab4-images/39-ftp-logging.png" alt="FTP logging">
+<p><strong>Figure 40 – FTPSVC3 log file</strong></p>
+<img src="lab4-images/40-ftpsvc-log.png" alt="FTPSVC log">
+<h3>Part L – Stopping and starting the FTP site</h3>
+<p>Using the <strong>Manage FTP Site</strong> menu in the Actions pane: the site was stopped (Start available) and then started again (Stop available). The 2003 lab's <code>net stop msftpsvc</code> corresponds to <code>net stop ftpsvc</code> today.</p>
+<p><strong>Figure 41 – Site stopped: Start is available</strong></p>
+<img src="lab4-images/41-manage-ftp-site-start.png" alt="Manage FTP site start">
+<p><strong>Figure 42 – Site running: Stop is available</strong></p>
+<img src="lab4-images/42-manage-ftp-site-stop.png" alt="Manage FTP site stop">
+<h3>Part M – FTP User Isolation</h3>
+<p>A Staff FTP site was created on port 2122 with root <code>C:\Staff</code>, containing one subfolder per user (<code>labuser3</code>, <code>jsmith</code>) with one file each (<code>hey.txt</code>, <code>bye.txt</code>). The site was set to <strong>FTP User Isolation → Isolate users → User name directory</strong>, so each user should be restricted to <code>C:\Staff\&lt;username&gt;</code>.</p>
+<p><strong>Figure 43 – C:\Staff with the per-user folders</strong></p>
+<img src="lab4-images/43-staff-folders.png" alt="Staff folders">
+<p><strong>Figure 44 – C:\Staff permissions (Jane Smith and Lab User entries, Lab User selected)</strong></p>
+<img src="lab4-images/44-staff-permissions.png" alt="Staff permissions">
+<p><strong>Figure 45 – FTP User Isolation applied to the Staff site ("changes successfully saved")</strong></p>
+<img src="lab4-images/45-isolation-enabled.png" alt="Isolation enabled">
+<p><strong>Figure 46 – C:\Staff contents</strong></p>
+<img src="lab4-images/46-dir-staff.png" alt="Dir staff">
+<p><strong>Figure 47 – FTP User Isolation dialog</strong></p>
+<img src="lab4-images/47-isolation-dialog.png" alt="Isolation dialog">
+<p><strong>Figure 48 – Per-user folders and icacls output</strong></p>
+<img src="lab4-images/48-staff-acls.png" alt="Staff ACLs">
+<h3>Part N – Diagnosing the isolation logon</h3>
+<p>The isolated logon first failed with *"User cannot log in, home directory inaccessible – the system cannot find the path specified"*. The diagnosis showed that the site and the folders were correct but the inherited NTFS permissions were not (Figure 48: <code>jsmith</code> had Modify on labuser3's folder, while labuser3 had only Read on his own). To determine whether isolation itself was responsible, isolation was temporarily switched to *Do not isolate users → FTP root directory*, after which the logon succeeded.</p>
+<p><strong>Figure 49 – Isolation temporarily disabled for the diagnosis ("changes successfully saved")</strong></p>
+<img src="lab4-images/49-isolation-disabled-test.png" alt="Isolation disabled test">
+<p><strong>Figure 50 – Successful logon as HAX0R\labuser3 on port 2122</strong></p>
+<img src="lab4-images/50-login-after-fix.png" alt="Login after fix">
+<p><strong>Figure 51 – <code>dir labuser3</code>: hey.txt</strong></p>
+<img src="lab4-images/51-dir-labuser3.png" alt="Dir labuser3">
+<p><strong>Figure 52 – <code>dir jsmith</code>: bye.txt</strong></p>
+<img src="lab4-images/52-dir-jsmith.png" alt="Dir jsmith">
+<hr>
+<h2>5. Results</h2>
+<table><thead><tr><th>Test</th><th>Expected</th><th>Observed</th></tr></thead><tbody>
+<tr><td>IIS + FTP Server role installed</td><td>FTP features in IIS Manager</td><td><strong>PASS</strong> – Figures 4–5</td></tr>
+<tr><td>Human Resources FTP site</td><td>Bound to port 21, <code>C:\HR</code></td><td><strong>PASS</strong> – Figure 18</td></tr>
+<tr><td>Help and Support FTP site via PowerShell</td><td>New site on 2121, <code>C:\Support</code></td><td><strong>PASS</strong> – Figure 17</td></tr>
+<tr><td>Anonymous read access</td><td>Login and listing</td><td><strong>PASS</strong> – Figures 14–16, 28</td></tr>
+<tr><td>Basic authentication</td><td>Login as <code>HAX0R\labuser3</code></td><td><strong>PASS</strong> after clearing the "must change password" flag – Figures 30–31</td></tr>
+<tr><td>Upload as authenticated user</td><td>File transferred</td><td><strong>PASS</strong> – <code>uploaded-by-labuser3.txt</code> – Figures 37–38</td></tr>
+<tr><td>IIS authorization rules</td><td>Read for all, Read/Write for labuser3</td><td><strong>PASS</strong> – Figures 21, 34</td></tr>
+<tr><td>Firewall / passive data ports</td><td>Data channel works</td><td><strong>PASS</strong> – Figures 23, 25–26</td></tr>
+<tr><td>FTP logging</td><td>Log entries for the sessions</td><td><strong>PASS</strong> – Figure 40</td></tr>
+<tr><td>Stop / start site</td><td>Both actions available</td><td><strong>PASS</strong> – Figures 41–42</td></tr>
+<tr><td>FTP User Isolation</td><td>Users restricted to their own folder</td><td><strong>Configured</strong> (Figure 45); the final session was run with isolation temporarily disabled for diagnosis (Figure 49), so both folders were listed from one session (Figures 51–52)</td></tr>
+</tbody></table>
+<h2>6. Discussion</h2>
+<ul>
+<li><strong>Two different permission systems.</strong> IIS authorization rules decide what an FTP user may do through the FTP protocol (Read/Write), while NTFS decides what the Windows account can do on the files. The effective result is the most restrictive combination – the same principle as share vs NTFS permissions in Lab 1-2.</li>
+<li><strong>Anonymous access.</strong> Anonymous FTP sessions run under the IUSR account, so IUSR needs NTFS access to the site root, otherwise the login succeeds but listings fail.</li>
+<li><strong>Authentication is clear text.</strong> FTP sends the username and password unencrypted. IIS supports FTPS (FTP over SSL), and the modern alternative is SFTP through OpenSSH. Port 21/2121 should not be exposed to the Internet.</li>
+<li><strong>Firewall.</strong> Modern Windows Firewall blocks FTP by default; both the control port and the passive data port range must be allowed, which the old lab did not need to cover.</li>
+<li><strong>The "must change password" flag.</strong> An account created with this flag cannot log on through FTP, because FTP cannot perform an interactive password change. It was cleared with <code>net user labuser3 /logonpasswordchg:no</code>.</li>
+<li><strong>User Isolation.</strong> Isolation maps each user to <code>&lt;site root&gt;\&lt;username&gt;</code>. NTFS permissions must also be set per folder – inherited permissions from the root can silently give one user access to another user's directory (Figure 48). Isolation should be combined with explicit per-folder ACLs.</li>
+<li><strong>Workgroup limits.</strong> The third isolation mode (*using Active Directory*) needs a domain and cannot be demonstrated on a standalone server. Site separation by IP address is also limited here: with one IP, separate sites were created on separate ports instead.</li>
+<li><strong>Scripting.</strong> <code>iisftp.vbs</code> was removed with IIS 6; PowerShell's <code>WebAdministration</code> module is the modern equivalent.</li>
+</ul>
+<h2>7. Conclusion</h2>
+<p>The FTP service was installed on Windows Server 2025, three FTP sites were created (Human Resources on port 21, Help and Support on 2121, Staff on 2122), and access was controlled with anonymous/basic authentication, IIS authorization rules, NTFS permissions and firewall rules. Anonymous read, authenticated upload, logging and site stop/start were all verified. The troubleshooting showed how IIS, NTFS and account settings combine, and FTP User Isolation was configured and diagnosed as a final task.</p>
+<hr>
+<h2>Appendix – Figure index</h2>
+<table><thead><tr><th>Figure</th><th>File</th><th>Description</th></tr></thead><tbody>
+<tr><td>Logo</td><td>00-university-logo.png</td><td>University logo</td></tr>
+<tr><td>1</td><td>01-installation-type.png</td><td>Installation type</td></tr>
+<tr><td>2</td><td>02-destination-server.png</td><td>Destination server</td></tr>
+<tr><td>3</td><td>03-server-roles-iis.png</td><td>Web Server (IIS) role</td></tr>
+<tr><td>4</td><td>04-confirm-ftp-install.png</td><td>FTP Server features confirmed</td></tr>
+<tr><td>5</td><td>05-installation-succeeded.png</td><td>Installation succeeded</td></tr>
+<tr><td>6</td><td>06-server-manager-tools.png</td><td>Tools menu</td></tr>
+<tr><td>7</td><td>07-iis-manager-start.png</td><td>IIS Manager start page</td></tr>
+<tr><td>8</td><td>08-iis-home.png</td><td>HAX0R home page</td></tr>
+<tr><td>9</td><td>09-add-ftp-site-hr.png</td><td>Add FTP Site – Human Resources</td></tr>
+<tr><td>10</td><td>10-binding-allow-ssl.png</td><td>Binding – Allow SSL</td></tr>
+<tr><td>11</td><td>11-binding-no-ssl.png</td><td>Binding – No SSL</td></tr>
+<tr><td>12</td><td>12-auth-anonymous-read.png</td><td>Authentication/Authorization</td></tr>
+<tr><td>13</td><td>13-ftp-connect.png</td><td>FTP client connection</td></tr>
+<tr><td>14</td><td>14-anonymous-login.png</td><td>Anonymous login</td></tr>
+<tr><td>15</td><td>15-ftp-pwd-root.png</td><td>pwd /</td></tr>
+<tr><td>16</td><td>16-ftp-dir-empty.png</td><td>dir (empty)</td></tr>
+<tr><td>17</td><td>17-powershell-new-ftpsite.png</td><td>PowerShell New-WebFtpSite</td></tr>
+<tr><td>18</td><td>18-sites-list.png</td><td>Sites list</td></tr>
+<tr><td>19</td><td>19-support-security.png</td><td>C:\Support Security tab</td></tr>
+<tr><td>20</td><td>20-iusr-read.png</td><td>IUSR read</td></tr>
+<tr><td>21</td><td>21-ftp-auth-rules-read.png</td><td>Authorization rules</td></tr>
+<tr><td>22</td><td>22-ftp-authentication.png</td><td>FTP authentication</td></tr>
+<tr><td>23</td><td>23-firewall-2121.png</td><td>Firewall rule 2121</td></tr>
+<tr><td>24</td><td>24-iis-home-2.png</td><td>IIS home page</td></tr>
+<tr><td>25</td><td>25-ftp-firewall-support.png</td><td>FTP Firewall Support</td></tr>
+<tr><td>26</td><td>26-firewall-passive.png</td><td>Passive port rule</td></tr>
+<tr><td>27</td><td>27-sites-list-2.png</td><td>Sites overview</td></tr>
+<tr><td>28</td><td>28-hr-txt-anonymous.png</td><td>hr.txt + anonymous login</td></tr>
+<tr><td>29</td><td>29-ftp-port-syntax-error.png</td><td>ftp.exe usage text</td></tr>
+<tr><td>30</td><td>30-password-must-change.png</td><td>530 password must change</td></tr>
+<tr><td>31</td><td>31-labuser3-login-success.png</td><td>labuser3 login success</td></tr>
+<tr><td>32</td><td>32-dir-hr-txt.png</td><td>dir hr.txt</td></tr>
+<tr><td>33</td><td>33-labuser-read-only.png</td><td>Lab User read only</td></tr>
+<tr><td>34</td><td>34-auth-rules-labuser3-rw.png</td><td>labuser3 Read/Write rule</td></tr>
+<tr><td>35</td><td>35-dir-hello-2121.png</td><td>dir hello.txt</td></tr>
+<tr><td>36</td><td>36-hello-txt-explorer.png</td><td>hello.txt in Explorer</td></tr>
+<tr><td>37</td><td>37-put-upload.png</td><td>put upload</td></tr>
+<tr><td>38</td><td>38-upload-explorer.png</td><td>Uploaded file verified</td></tr>
+<tr><td>39</td><td>39-ftp-logging.png</td><td>FTP Logging settings</td></tr>
+<tr><td>40</td><td>40-ftpsvc-log.png</td><td>FTPSVC3 log</td></tr>
+<tr><td>41</td><td>41-manage-ftp-site-start.png</td><td>Site stopped</td></tr>
+<tr><td>42</td><td>42-manage-ftp-site-stop.png</td><td>Site running</td></tr>
+<tr><td>43</td><td>43-staff-folders.png</td><td>C:\Staff folders</td></tr>
+<tr><td>44</td><td>44-staff-permissions.png</td><td>C:\Staff permissions</td></tr>
+<tr><td>45</td><td>45-isolation-enabled.png</td><td>Isolation applied</td></tr>
+<tr><td>46</td><td>46-dir-staff.png</td><td>C:\Staff contents</td></tr>
+<tr><td>47</td><td>47-isolation-dialog.png</td><td>FTP User Isolation dialog</td></tr>
+<tr><td>48</td><td>48-staff-acls.png</td><td>Folder contents + icacls</td></tr>
+<tr><td>49</td><td>49-isolation-disabled-test.png</td><td>Isolation temporarily disabled</td></tr>
+<tr><td>50</td><td>50-login-after-fix.png</td><td>labuser3 login on 2122</td></tr>
+<tr><td>51</td><td>51-dir-labuser3.png</td><td>dir labuser3</td></tr>
+<tr><td>52</td><td>52-dir-jsmith.png</td><td>dir jsmith</td></tr>
+</tbody></table>
+</body></html>

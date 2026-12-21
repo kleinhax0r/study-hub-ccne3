@@ -1,0 +1,218 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Lab Report</title><style>
+@page { size: A4; margin: 15mm 13mm; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1a1a1a; }
+h1 { font-size: 19pt; border-bottom: 2px solid #333; padding-bottom: 4px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; margin-top: 20px; border-bottom: 1px solid #bbb; padding-bottom: 2px; }
+h3 { font-size: 11.5pt; margin-top: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 14px; font-size: 9pt; page-break-inside: avoid; }
+th, td { border: 1px solid #888; padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: #ececec; }
+img { max-width: 100%; height: auto; display: block; margin: 6px auto 14px; border: 1px solid #bbb; page-break-inside: avoid; }
+img[src*="logo"] { width: 110px; border: none; margin: 0 auto 10px; }
+pre { background: #f6f6f6; border: 1px solid #ccc; padding: 8px 10px; font-family: Consolas, monospace; font-size: 8.5pt; white-space: pre-wrap; page-break-inside: avoid; }
+code { background: #f2f2f2; padding: 0 3px; font-family: Consolas, monospace; font-size: 9.5pt; }
+hr { border: none; border-top: 1px solid #ccc; margin: 18px 0; }
+p { margin: 5px 0; }
+li { margin: 2px 0; }
+</style></head><body>
+<h1>Network Administration – Setup Guide</h1>
+<h2>Part 1: Lab 6-7 – Active Directory + DHCP   ·   Part 2: Linking Two PCs</h2>
+<p><strong>Platform:</strong> Windows Server 2025 (HAX0R) + Windows Server 2025 (HAX0R2 as client)<br><strong>Student:</strong> Mohammed Rammal<br><strong>Course / Module:</strong> Network Administration</p>
+<p>This document lists every step in order and says *where* each command is typed:</p>
+<table><thead><tr><th>Marker</th><th>Where</th></tr></thead><tbody>
+<tr><td>GUI</td><td>Server Manager / IIS Manager / ADUC / DHCP console</td></tr>
+<tr><td>PS (Admin)</td><td>Windows PowerShell, Run as Administrator</td></tr>
+<tr><td>CMD (Admin)</td><td>Command Prompt, Run as Administrator</td></tr>
+<tr><td>CMD</td><td>Normal Command Prompt</td></tr>
+<tr><td>Browser</td><td>Microsoft Edge</td></tr>
+</tbody></table>
+<hr>
+<h1>Part 1 – Lab 6-7: Active Directory and DHCP</h1>
+<h2>0. Before you start (pre-flight)</h2>
+<ol>
+<li><strong>Snapshot the VM</strong> in VMware (VM → Snapshot → Take Snapshot). This lab changes HAX0R into a domain controller.</li>
+<li><strong>Static IP</strong> (GUI: Win+R → <code>ncpa.cpl</code> → adapter → IPv4 → Properties):</li>
+</ol>
+<ul>
+<li>IP <code>192.168.212.20</code>, mask <code>255.255.255.0</code>, gateway <code>192.168.212.2</code>, DNS <code>127.0.0.1</code></li>
+<li>Use an address outside VMware's NAT pool (usually <code>.128–.254</code>).</li>
+</ul>
+<ol>
+<li><strong>Domain name to use:</strong> <code>iutsaida.edu.lb</code> (NetBIOS <code>IUTSAIDA</code>).</li>
+<li><strong>DSRM password:</strong> complex, written down. It is only used for restore operations.</li>
+<li>Note: HAX0R already has IIS from Labs 4–5. It still works after promotion, but ideally IIS runs on member servers, not on a DC.</li>
+<li>Existing local accounts (<code>labuser3</code>, <code>jsmith</code>, <code>sales1</code>…) are migrated into the domain during promotion.</li>
+</ol>
+<hr>
+<h2>1. Install the AD DS role</h2>
+<p><strong>GUI:</strong> Server Manager → Add roles and features → Role-based installation → select HAX0R → check <strong>Active Directory Domain Services</strong> → Install.</p>
+<p><strong>PS (Admin):</strong></p>
+<pre><code>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools</code></pre>
+<p>When it finishes, Server Manager shows the yellow flag: <strong>Promote this server to a domain controller</strong>.</p>
+<h2>2. Promote HAX0R to a domain controller</h2>
+<p><strong>GUI:</strong> click <strong>Promote this server to a domain controller</strong>:</p>
+<ol>
+<li>Deployment Configuration → <strong>Add a new forest</strong> → Root domain name <code>iutsaida.edu.lb</code></li>
+<li>Domain Controller Options → keep the functional levels → check <strong>DNS server</strong> and <strong>Global Catalog</strong> → enter the <strong>DSRM password</strong></li>
+<li>DNS Options → a warning about delegation appears → <strong>ignore it and click Next</strong></li>
+<li>Additional Options → NetBIOS name <code>IUTSAIDA</code> (filled automatically)</li>
+<li>Paths → keep the defaults (<code>C:\Windows\NTDS</code>, <code>C:\Windows\SYSVOL</code>)</li>
+<li>Review Options → <strong>Prerequisites Check</strong> → <strong>Install</strong> → the server restarts by itself</li>
+</ol>
+<p><strong>PS (Admin) – one-line equivalent:</strong></p>
+<pre><code>Install-ADDSForest -DomainName &quot;iutsaida.edu.lb&quot; -DomainNetbiosName &quot;IUTSAIDA&quot; -InstallDns -SafeModeAdministratorPassword (Read-Host -AsSecureString)</code></pre>
+<p>After the restart, log in as <strong><code>IUTSAIDA\Administrator</code></strong> (not <code>HAX0R\Administrator</code>).</p>
+<h2>3. Verify Active Directory</h2>
+<ul>
+<li><strong>GUI:</strong> Server Manager → AD DS shows HAX0R and <code>iutsaida.edu.lb</code>; <code>Win+R</code> → <code>dsa.msc</code> (ADUC); <code>dnsmgmt.msc</code> (DNS Manager)</li>
+<li><strong>PS (Admin):</strong></li>
+</ul>
+<pre><code>Get-ADDomain
+dcdiag
+whoami</code></pre>
+<h2>4. Create a domain user</h2>
+<p><strong>GUI:</strong> <code>dsa.msc</code> → right-click <code>Users</code> → New → User → first/last name, logon name <code>student1</code> → password → options (domain password policy applies: complexity, 42-day expiry).</p>
+<p>Optional – profile and home folder (Profile tab of the user): Profile path <code>\\HAX0R\Profiles\%username%</code>, Home folder Connect <code>H:</code> to <code>\\HAX0R\Users\%username%</code> (share these folders first).</p>
+<h2>5. Install the DHCP Server role</h2>
+<p><strong>GUI:</strong> Server Manager → Add roles → <strong>DHCP Server</strong> → Install → then <strong>Complete DHCP configuration</strong> (important: it creates the DHCP Administrators/Users groups).</p>
+<p><strong>PS (Admin):</strong></p>
+<pre><code>Install-WindowsFeature DHCP -IncludeManagementTools</code></pre>
+<h2>6. Authorize the DHCP server in AD</h2>
+<p><strong>GUI:</strong> <code>Win+R</code> → <code>dhcpmgmt.msc</code> → right-click <code>hax0r.iutsaida.edu.lb</code> → <strong>Authorize</strong> → refresh (the red down arrow becomes green).</p>
+<p><strong>PS (Admin):</strong></p>
+<pre><code>Add-DhcpServerInDC -DnsName hax0r.iutsaida.edu.lb -IPAddress 192.168.212.20</code></pre>
+<h2>7. Create and activate a scope</h2>
+<p><strong>GUI:</strong> DHCP console → IPv4 → right-click → <strong>New Scope</strong>:</p>
+<table><thead><tr><th>Wizard page</th><th>Value</th></tr></thead><tbody>
+<tr><td>Name</td><td>LAB-SCOPE</td></tr>
+<tr><td>IP range</td><td>192.168.212.100 – 192.168.212.199</td></tr>
+<tr><td>Subnet mask</td><td>255.255.255.0</td></tr>
+<tr><td>Exclusions</td><td>any static addresses inside the range (none if .20 is outside)</td></tr>
+<tr><td>Lease duration</td><td>8 days</td></tr>
+<tr><td>Router (gateway)</td><td>192.168.212.2</td></tr>
+<tr><td>DNS server</td><td>192.168.212.20</td></tr>
+<tr><td>WINS</td><td>empty</td></tr>
+<tr><td>Activate scope</td><td>Yes</td></tr>
+</tbody></table>
+<h2>8. Test with the client (HAX0R2)</h2>
+<p>Inside HAX0R2:</p>
+<ol>
+<li><strong>GUI:</strong> <code>ncpa.cpl</code> → adapter → IPv4 → *Obtain an IP address automatically*</li>
+<li><strong>CMD:</strong></li>
+</ol>
+<pre><code>ipconfig /release
+ipconfig /renew
+ipconfig /all</code></pre>
+<ol>
+<li>Check the output: <code>DHCP Enabled: Yes</code>, <code>DHCP Server: 192.168.212.20</code>, an address in <code>192.168.212.100–199</code>, the gateway and DNS options.</li>
+</ol>
+<p><strong>PS (Admin) on HAX0R</strong> – check the lease from the server side:</p>
+<pre><code>Get-DhcpServerv4Scope
+Get-DhcpServerv4Lease -ScopeId 192.168.212.0</code></pre>
+<h2>9. Expected errors and fixes</h2>
+<table><thead><tr><th>Error / symptom</th><th>Cause</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Promotion fails: "network location cannot be reached", "no static IP"</td><td>NIC still on DHCP</td><td>Set the static IP first</td></tr>
+<tr><td>"DNS delegation cannot be created" warning</td><td>No parent DNS zone</td><td>Ignore → Next</td></tr>
+<tr><td>"The wizard cannot access the list of domains in the forest"</td><td>DNS points to VMware/router</td><td>DNS <code>127.0.0.1</code></td></tr>
+<tr><td>DSRM password rejected</td><td>Password complexity</td><td>8+ chars, upper+lower+digit+symbol</td></tr>
+<tr><td>Cannot log in after reboot</td><td>Using <code>HAX0R\Administrator</code></td><td>Use <code>IUTSAIDA\Administrator</code></td></tr>
+<tr><td><code>lusrmgr.msc</code> shows no local users</td><td>Normal on a DC</td><td>Use <code>dsa.msc</code></td></tr>
+<tr><td>Local accounts "disappeared"</td><td>Migrated into the domain</td><td>Find them in ADUC</td></tr>
+<tr><td>Kerberos / login errors</td><td>Clock off by more than 5 minutes</td><td><code>w32tm /resync</code></td></tr>
+<tr><td>DHCP red arrow, "not authorized" (event 1053)</td><td>Not authorized in AD</td><td>Authorize, restart the DHCP service</td></tr>
+<tr><td>Authorize → access denied</td><td>Not a domain admin / post-install wizard skipped</td><td>Log in as domain admin, complete DHCP configuration</td></tr>
+<tr><td>Client gets <code>169.254.x.x</code></td><td>No DHCP reached</td><td>Same virtual network? scope active? firewall UDP 67/68?</td></tr>
+<tr><td>Client gets <code>.128–.254</code> from VMware</td><td>VMware NAT has its own DHCP</td><td>Virtual Network Editor → uncheck *Use local DHCP service*</td></tr>
+<tr><td>Duplicate IP addresses</td><td>Scope overlaps static addresses</td><td>Exclude gateway, server and printers</td></tr>
+<tr><td>"Address range and mask contradict"</td><td>Wrong mask</td><td><code>255.255.255.0</code> for <code>192.168.212.x</code></td></tr>
+<tr><td>IIS/FTP behaves differently after promotion</td><td>Accounts are now domain accounts</td><td>Log in as <code>IUTSAIDA\labuser3</code></td></tr>
+</tbody></table>
+<h2>10. Screenshot checklist</h2>
+<ul>
+<li>[ ] Static IP configured</li>
+<li>[ ] AD DS role install + promote flag</li>
+<li>[ ] Deployment Configuration (new forest)</li>
+<li>[ ] DSRM password page</li>
+<li>[ ] DNS delegation warning</li>
+<li>[ ] Prerequisites check passed</li>
+<li>[ ] Login as domain Administrator + Server Manager</li>
+<li>[ ] ADUC with the domain user</li>
+<li>[ ] DNS Manager zone</li>
+<li>[ ] <code>dcdiag</code> / <code>Get-ADDomain</code></li>
+<li>[ ] DHCP role installed + post-install</li>
+<li>[ ] Authorized server (green)</li>
+<li>[ ] New Scope wizard pages</li>
+<li>[ ] Activated scope + address lease</li>
+<li>[ ] <code>ipconfig /all</code> on HAX0R2</li>
+</ul>
+<hr>
+<h1>Part 2 – Linking Two PCs (file sharing lab)</h1>
+<p><strong>Goal:</strong> connect two Windows computers, give them IP addresses, ping each other, share a folder, open it with <code>\\IP</code>, map it as a drive, and hide it with <code>$</code>.</p>
+<p><strong>Machines:</strong> use HAX0R2 as PC1 and a second VM (or HAX0R) as PC2. If HAX0R is a domain controller, log in with a domain account – the sharing steps are identical.</p>
+<h2>1. Rename the computers</h2>
+<ul>
+<li><strong>GUI (Windows 11/Server):</strong> Settings → System → About → Rename this PC (Advanced) → Change → <code>PC1</code> / <code>PC2</code> → restart</li>
+<li><strong>Server 2025 alternative:</strong> Server Manager → Local Server → computer name → Change</li>
+</ul>
+<p>Renaming requires a restart.</p>
+<h2>2. Give each PC an IP address</h2>
+<p><strong>GUI:</strong> <code>Win+R</code> → <code>ncpa.cpl</code> → right-click the adapter → Properties → IPv4 → Properties:</p>
+<table><thead><tr><th>PC</th><th>IP</th><th>Mask</th><th>Gateway (optional)</th></tr></thead><tbody>
+<tr><td>PC1</td><td>192.168.212.30</td><td>255.255.255.0</td><td>192.168.212.2</td></tr>
+<tr><td>PC2</td><td>192.168.212.31</td><td>255.255.255.0</td><td>192.168.212.2</td></tr>
+</tbody></table>
+<p>Use addresses outside the DHCP scope if HAX0R is handing out <code>.100–.199</code>. Both VMs must be on the same VMware network.</p>
+<p><strong>CMD</strong> – verify:</p>
+<pre><code>ipconfig</code></pre>
+<h2>3. Ping each other</h2>
+<p><strong>CMD on PC1:</strong></p>
+<pre><code>ping 192.168.212.31</code></pre>
+<p>and the reverse on PC2. Four replies = the link works.</p>
+<p>If ping fails: allow *File and Printer Sharing (Echo Request – ICMPv4-In)* in the firewall, or turn the firewall off for the lab.</p>
+<h2>4. Share a folder</h2>
+<p>On PC2 (the machine hosting the files):</p>
+<ol>
+<li>Create <code>C:\Shared</code> and put a test file inside.</li>
+<li><strong>GUI:</strong> right-click → Properties → Sharing → <strong>Advanced Sharing</strong> → check <strong>Share this folder</strong> → Permissions → give the other user Read (or Full Control) → OK</li>
+<li>Turn on sharing: Settings → Network &amp; internet → Advanced sharing settings → Private: *Network discovery* and *File and printer sharing* ON.</li>
+</ol>
+<p>The shared folder shows a hand overlay (Windows 11 may hide it – check <code>net share</code> instead).</p>
+<p><strong>CMD on PC2:</strong></p>
+<pre><code>net share</code></pre>
+<h2>5. Open the share from PC1</h2>
+<p><strong>GUI:</strong> <code>Win+R</code> → <code>\\192.168.212.31</code> → Enter → if asked, log in with an account that exists on PC2 (<code>PC2\username</code> + password) → the share opens.</p>
+<p><strong>CMD:</strong></p>
+<pre><code>net use \\192.168.212.31\Shared</code></pre>
+<p>Copy a file from PC1 into the share and verify it appears on PC2.</p>
+<h2>6. Map the share as a drive</h2>
+<p><strong>GUI:</strong> File Explorer → This PC → <strong>Map network drive</strong> → drive <code>Z:</code> → folder <code>\\192.168.212.31\Shared</code> → Finish.</p>
+<p><strong>CMD:</strong></p>
+<pre><code>net use Z: \\192.168.212.31\Shared /persistent:yes</code></pre>
+<p>Remove it later with <code>net use Z: /delete</code>.</p>
+<h2>7. Hidden share with <code>$</code></h2>
+<p>On PC2: Advanced Sharing → change the share name to <code>Shared$</code> (or create a new share ending in <code>$</code>).</p>
+<p>From PC1:</p>
+<pre><code>\\192.168.212.31\Shared$</code></pre>
+<p>The share no longer appears when browsing <code>\\192.168.212.31</code>, but can still be opened explicitly. (Windows already has built-in hidden shares: <code>C$</code>, <code>ADMIN$</code>, <code>IPC$</code> – see them with <code>net share</code>.)</p>
+<h2>8. Troubleshooting</h2>
+<table><thead><tr><th>Symptom</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Ping fails</td><td>Firewall (ICMP rule), wrong subnet, VM network mismatch</td></tr>
+<tr><td><code>\\IP</code> → "Windows cannot access"</td><td>File sharing off, network profile Public → set Private</td></tr>
+<tr><td>Password prompt</td><td>Use an account from the target PC: <code>PC2\user</code>; easiest: same user+password on both</td></tr>
+<tr><td>No hand icon</td><td>Normal on Windows 11 – verify with <code>net share</code></td></tr>
+<tr><td>Mapped drive error 53</td><td>Typo in the path or share name</td></tr>
+<tr><td>Hidden share invisible</td><td>Expected – type <code>\\IP\Shared$</code> explicitly</td></tr>
+<tr><td>Access denied on the share</td><td>Share permissions or NTFS on C:\Shared</td></tr>
+</tbody></table>
+<h2>9. Screenshot checklist</h2>
+<ul>
+<li>[ ] Both computers renamed (PC1 / PC2)</li>
+<li>[ ] IP configuration on both (<code>ncpa.cpl</code> and <code>ipconfig</code>)</li>
+<li>[ ] Successful <code>ping</code> both ways</li>
+<li>[ ] Shared folder (hand icon / Sharing tab / <code>net share</code>)</li>
+<li>[ ] <code>\\IP</code> showing the share</li>
+<li>[ ] File copied over the network</li>
+<li>[ ] Mapped drive <code>Z:</code></li>
+<li>[ ] Hidden share <code>$</code> opened explicitly</li>
+</ul>
+</body></html>

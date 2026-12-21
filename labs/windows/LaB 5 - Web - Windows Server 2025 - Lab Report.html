@@ -1,0 +1,226 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Lab Report</title><style>
+@page { size: A4; margin: 15mm 13mm; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1a1a1a; }
+h1 { font-size: 19pt; border-bottom: 2px solid #333; padding-bottom: 4px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; margin-top: 20px; border-bottom: 1px solid #bbb; padding-bottom: 2px; }
+h3 { font-size: 11.5pt; margin-top: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 14px; font-size: 9pt; page-break-inside: avoid; }
+th, td { border: 1px solid #888; padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: #ececec; }
+img { max-width: 100%; height: auto; display: block; margin: 6px auto 14px; border: 1px solid #bbb; page-break-inside: avoid; }
+img[src*="logo"] { width: 110px; border: none; margin: 0 auto 10px; }
+pre { background: #f6f6f6; border: 1px solid #ccc; padding: 8px 10px; font-family: Consolas, monospace; font-size: 8.5pt; white-space: pre-wrap; page-break-inside: avoid; }
+code { background: #f2f2f2; padding: 0 3px; font-family: Consolas, monospace; font-size: 9.5pt; }
+hr { border: none; border-top: 1px solid #ccc; margin: 18px 0; }
+p { margin: 5px 0; }
+li { margin: 2px 0; }
+</style></head><body>
+<img src="lab5-images/00-university-logo.png" alt="University logo">
+<h1>Lab 5: Creating and Configuring Web Sites</h1>
+<p><strong>Student:</strong> Mohammed Rammal<br><strong>Course / Module:</strong> Network Administration<br><strong>Date:</strong> 20 December 2026<br><strong>Server:</strong> HAX0R<br><strong>Platform:</strong> Windows Server 2025 Datacenter Evaluation – IIS 10</p>
+<hr>
+<h2>1. Aim</h2>
+<p>To create and configure web sites and virtual directories in IIS 10, control access to them (authentication and IP restrictions), review logging, test redirection, and stop/start sites – the seven tasks of the original IIS 6 lab.</p>
+<h2>2. Background</h2>
+<p>The original lab was written for IIS 6 on Windows Server 2003. The main differences:</p>
+<table><thead><tr><th>Original lab (IIS 6 / Server 2003)</th><th>This lab (IIS 10 / Server 2025)</th></tr></thead><tbody>
+<tr><td>Separate <strong>Web Sites</strong> node</td><td>Sites node (web and FTP sites together)</td></tr>
+<tr><td>Web Site Creation Wizard</td><td><strong>Add Website</strong> dialog</td></tr>
+<tr><td><code>iisweb.vbs</code> / <code>iisvdir.vbs</code></td><td>PowerShell <code>WebAdministration</code>: <code>New-Website</code>, <code>New-WebVirtualDirectory</code></td></tr>
+<tr><td>Home Directory tab (Read/Write/Execute)</td><td>Split across Authorization Rules, Handler Mappings, Directory Browsing and NTFS</td></tr>
+<tr><td>Authentication Methods dialog</td><td><strong>Authentication</strong> icon; Windows Authentication is an optional feature</td></tr>
+<tr><td>Directory Security → IP restrictions</td><td><strong>IPv4 Address and Domain Restrictions</strong></td></tr>
+<tr><td>.NET Passport</td><td>Removed</td></tr>
+<tr><td>Separate IP per site (172.16.11.221–224)</td><td>One IP on HAX0R – separate <strong>ports</strong> (8080, 8081) were used instead</td></tr>
+</tbody></table>
+<h2>3. Environment</h2>
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
+<tr><td>Server</td><td>HAX0R, Windows Server 2025 Datacenter Evaluation, IIS 10</td></tr>
+<tr><td>IP address</td><td>192.168.212.129</td></tr>
+<tr><td>Sites</td><td>Default Web Site (<code>*:80</code>), Human Resources FTP (<code>*:21</code>, <code>C:\HR</code>), Help and Support FTP (<code>*:2121</code>, <code>C:\Support</code>), Staff FTP (<code>*:2122</code>, <code>C:\Staff</code>), <strong>Human Resources Web</strong> (<code>http *:8080</code>, <code>C:\HR</code>), <strong>Help Desk Web</strong> (<code>http *:8081</code>, <code>C:\Help</code>)</td></tr>
+<tr><td>Browser</td><td>Microsoft Edge</td></tr>
+</tbody></table>
+<hr>
+<h2>4. Procedure</h2>
+<h3>Part A – Preliminary steps</h3>
+<p>The Web Server role was already installed in Lab 4; <code>Install-WindowsFeature Web-Server -IncludeManagementTools</code> reported *NoChangeNeeded*. The content folders were created: <code>C:\HR</code>, <code>C:\Help</code>, <code>C:\HR Policies</code> and <code>C:\helpdesk</code>.</p>
+<p><strong>Figure 1 – Verifying the Web Server role in PowerShell</strong></p>
+<img src="lab5-images/01-install-iis.png" alt="Install IIS">
+<p><strong>Figure 2 – Creating the content folders</strong></p>
+<img src="lab5-images/02-create-folders.png" alt="Create folders">
+<h3>Part B – Examining the Default Web Site</h3>
+<p>IIS Manager → Sites → Default Web Site → Bindings showed <code>http</code>, port 80, IP <code>*</code> (All Unassigned), exactly like the 2003 lab.</p>
+<p><strong>Figure 3 – Default Web Site bindings (*:80)</strong></p>
+<img src="lab5-images/03-default-web-site-bindings.png" alt="Default web site bindings">
+<h3>Part C – Creating the Human Resources web site (GUI)</h3>
+<p>Sites → right-click → <strong>Add Website</strong>:</p>
+<ul>
+<li>Site name <code>Human Resources Web</code></li>
+<li>Physical path <code>C:\HR</code></li>
+<li>Binding <code>http</code>, All Unassigned, port <strong>8080</strong> (since the Default Web Site already owns port 80)</li>
+</ul>
+<p><strong>Figure 4 – Add Website: Human Resources Web, C:\HR, port 8080</strong></p>
+<img src="lab5-images/04-add-website-hr.png" alt="Add website HR">
+<h3>Part D – Creating the Help Desk web site with a script</h3>
+<p><code>iisweb.vbs</code> no longer exists, so the site was created in PowerShell:</p>
+<pre><code>Import-Module WebAdministration
+New-Website -Name &quot;Help Desk Web&quot; -PhysicalPath C:\Help -Port 8081
+Get-Website</code></pre>
+<p>The site received ID 6 and binding <code>http *:8081</code>.</p>
+<p><strong>Figure 5 – New-Website output and the full site list</strong></p>
+<img src="lab5-images/05-new-website-helpdesk.png" alt="New website helpdesk">
+<h3>Part E – Local virtual directories</h3>
+<ol>
+<li><strong>GUI:</strong> Human Resources Web → right-click → Add Virtual Directory → alias <code>policies</code> → <code>C:\HR Policies</code>.</li>
+<li><strong>Script:</strong> <code>New-WebVirtualDirectory -Site "Human Resources Web" -Name "procedures" -PhysicalPath "C:\HR Policies"</code>.</li>
+</ol>
+<p>As in the old lab, the script-created directory is also an application (different icon).</p>
+<p><strong>Figure 6 – Add Virtual Directory: /policies → C:\HR Policies</strong></p>
+<img src="lab5-images/06-add-virtual-dir-policies.png" alt="Add virtual dir policies">
+<p><strong>Figure 7 – New-WebVirtualDirectory: procedures</strong></p>
+<img src="lab5-images/07-new-virtual-dir-procedures.png" alt="New virtual dir procedures">
+<h3>Part F – Remote virtual directory (UNC share)</h3>
+<p>The folder <code>C:\helpdesk</code> was shared (Figures 8–9) and a virtual directory <code>usermanual</code> was created inside Help Desk Web pointing at <code>\\HAX0R\helpdesk</code>.</p>
+<p><strong>Figure 8 – Sharing C:\helpdesk (Administrators owner, Mohamed_Hax0r read/write)</strong></p>
+<img src="lab5-images/08-helpdesk-share-permissions.png" alt="Helpdesk share">
+<p><strong>Figure 9 – Lab User added with Read permission</strong></p>
+<img src="lab5-images/09-helpdesk-share-labuser-read.png" alt="Helpdesk share lab user">
+<p><strong>Figure 10 – Add Virtual Directory: /usermanual → C:\helpdesk</strong></p>
+<img src="lab5-images/10-add-virtual-dir-usermanual.png" alt="Add virtual dir usermanual">
+<p><strong>Figure 11 – Connect As: application user (pass-through authentication)</strong></p>
+<img src="lab5-images/11-connect-as-pass-through.png" alt="Connect as pass-through">
+<h3>Part G – Controlling access</h3>
+<p><strong>Authentication</strong> (Help Desk Web):</p>
+<ul>
+<li>Anonymous Authentication was disabled.</li>
+<li>Windows Authentication was enabled – this is an optional IIS feature that had to be installed first (<code>Install-WindowsFeature Web-Windows-Auth</code>).</li>
+</ul>
+<p><strong>Figure 12 – Authentication page, Anonymous enabled</strong></p>
+<img src="lab5-images/12-authentication-anonymous-enabled.png" alt="Auth anonymous enabled">
+<p><strong>Figure 13 – Anonymous Authentication disabled</strong></p>
+<img src="lab5-images/13-anonymous-disabled.png" alt="Anonymous disabled">
+<p><strong>Figure 14 – Windows Authentication enabled (HTTP 401 Challenge)</strong></p>
+<img src="lab5-images/14-windows-auth-enabled.png" alt="Windows auth enabled">
+<p>With no default document and directory browsing off, the site returned <strong>403.14</strong> (Figure 15). The Default Document list already contained <code>index.html</code> (Figure 16); after creating the page the Help Desk site displayed it (Figure 18).</p>
+<p><strong>Figure 15 – 403.14 Forbidden: no default document, directory browsing disabled</strong></p>
+<img src="lab5-images/15-403-14-no-default-document.png" alt="403.14">
+<p><strong>Figure 16 – Default Document list</strong></p>
+<img src="lab5-images/16-default-document-list.png" alt="Default document list">
+<p><strong>Figure 17 – Directory browsing enabled: only web.config is listed</strong></p>
+<img src="lab5-images/17-directory-browsing-webconfig.png" alt="Directory browsing">
+<p><strong>Figure 18 – Help Desk page working</strong></p>
+<img src="lab5-images/18-helpdesk-page.png" alt="Helpdesk page">
+<p><strong>IP restrictions</strong> (IPv4 Address and Domain Restrictions): a deny rule for <code>192.168.212.129</code> was added, producing <strong>403.503</strong>, then removed.</p>
+<p><strong>Figure 19 – Add Deny Restriction Rule for 192.168.212.129</strong></p>
+<img src="lab5-images/19-deny-ip-rule.png" alt="Deny IP rule">
+<p><strong>Figure 20 – 403.503 Forbidden (IpRestrictionModule)</strong></p>
+<img src="lab5-images/20-403-503-ip-denied.png" alt="403.503">
+<h3>Part H – Troubleshooting during the lab</h3>
+<table><thead><tr><th>Problem</th><th>Cause</th><th>Solution</th></tr></thead><tbody>
+<tr><td>500.19 on /usermanual/</td><td>The worker process could not read <code>C:\helpdesk\web.config</code></td><td>Set *Physical Path Credentials* to a specific user with access</td></tr>
+<tr><td><code>IIS AppPool\Help Desk Web</code> not found</td><td>Wrong application pool name</td><td>Used *Connect as → Specific user* instead</td></tr>
+<tr><td>ERR_SSL_PROTOCOL_ERROR</td><td>URL typed as <code>https://</code> on an HTTP-only port</td><td>Use <code>http://</code></td></tr>
+<tr><td>403.14</td><td>No default document / directory browsing disabled</td><td>Added index.html / enabled Directory Browsing</td></tr>
+</tbody></table>
+<p><strong>Figure 21 – Share permissions for helpdesk (Everyone)</strong></p>
+<img src="lab5-images/21-helpdesk-share-everyone.png" alt="Helpdesk share everyone">
+<p><strong>Figure 22 – https:// on the HTTP port: ERR_SSL_PROTOCOL_ERROR</strong></p>
+<img src="lab5-images/22-https-ssl-error.png" alt="HTTPS error">
+<p><strong>Figure 23 – 500.19: cannot read web.config due to insufficient permissions</strong></p>
+<img src="lab5-images/23-500-19-webconfig-permissions.png" alt="500.19">
+<p><strong>Figure 24 – Logging: W3C format, local time for file naming and rollover</strong></p>
+<img src="lab5-images/24-logging-settings.png" alt="Logging settings">
+<p><strong>Figure 25 – "IIS AppPool\Help Desk Web" not found in Check Names</strong></p>
+<img src="lab5-images/25-app-pool-name-not-found.png" alt="App pool not found">
+<p><strong>Figure 26 – usermanual: Physical Path Credentials set to HAX0R\labuser3</strong></p>
+<img src="lab5-images/26-usermanual-specific-user.png" alt="Specific user">
+<p><strong>Figure 27 – /usermanual/ opens through the UNC share</strong></p>
+<img src="lab5-images/27-usermanual-opened.png" alt="Usermanual opened">
+<h3>Part I – Web site logging</h3>
+<p>The Help Desk Web logging was verified (W3C extended, daily rollover, local time – Figure 24) and the log file <code>W3SVC6\u_ex261220.log</code> was opened, showing the browser requests.</p>
+<p><strong>Figure 28 – W3SVC6 log file</strong></p>
+<img src="lab5-images/28-w3svc6-log.png" alt="W3SVC6 log">
+<h3>Part J – The Human Resources page</h3>
+<p><strong>Figure 29 – http://localhost:8080 serving the Human Resources page</strong></p>
+<img src="lab5-images/29-human-resources-page.png" alt="Human resources page">
+<h3>Part K – Web site redirection</h3>
+<p>On Help Desk Web, <strong>HTTP Redirect</strong> was configured to send requests to <code>http://localhost:8080</code> with status code <strong>302 (Found)</strong>, and tested in the browser.</p>
+<p><strong>Figure 30 – HTTP Redirect: http://localhost:8080, status 302</strong></p>
+<img src="lab5-images/30-http-redirect.png" alt="HTTP redirect">
+<p><strong>Figure 31 – Browser redirected to localhost:8080</strong></p>
+<img src="lab5-images/31-redirect-result.png" alt="Redirect result">
+<h3>Part L – Stopping and starting the web site</h3>
+<p>The site was stopped and started from IIS Manager (<strong>Manage Website → Stop / Start</strong>); the stopped site shows the stop marker on its icon. <code>iisreset</code> is the command-line equivalent for restarting all of IIS.</p>
+<p><strong>Figure 32 – Help Desk Web stopped</strong></p>
+<img src="lab5-images/32-site-stopped.png" alt="Site stopped">
+<p><strong>Figure 33 – Help Desk Web started again</strong></p>
+<img src="lab5-images/33-site-started.png" alt="Site started">
+<hr>
+<h2>5. Results</h2>
+<table><thead><tr><th>Test</th><th>Expected</th><th>Observed</th></tr></thead><tbody>
+<tr><td>IIS installed</td><td>Role present</td><td><strong>PASS</strong> – Figure 1</td></tr>
+<tr><td>Default Web Site</td><td><code>*:80</code> binding</td><td><strong>PASS</strong> – Figure 3</td></tr>
+<tr><td>Human Resources Web site</td><td>Port 8080, <code>C:\HR</code></td><td><strong>PASS</strong> – Figure 4</td></tr>
+<tr><td>Help Desk Web site via script</td><td>Port 8081, <code>C:\Help</code></td><td><strong>PASS</strong> – Figure 5</td></tr>
+<tr><td>Local virtual directory (GUI)</td><td>/policies → C:\HR Policies</td><td><strong>PASS</strong> – Figure 6</td></tr>
+<tr><td>Local virtual directory (PowerShell)</td><td>/procedures</td><td><strong>PASS</strong> – Figure 7</td></tr>
+<tr><td>Remote virtual directory (UNC)</td><td>/usermanual accessible</td><td><strong>PASS</strong> after setting path credentials – Figures 10, 26–27</td></tr>
+<tr><td>Anonymous disabled, Windows auth</td><td>Login required</td><td><strong>PASS</strong> – Figures 13–14</td></tr>
+<tr><td>Default document</td><td>Page displayed</td><td><strong>PASS</strong> – Figure 18</td></tr>
+<tr><td>IP restriction</td><td>Deny → 403.503</td><td><strong>PASS</strong> – Figures 19–20</td></tr>
+<tr><td>Logging</td><td>W3C log entries</td><td><strong>PASS</strong> – Figures 24, 28</td></tr>
+<tr><td>Redirection</td><td>Browser follows redirect</td><td><strong>PASS</strong> – Figures 30–31</td></tr>
+<tr><td>Stop / start</td><td>Site stops and starts</td><td><strong>PASS</strong> – Figures 32–33</td></tr>
+</tbody></table>
+<h2>6. Discussion</h2>
+<ul>
+<li><strong>Several independent access layers.</strong> Web access requires: the site binding, IIS authentication, IIS authorization, IP restrictions, NTFS permissions and the share permissions (for UNC paths). The most restrictive layer wins – the same principle as Labs 1–2 and 4.</li>
+<li><strong>Identity matters for remote content.</strong> With *pass-through* authentication a UNC virtual directory is read by the application pool identity, not the logged-on user. That caused the 500.19 error until *Physical Path Credentials* were set to <code>HAX0R\labuser3</code>.</li>
+<li><strong>Windows Authentication is optional.</strong> Unlike IIS 6, the feature must be installed before it appears in the Authentication page. With Anonymous enabled, no login prompt appears at all.</li>
+<li><strong>Default document vs directory browsing.</strong> A 403.14 is not a permissions error: it means there is nothing to serve. Adding <code>index.html</code> or enabling Directory Browsing fixes it.</li>
+<li><strong>IP restrictions work at the request level</strong> – the 403.503 was returned even before authentication ("Logon User: Not yet determined").</li>
+<li><strong>Ports instead of IP addresses.</strong> Because HAX0R has a single IP, the sites were separated by port (8080, 8081) instead of the five IP addresses used in the 2003 lab.</li>
+<li><strong>HTTPS needs a binding and certificate.</strong> Using <code>https://</code> on a plain HTTP port produces ERR_SSL_PROTOCOL_ERROR.</li>
+<li><strong>Logging</strong> is still W3C extended by default, written to <code>C:\inetpub\logs\LogFiles\W3SVC&lt;id&gt;</code>; using local time helps reading the log.</li>
+</ul>
+<h2>7. Conclusion</h2>
+<p>Web sites and virtual directories were created on Windows Server 2025 using both IIS Manager and PowerShell, access was controlled with authentication, IP restrictions and NTFS/share permissions, logging was verified, and redirection and stop/start were exercised. The lab also produced realistic troubleshooting: a 500.19 caused by path credentials, a 403.14 caused by a missing default document, and an SSL protocol error caused by using https on an HTTP port.</p>
+<hr>
+<h2>Appendix – Figure index</h2>
+<table><thead><tr><th>Figure</th><th>File</th><th>Description</th></tr></thead><tbody>
+<tr><td>Logo</td><td>00-university-logo.png</td><td>University logo</td></tr>
+<tr><td>1</td><td>01-install-iis.png</td><td>Install-WindowsFeature Web-Server</td></tr>
+<tr><td>2</td><td>02-create-folders.png</td><td>New content folders</td></tr>
+<tr><td>3</td><td>03-default-web-site-bindings.png</td><td>Default Web Site bindings</td></tr>
+<tr><td>4</td><td>04-add-website-hr.png</td><td>Add Website – HR, 8080</td></tr>
+<tr><td>5</td><td>05-new-website-helpdesk.png</td><td>New-Website + Get-Website</td></tr>
+<tr><td>6</td><td>06-add-virtual-dir-policies.png</td><td>Virtual dir policies</td></tr>
+<tr><td>7</td><td>07-new-virtual-dir-procedures.png</td><td>Virtual dir procedures</td></tr>
+<tr><td>8</td><td>08-helpdesk-share-permissions.png</td><td>helpdesk share</td></tr>
+<tr><td>9</td><td>09-helpdesk-share-labuser-read.png</td><td>Help desk share – Lab User</td></tr>
+<tr><td>10</td><td>10-add-virtual-dir-usermanual.png</td><td>Virtual dir usermanual</td></tr>
+<tr><td>11</td><td>11-connect-as-pass-through.png</td><td>Connect As – pass-through</td></tr>
+<tr><td>12</td><td>12-authentication-anonymous-enabled.png</td><td>Authentication – anonymous on</td></tr>
+<tr><td>13</td><td>13-anonymous-disabled.png</td><td>Anonymous disabled</td></tr>
+<tr><td>14</td><td>14-windows-auth-enabled.png</td><td>Windows auth enabled</td></tr>
+<tr><td>15</td><td>15-403-14-no-default-document.png</td><td>403.14</td></tr>
+<tr><td>16</td><td>16-default-document-list.png</td><td>Default Document</td></tr>
+<tr><td>17</td><td>17-directory-browsing-webconfig.png</td><td>Directory browsing</td></tr>
+<tr><td>18</td><td>18-helpdesk-page.png</td><td>Help Desk page</td></tr>
+<tr><td>19</td><td>19-deny-ip-rule.png</td><td>Deny IP rule</td></tr>
+<tr><td>20</td><td>20-403-503-ip-denied.png</td><td>403.503</td></tr>
+<tr><td>21</td><td>21-helpdesk-share-everyone.png</td><td>Share permissions</td></tr>
+<tr><td>22</td><td>22-https-ssl-error.png</td><td>ERR_SSL_PROTOCOL_ERROR</td></tr>
+<tr><td>23</td><td>23-500-19-webconfig-permissions.png</td><td>500.19</td></tr>
+<tr><td>24</td><td>24-logging-settings.png</td><td>Logging settings</td></tr>
+<tr><td>25</td><td>25-app-pool-name-not-found.png</td><td>App pool name not found</td></tr>
+<tr><td>26</td><td>26-usermanual-specific-user.png</td><td>Specific path credentials</td></tr>
+<tr><td>27</td><td>27-usermanual-opened.png</td><td>/usermanual/ works</td></tr>
+<tr><td>28</td><td>28-w3svc6-log.png</td><td>W3SVC6 log</td></tr>
+<tr><td>29</td><td>29-human-resources-page.png</td><td>HR page on 8080</td></tr>
+<tr><td>30</td><td>30-http-redirect.png</td><td>HTTP Redirect configuration</td></tr>
+<tr><td>31</td><td>31-redirect-result.png</td><td>Browser after the redirect</td></tr>
+<tr><td>32</td><td>32-site-stopped.png</td><td>Site stopped</td></tr>
+<tr><td>33</td><td>33-site-started.png</td><td>Site started</td></tr>
+</tbody></table>
+</body></html>

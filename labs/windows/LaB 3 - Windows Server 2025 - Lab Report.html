@@ -1,0 +1,130 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Lab Report</title><style>
+@page { size: A4; margin: 15mm 13mm; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1a1a1a; }
+h1 { font-size: 19pt; border-bottom: 2px solid #333; padding-bottom: 4px; margin-bottom: 12px; }
+h2 { font-size: 13.5pt; margin-top: 20px; border-bottom: 1px solid #bbb; padding-bottom: 2px; }
+h3 { font-size: 11.5pt; margin-top: 16px; }
+table { border-collapse: collapse; width: 100%; margin: 8px 0 14px; font-size: 9pt; page-break-inside: avoid; }
+th, td { border: 1px solid #888; padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: #ececec; }
+img { max-width: 100%; height: auto; display: block; margin: 6px auto 14px; border: 1px solid #bbb; page-break-inside: avoid; }
+img[src*="logo"] { width: 110px; border: none; margin: 0 auto 10px; }
+pre { background: #f6f6f6; border: 1px solid #ccc; padding: 8px 10px; font-family: Consolas, monospace; font-size: 8.5pt; white-space: pre-wrap; page-break-inside: avoid; }
+code { background: #f2f2f2; padding: 0 3px; font-family: Consolas, monospace; font-size: 9.5pt; }
+hr { border: none; border-top: 1px solid #ccc; margin: 18px 0; }
+p { margin: 5px 0; }
+li { margin: 2px 0; }
+</style></head><body>
+<img src="lab3-images/00-university-logo.png" alt="University logo">
+<h1>Lab 3: Creating a New User on Windows Server 2025</h1>
+<p><strong>Student:</strong> Mohammed Rammal<br><strong>Course / Module:</strong> Network Administration<br><strong>Date:</strong> 20 December 2026<br><strong>Server:</strong> HAX0R<br><strong>Platform:</strong> Windows Server 2025 Datacenter Evaluation (Workgroup)</p>
+<hr>
+<h2>1. Aim</h2>
+<p>To create a new local user account on a Windows Server 2025 machine using Computer Management, configure its options, add it to a group, and verify the result with command-line tools.</p>
+<h2>2. Background</h2>
+<p>The original lab was written for Windows 2000/2003 and refers to *Terminal Services* and the *My Computer* icon, neither of which exists in this form today. The table shows how each step maps to Windows Server 2025.</p>
+<table><thead><tr><th>Original lab (2000/2003)</th><th>Windows Server 2025</th></tr></thead><tbody>
+<tr><td>Right-click <strong>My Computer</strong> → Manage</td><td>Right-click <strong>Start</strong> (<code>Win+X</code>) → <strong>Computer Management</strong> (or <code>compmgmt.msc</code>)</td></tr>
+<tr><td>Start → Programs → Administrative Tools</td><td>Server Manager → <strong>Tools</strong></td></tr>
+<tr><td>Terminal Services</td><td><strong>Remote Desktop</strong> (<code>Remote Desktop Users</code> group)</td></tr>
+<tr><td>Administrators group for RDP</td><td>Administrators works, but <strong>Remote Desktop Users</strong> follows least privilege</td></tr>
+</tbody></table>
+<p><strong>Note:</strong> Local Users and Groups is only available on a standalone or workgroup member server such as HAX0R. On a domain controller the equivalent tool is Active Directory Users and Computers (<code>dsa.msc</code>).</p>
+<h2>3. Environment</h2>
+<table><thead><tr><th>Item</th><th>Value</th></tr></thead><tbody>
+<tr><td>Server name</td><td>HAX0R</td></tr>
+<tr><td>Operating system</td><td>Windows Server 2025 Datacenter Evaluation, build 26100</td></tr>
+<tr><td>Workgroup</td><td>WORKGROUP</td></tr>
+<tr><td>Hypervisor</td><td>VMware Workstation</td></tr>
+<tr><td>Accounts present</td><td>Administrator, Guest, DefaultAccount, WDAGUtilityAccount, acct1, jsmith, sales1, Mohamed_Hax0r, labuser3</td></tr>
+</tbody></table>
+<p><strong>Figure 1 – Server identity: HAX0R, WORKGROUP, Windows Server 2025 Datacenter Evaluation</strong></p>
+<img src="lab3-images/01-server-manager.png" alt="Server Manager Local Server">
+<hr>
+<h2>4. Procedure</h2>
+<h3>Part A – Opening Computer Management</h3>
+<ol>
+<li>Logged on to the server as an administrator.</li>
+<li>Opened <strong>Computer Management</strong> with <code>Win+X</code> → Computer Management.</li>
+<li>Expanded <strong>System Tools → Local Users and Groups → Users</strong>.</li>
+</ol>
+<p><strong>Figure 2 – Computer Management → Local Users and Groups → Users (before the new account)</strong></p>
+<img src="lab3-images/02-users-list-before.png" alt="Users list before">
+<h3>Part B – Creating the new user</h3>
+<ol>
+<li>Right-clicked <strong>Users</strong> → <strong>New User…</strong></li>
+<li>Entered the account details:</li>
+</ol>
+<table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody>
+<tr><td>User name</td><td><code>labuser3</code></td></tr>
+<tr><td>Full name</td><td><code>Lab User</code></td></tr>
+<tr><td>Description</td><td><code>Lab 3 test</code></td></tr>
+<tr><td>Password</td><td>a policy-compliant password (not reproduced in this report)</td></tr>
+</tbody></table>
+<ol>
+<li>The account options were left as shown in Figure 3: the default <strong>User must change password at next logon</strong> remained checked; *User cannot change password*, *Password never expires* and *Account is disabled* remained unchecked.</li>
+<li>Clicked <strong>Create</strong>, then <strong>Close</strong>.</li>
+</ol>
+<p><strong>Figure 3 – New User dialog for <code>labuser3</code></strong></p>
+<img src="lab3-images/03-new-user-dialog.png" alt="New User dialog">
+<p><strong>Figure 4 – Users list after creation: <code>labuser3</code> (Lab User) is listed</strong></p>
+<img src="lab3-images/04-users-list-after.png" alt="Users list after">
+<h3>Part C – Group membership</h3>
+<ol>
+<li>Right-clicked <code>labuser3</code> → <strong>Properties</strong> → <strong>Member Of</strong> tab.</li>
+<li>Clicked <strong>Add…</strong>, typed <code>Administrators</code>, clicked <strong>Check Names</strong> and <strong>OK</strong>.</li>
+<li>The account is therefore a member of both <strong>Administrators</strong> and <strong>Users</strong>.</li>
+</ol>
+<p><strong>Figure 5 – Member Of tab: Administrators and Users</strong></p>
+<img src="lab3-images/05-member-of.png" alt="Member Of">
+<h3>Part D – Verification</h3>
+<p>The configuration was verified from the command prompt with three commands.</p>
+<pre><code>net user labuser3
+net localgroup Administrators
+net localgroup &quot;Remote Desktop Users&quot;</code></pre>
+<p><strong>Figure 6 – <code>net user labuser3</code>: account active, password never expires, member of Administrators and Users</strong></p>
+<img src="lab3-images/06-net-user-labuser3.png" alt="net user labuser3">
+<p><strong>Figure 7 – <code>net localgroup Administrators</code>: <code>labuser3</code> is a member</strong></p>
+<img src="lab3-images/07-net-localgroup-administrators.png" alt="net localgroup Administrators">
+<p><strong>Figure 8 – <code>net localgroup "Remote Desktop Users"</code>: the group is empty</strong></p>
+<img src="lab3-images/08-net-localgroup-remote-desktop-users.png" alt="net localgroup Remote Desktop Users">
+<p><strong>Figure 9 – <code>net user</code>: <code>labuser3</code> appears in the account list of HAX0R</strong></p>
+<img src="lab3-images/09-net-user-list.png" alt="net user list">
+<hr>
+<h2>5. Results</h2>
+<table><thead><tr><th>Test</th><th>Expected</th><th>Observed</th></tr></thead><tbody>
+<tr><td><code>labuser3</code> created</td><td>Appears in the Users list and <code>net user</code></td><td><strong>PASS</strong> – Figures 4 and 9</td></tr>
+<tr><td>Account details</td><td>Active account, password set</td><td><strong>PASS</strong> – active Yes, password last set 20/12/2026 4:18 PM, password expires Never (Figure 6)</td></tr>
+<tr><td>Administrators membership</td><td>Member of <code>Administrators</code></td><td><strong>PASS</strong> – Figures 5 and 7</td></tr>
+<tr><td>Remote Desktop Users membership</td><td>Member only if remote access is needed</td><td><strong>Not a member</strong> – group empty (Figure 8); remote access is possible because the account is an Administrator</td></tr>
+<tr><td>Full name / description</td><td>Shown in the user list</td><td><strong>PASS</strong> – Lab User / Lab 3 test</td></tr>
+</tbody></table>
+<p>The <code>net user</code> output confirms <code>labuser3</code> exists on HAX0R alongside the Lab 1-2 accounts (<code>acct1</code>, <code>jsmith</code>, <code>sales1</code>), with local group memberships <code>*Administrators *Users</code>.</p>
+<hr>
+<h2>6. Discussion</h2>
+<ul>
+<li><strong>Password policy.</strong> Windows Server 2025 enforces password complexity by default, so a weak password is rejected with *"The password does not meet the password policy requirements."* The password itself is not visible in any screenshot.</li>
+<li><strong>Account options.</strong> At creation the default *"User must change password at next logon"* was kept (Figure 3), while the lab brief recommends unchecking it so the administrator keeps control of the password. <code>net user</code> later shows *User may change password: Yes* and *Password expires: Never* (Figure 6).</li>
+<li><strong>Least privilege.</strong> New accounts are placed in <strong>Users</strong> only. <code>labuser3</code> was additionally added to <strong>Administrators</strong>, which gives complete control of the server. For Remote Desktop access alone, <strong>Remote Desktop Users</strong> would be sufficient and safer – that group is empty here (Figure 8), yet RDP would still work for an administrator.</li>
+<li><strong>Default groups.</strong> The Users group allows ordinary work and IIS/FTP use but not server administration.</li>
+<li><strong>Guest account.</strong> The built-in Guest account is disabled by default in Windows Server 2025 and should stay that way.</li>
+<li><strong>IIS note.</strong> The original lab mentions IIS permissions. With IIS installed, access to a published folder is the combination of IIS (HTTP) permissions, NTFS permissions and share permissions, and the most restrictive one wins – the same principle demonstrated in Lab 1-2.</li>
+<li><strong>Workgroup accounts.</strong> On a workgroup server every user is a *local* account (<code>HAX0R\labuser3</code>); on a domain the same lab would use Active Directory Users and Computers.</li>
+</ul>
+<h2>7. Conclusion</h2>
+<p>The local account <code>labuser3</code> was created on Windows Server 2025 using Computer Management, added to the Administrators group, and verified with <code>net user</code> and <code>net localgroup</code>. The lab shows how local account creation, password policy and group membership combine to control who can log on to a server and what they can do, and why administrative group membership should be granted only when necessary.</p>
+<hr>
+<h2>Appendix – Figure index</h2>
+<table><thead><tr><th>Figure</th><th>File</th><th>Description</th></tr></thead><tbody>
+<tr><td>Logo</td><td>00-university-logo.png</td><td>University logo</td></tr>
+<tr><td>1</td><td>01-server-manager.png</td><td>Server Manager: HAX0R, WORKGROUP, Server 2025</td></tr>
+<tr><td>2</td><td>02-users-list-before.png</td><td>Users list before the new account</td></tr>
+<tr><td>3</td><td>03-new-user-dialog.png</td><td>New User dialog for <code>labuser3</code></td></tr>
+<tr><td>4</td><td>04-users-list-after.png</td><td>Users list showing <code>labuser3</code></td></tr>
+<tr><td>5</td><td>05-member-of.png</td><td>Member Of: Administrators and Users</td></tr>
+<tr><td>6</td><td>06-net-user-labuser3.png</td><td><code>net user labuser3</code> output</td></tr>
+<tr><td>7</td><td>07-net-localgroup-administrators.png</td><td>Administrators group members</td></tr>
+<tr><td>8</td><td>08-net-localgroup-remote-desktop-users.png</td><td>Remote Desktop Users group (empty)</td></tr>
+<tr><td>9</td><td>09-net-user-list.png</td><td><code>net user</code> account list</td></tr>
+</tbody></table>
+</body></html>
